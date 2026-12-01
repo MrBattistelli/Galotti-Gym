@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Emilia Galotti Training</title>
+<style>
+/* VOICE: ruhig, erwachsen, konzentriert, wie ein gutes Lernheft für die Oberstufe
+   IDEA: ein Theaterprogrammheft, das man vor der Vorstellung durchblättert
+   PICTURE: Bühnenportal mit Vorhang und einer Rose, darunter die Bausteine als Lernkarten
+   COLOUR and TYPE: Bühnenrot als Fläche, Weiß bzw. Nachtschwarz als Grund, Ocker als Akzent; Serifenschrift des Systems für Titel, Systemsans für Text
+   LAYOUT: eine ruhige Spalte bis 760px, Kopfband in voller Breite, auf dem Handy alles untereinander */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#130b0d);--ink:light-dark(#1d1416,#f3ecec);--mut:light-dark(#6b5a5d,#b9a9ac);
+--red:light-dark(#8e1a2e,#c8445a);--redbg:light-dark(#8e1a2e,#4a0f1a);--soft:light-dark(#f7eef0,#22151a);
+--line:light-dark(#e4d6d9,#3a2a2f);--ok:light-dark(#1f6b3a,#6fd193);--okbg:light-dark(#e7f4ec,#12261a);
+--bad:light-dark(#a3241b,#ff8a7e);--badbg:light-dark(#fbe9e7,#2b1210);--gold:light-dark(#b07a12,#e3b04b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+.top{background:var(--redbg);color:#fff;padding:22px max(5vw,16px) 26px}
+.topin{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center}
+.top h1{font-size:clamp(30px,6vw,44px)}
+.top p{margin:8px 0 0;color:#f3dfe3;font-size:16px}
+.top svg{width:150px;height:118px;display:block}
+main{max-width:760px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tiles{display:grid;gap:12px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.tile h2{font-size:22px}
+.tile p{margin:6px 0 10px;color:var(--mut);font-size:15px}
+.bar{height:8px;border-radius:8px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.btn{min-height:46px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn[disabled]{opacity:.45;cursor:default}
+.small{font-size:14px;color:var(--mut)}
+.check{background:var(--soft);border-radius:14px;padding:16px;margin-bottom:14px}
+.check h2{font-size:24px}
+.check p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.q{font-size:20px;font-weight:650;margin:6px 0 14px}
+.q blockquote{margin:10px 0 0;padding:10px 14px;border-left:4px solid var(--red);background:var(--soft);font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:500;font-style:italic}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:50px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:17px}
+.opt.sel{border-color:var(--red)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.chosen{display:grid;gap:6px;margin:0 0 12px;padding:0;list-style:none;counter-reset:n}
+.chosen li{counter-increment:n;padding:8px 12px;border-radius:10px;background:var(--soft)}
+.chosen li::before{content:counter(n) ". ";font-weight:700;color:var(--red)}
+.fb{margin-top:14px;padding:14px;border-radius:12px;border:1px solid var(--line)}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}.fb.bad{background:var(--badbg);border-color:var(--bad)}
+.fb b{display:block;margin-bottom:4px}
+.fb ol{margin:6px 0 0;padding-left:22px}
+.prog{height:6px;border-radius:6px;background:var(--soft);overflow:hidden;margin-bottom:14px}.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.card{min-height:220px;border-radius:16px;border:2px solid var(--line);background:var(--soft);display:grid;place-items:center;padding:22px;text-align:center;width:100%}
+.card .f{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:28px;font-weight:600}
+.card .b{font-size:18px}
+.res{display:grid;gap:8px;margin:12px 0}
+.res div{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:10px;align-items:center}
+.res span{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:clamp(40px,10vw,64px);font-weight:700;color:var(--red);line-height:1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px}
+.modal div{background:var(--bg);border-radius:14px;padding:20px;max-width:420px}
+footer{margin-top:26px}
+@media(max-width:600px){.topin{grid-template-columns:minmax(0,1fr) 96px}.top svg{width:96px;height:76px}.q{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+<div><h1>Emilia Galotti</h1><p>Training für die Dramenszeneninterpretation</p></div>
+<svg viewBox="0 0 150 118" aria-hidden="true">
+<rect x="4" y="4" width="142" height="110" rx="4" fill="#2a070e"/>
+<path d="M4 4h142v14H4z" fill="#b8323f"/>
+<path d="M4 18c18 10 22 50 14 96H4z" fill="#a52535"/><path d="M146 18c-18 10-22 50-14 96h14z" fill="#a52535"/>
+<path d="M18 18c6 30 6 60-2 96" stroke="#7a1422" stroke-width="2" fill="none"/><path d="M132 18c-6 30-6 60 2 96" stroke="#7a1422" stroke-width="2" fill="none"/>
+<path d="M30 108h90" stroke="#e3b04b" stroke-width="2"/>
+<path d="M75 104c0-14 2-26 6-36" stroke="#4f8a4a" stroke-width="3" fill="none"/>
+<path d="M78 86c8-6 14-4 16-1-6 4-11 4-16 1z" fill="#4f8a4a"/>
+<circle cx="80" cy="56" r="13" fill="#d8344a"/><path d="M71 52c4-8 14-8 18 0-5-3-13-3-18 0z" fill="#f0697c"/><path d="M74 60c3 4 9 4 12 0" stroke="#9b1426" stroke-width="2" fill="none"/>
+</svg>
+</div></header>
+<main id="app"></main>
+<script>
+{
+const D=[
+{id:"handlung",title:"Handlung und Aufbau",desc:"Szenen einordnen, Reihenfolge, Dramenaufbau",items:[
+{t:"mc",q:"In welchem Aufzug zeigt der Maler Conti dem Prinzen das Bildnis Emilias?",o:["Im I. Aufzug","Im II. Aufzug","Im III. Aufzug","Im IV. Aufzug"],e:"Im I. Aufzug bringt Conti zuerst das Porträt der Gräfin Orsina und dann das Bildnis Emilias. Der Prinz zeigt sofort, dass er in Emilia verliebt ist."},
+{t:"mc",q:"Was erinnert den Prinzen ganz am Anfang des Dramas an Emilia?",o:["Eine Bittschrift einer Emilia Bruneschi","Ein Brief der Gräfin Orsina","Ein Gespräch mit Marinelli","Ein Besuch bei den Galottis"],e:"In I,1 liest der Prinz den Namen „Emilia“ auf einer Bittschrift (Emilia Bruneschi). Schon der Name lenkt seine Gedanken auf Emilia Galotti."},
+{t:"mc",q:"Welche Nachricht überbringt Marinelli dem Prinzen in I,6?",o:["Emilia heiratet noch heute den Grafen Appiani.","Orsina ist auf dem Weg nach Dosalo.","Odoardo will den Hof verlassen.","Appiani hat die Gesandtschaft angenommen."],e:"Marinelli berichtet, dass Emilia am selben Tag Graf Appiani heiratet. Der Prinz gibt Marinelli daraufhin freie Hand. Damit kommt die Handlung in Gang."},
+{t:"mc",q:"Was will der Prinz am Ende des I. Aufzugs leichtfertig unterschreiben?",o:["Ein Todesurteil","Einen Heiratsvertrag","Eine Kriegserklärung","Eine Begnadigung"],e:"In I,8 will der Prinz ein Todesurteil „recht gern“ unterschreiben, weil er in Eile ist. Der Rat Camillo Rota hält es zurück. Die Szene zeigt fürstliche Willkür."},
+{t:"mc",q:"Wo spricht der Prinz Emilia am Hochzeitsmorgen an?",o:["In der Kirche bei der Messe","Im Haus der Galotti","Auf dem Lustschloss Dosalo","Im Atelier des Malers Conti"],e:"Emilia erzählt in II,6 ihrer Mutter aufgewühlt, dass der Prinz sie in der Kirche angesprochen hat."},
+{t:"mc",q:"Welchen Rat gibt Claudia ihrer Tochter nach der Begegnung in der Kirche?",o:["Sie soll Appiani nichts davon erzählen.","Sie soll sofort dem Vater alles berichten.","Sie soll den Prinzen um Verzeihung bitten.","Sie soll die Hochzeit verschieben."],e:"Claudia rät Emilia, die Begegnung vor Appiani zu verschweigen (II,6). Dieses Schweigen hat Folgen für den weiteren Verlauf."},
+{t:"mc",q:"Mit welchem Auftrag will Marinelli Appiani von der Hochzeit fernhalten?",o:["Appiani soll sofort als Gesandter nach Massa reisen.","Appiani soll ein Regiment anführen.","Appiani soll Orsina nach Guastalla bringen.","Appiani soll ein Porträt bei Conti abholen."],e:"In II,10 bietet Marinelli Appiani im Namen des Prinzen eine Gesandtschaft nach Massa an, die er noch am selben Tag antreten soll. Appiani lehnt ab."},
+{t:"mc",q:"Was geschieht zu Beginn des III. Aufzugs auf dem Weg zur Trauung?",o:["Die Kutsche wird überfallen, Appiani wird tödlich verwundet.","Emilia flieht vor der Hochzeit zu Orsina.","Odoardo sagt die Hochzeit ab.","Der Prinz erscheint selbst und entführt Emilia."],e:"Angelo und seine Leute überfallen im Auftrag Marinellis die Kutsche. Appiani wird tödlich getroffen, Emilia wird auf das nahe Lustschloss Dosalo gebracht."},
+{t:"mc",q:"Wer gibt Odoardo im IV. Aufzug einen Dolch?",o:["Gräfin Orsina","Claudia","Marinelli","Angelo"],e:"Orsina klärt Odoardo über die Zusammenhänge auf und gibt ihm einen Dolch (IV,7), damit er sich am Prinzen rächen kann."},
+{t:"mc",q:"Wie endet das Drama?",o:["Odoardo ersticht Emilia auf ihre Bitte hin und stellt sich dem Gericht.","Odoardo ersticht den Prinzen und flieht.","Emilia heiratet den Prinzen.","Marinelli wird hingerichtet."],e:"In V,7 tötet Odoardo seine Tochter, die ihn darum bittet. In V,8 verbannt der Prinz Marinelli, Odoardo will sich dem Richter stellen."},
+{t:"order",q:"Bring die Ereignisse in die richtige Reihenfolge.",o:["Der Prinz sieht Emilias Bildnis bei Conti.","Marinelli meldet die Hochzeit mit Appiani.","Der Prinz spricht Emilia in der Kirche an.","Marinelli bietet Appiani die Gesandtschaft an.","Die Hochzeitskutsche wird überfallen.","Orsina gibt Odoardo den Dolch.","Odoardo tötet Emilia."],e:"So verläuft die Handlung vom I. bis zum V. Aufzug, alles an einem einzigen Tag."},
+{t:"order",q:"Ordne die Schauplätze nach dem Verlauf des Dramas.",o:["Kabinett des Prinzen (I. Aufzug)","Haus der Galotti in der Stadt (II. Aufzug)","Lustschloss Dosalo (III. bis V. Aufzug)"],e:"Die Handlung bewegt sich vom Hof über das bürgerliche Haus der Galotti in den Machtbereich des Prinzen, das Lustschloss Dosalo."},
+{t:"order",q:"Bring die Phasen des Dramenaufbaus nach Freytag in die richtige Reihenfolge.",o:["Exposition","Erregendes Moment","Steigende Handlung","Höhepunkt und Peripetie","Fallende Handlung mit retardierendem Moment","Katastrophe"],e:"Das Modell des pyramidalen Dramas nach Gustav Freytag passt gut zum fünfaktigen Aufbau der „Emilia Galotti“."},
+{t:"mc",q:"Welche Funktion hat vor allem der I. Aufzug?",o:["Exposition: Figuren, Lage und Konflikt werden eingeführt.","Katastrophe: Der Konflikt wird gelöst.","Peripetie: Die Handlung schlägt um.","Retardierendes Moment: Der Ausgang wird verzögert."],e:"Im I. Aufzug lernen wir den Prinzen, Marinelli, seine abgelegte Geliebte Orsina und seine Leidenschaft für Emilia kennen."},
+{t:"mc",q:"Was wird häufig als erregendes Moment des Dramas bezeichnet?",o:["Marinellis Nachricht von der Hochzeit und die Vollmacht des Prinzen (I,6)","Emilias Tod (V,7)","Orsinas Auftritt (IV,3)","Der Überfall auf die Kutsche (III. Aufzug)"],e:"Mit der Nachricht von der Hochzeit und der Vollmacht für Marinelli beginnt die Intrige. Der Konflikt wird in Gang gesetzt."},
+{t:"mc",q:"Was gilt als Katastrophe des Dramas?",o:["Odoardo tötet Emilia (V,7).","Appiani lehnt die Gesandtschaft ab (II,10).","Der Prinz verliebt sich in Emilia (I,4).","Claudia trifft auf Dosalo ein."],e:"Die Katastrophe ist der tragische Ausgang: Emilias Tod durch die Hand ihres Vaters."},
+{t:"mc",q:"Was kann als retardierendes Moment gedeutet werden?",o:["Odoardos Zögern im V. Aufzug, ob und gegen wen er handeln soll","Marinellis Nachricht in I,6","Die Bittschrift in I,1","Contis Bild der Orsina"],e:"Odoardo schwankt im V. Aufzug zwischen Rache am Prinzen und Rückzug. Für einen Moment scheint ein anderer Ausgang möglich, das verzögert die Katastrophe."},
+{t:"mc",q:"Über welchen Zeitraum erstreckt sich die Handlung?",o:["Über einen einzigen Tag","Über eine Woche","Über mehrere Monate","Über ein Jahr"],e:"Die Handlung spielt an einem Tag, dem geplanten Hochzeitstag. Das entspricht der Einheit der Zeit."}
+]},
+{id:"figuren",title:"Figuren und Konstellation",desc:"Stand, Beziehungen, Haltungen",items:[
+{t:"mc",q:"Wer ist Hettore Gonzaga?",o:["Der Prinz von Guastalla","Der Kammerherr des Prinzen","Ein Maler am Hof","Emilias Verlobter"],e:"Hettore Gonzaga ist der regierende Prinz von Guastalla, ein absolutistischer Herrscher."},
+{t:"mc",q:"Welche Figur gehört zum Bürgertum?",o:["Odoardo Galotti","Marinelli","Gräfin Orsina","Graf Appiani"],e:"Die Familie Galotti (Odoardo, Claudia, Emilia) vertritt das Bürgertum. Marinelli, Orsina und Appiani gehören zum Adel."},
+{t:"mc",q:"Welche Rolle hat Marinelli?",o:["Kammerherr des Prinzen und Drahtzieher der Intrige","Rat, der die Akten bearbeitet","Diener der Familie Galotti","Bandit, der den Überfall ausführt"],e:"Marinelli ist Kammerherr. Er plant die Intrige gegen Appiani, um dem Prinzen Emilia zu verschaffen und die eigene Stellung zu sichern."},
+{t:"mc",q:"Wer ist Gräfin Orsina?",o:["Die frühere Geliebte des Prinzen","Emilias Tante","Die Braut des Prinzen aus Massa","Claudias Schwester"],e:"Orsina ist die verstoßene Mätresse des Prinzen. Sie ist klug, leidenschaftlich und gekränkt."},
+{t:"mc",q:"Was zeichnet Graf Appiani aus?",o:["Er ist adlig, lehnt das Hofleben ab und will mit Emilia zurückgezogen leben.","Er ist ein ehrgeiziger Höfling, der Karriere machen will.","Er ist ein bürgerlicher Kaufmann.","Er ist ein Vertrauter Marinellis."],e:"Appiani will mit Emilia auf seine Güter in Piemont ziehen. Er steht als Adliger den bürgerlichen Werten nahe."},
+{t:"mc",q:"Wie lässt sich Odoardo Galotti beschreiben?",o:["Streng, tugendhaft, hofkritisch und aufbrausend","Leichtsinnig und vergnügungssüchtig","Unterwürfig gegenüber dem Prinzen","Gleichgültig gegenüber seiner Familie"],e:"Odoardo ist ein strenger Vater mit festen moralischen Grundsätzen. Er misstraut dem Hof, besonders dem Prinzen."},
+{t:"mc",q:"Welche Haltung zeigt Claudia Galotti?",o:["Sie schätzt das Leben in der Stadt und fühlt sich durch die Aufmerksamkeit des Hofes geschmeichelt.","Sie lehnt die Stadt ab und will aufs Land ziehen.","Sie plant gemeinsam mit Marinelli die Entführung.","Sie hasst Appiani."],e:"Claudia lebt mit Emilia in der Stadt und sieht die Nähe zum Hof weniger kritisch als Odoardo. Darüber streiten die beiden in II,4."},
+{t:"mc",q:"Was ist für Emilia kennzeichnend?",o:["Sie ist fromm, tugendhaft und fürchtet ihre eigene Verführbarkeit.","Sie ist berechnend und will Prinzessin werden.","Sie ist rebellisch und lehnt ihre Eltern ab.","Sie ist in Marinelli verliebt."],e:"Emilia ist religiös und an bürgerlichen Werten orientiert. Im V. Aufzug zeigt sich ihre Angst, verführt zu werden."},
+{t:"mc",q:"Was zeigt der Prinz in seinem Verhalten?",o:["Er handelt launisch, gefühlsgesteuert und schiebt Verantwortung ab.","Er regiert gewissenhaft und gerecht.","Er ist bescheiden und zurückhaltend.","Er handelt immer nach dem Rat Rotas."],e:"Der Prinz lässt sich von seiner Leidenschaft leiten, vernachlässigt Regierungsgeschäfte und schiebt die Schuld am Ende auf Marinelli."},
+{t:"mc",q:"Wer ist Camillo Rota?",o:["Ein Rat des Prinzen, der das Todesurteil zurückhält","Der Maler, der Emilia porträtiert","Ein Bandit","Der Diener Odoardos"],e:"Rota steht in I,8 für Verantwortungsbewusstsein. Er nimmt das Todesurteil wieder an sich, statt es leichtfertig unterzeichnen zu lassen."},
+{t:"mc",q:"Welche Rolle spielen Angelo und Pirro?",o:["Angelo ist ein Bandit, Pirro ein Diener der Galotti, der ihm hilft.","Beide sind Räte des Prinzen.","Angelo ist Appianis Diener, Pirro Orsinas Bote.","Beide sind Maler."],e:"Angelo führt den Überfall aus. Pirro, Diener im Haus Galotti, wird von ihm als Helfer eingespannt (II,3)."},
+{t:"mc",q:"Wie ist die Beziehung zwischen dem Prinzen und Marinelli?",o:["Herrscher und willfähriger Höfling, der die Leidenschaft des Prinzen für sich nutzt","Gleichberechtigte Freunde ohne Eigeninteresse","Feinde, die sich offen bekämpfen","Vater und Sohn"],e:"Der Prinz braucht Marinelli, Marinelli nutzt diese Abhängigkeit. Formal ist der Prinz überlegen, tatsächlich lenkt Marinelli oft das Geschehen."},
+{t:"mc",q:"Wie stehen Appiani und Marinelli zueinander?",o:["Feindselig, Appiani verachtet Marinelli offen.","Freundschaftlich verbunden","Gleichgültig","Appiani ist Marinellis Vorgesetzter."],e:"In II,10 kommt es zum offenen Streit, Appiani beleidigt Marinelli, der ihn zum Duell fordern will."},
+{t:"mc",q:"Worüber sind Odoardo und Claudia uneins?",o:["Über die Nähe zur Stadt und zum Hof bei Emilias Erziehung","Über Emilias Wahl des Bräutigams","Über das Erbe der Familie","Über Orsinas Einladung"],e:"Odoardo hält das Leben in der Stadt für gefährlich, Claudia verteidigt es. Dieser Konflikt wird in II,4 deutlich."},
+{t:"mc",q:"Welche Funktion hat der Maler Conti?",o:["An ihm zeigt sich die Abhängigkeit der Kunst vom Hof.","Er ist Drahtzieher der Intrige.","Er warnt Odoardo vor dem Prinzen.","Er ist Emilias Bruder."],e:"Conti ist auf das Wohlwollen des Prinzen angewiesen. Zugleich wird über ihn das Bild Emilias eingeführt."}
+],cards:[["Prinz Hettore Gonzaga","Prinz von Guastalla, absolutistischer Herrscher, launisch, leidenschaftlich, schiebt Verantwortung ab"],["Marinelli","Kammerherr, intrigant, skrupellos, berechnend; plant den Überfall"],["Gräfin Orsina","Frühere Geliebte des Prinzen, klug, leidenschaftlich, verletzt; gibt Odoardo den Dolch"],["Emilia Galotti","Bürgerliche Tochter, fromm und tugendhaft, fürchtet ihre Verführbarkeit"],["Odoardo Galotti","Vater, streng, tugendhaft, hofkritisch, aufbrausend; tötet Emilia"],["Claudia Galotti","Mutter, lebt mit Emilia in der Stadt, geschmeichelt von der Nähe zum Hof"],["Graf Appiani","Emilias Bräutigam, adlig, aufrichtig, lehnt das Hofleben ab"],["Conti","Maler, abhängig vom Hof; „Die Kunst geht nach Brot.“"],["Camillo Rota","Rat des Prinzen, verantwortungsbewusst, hält das Todesurteil zurück"],["Angelo","Bandit, führt den Überfall auf die Kutsche aus"],["Pirro","Diener der Galotti, hilft Angelo"]]},
+{id:"zitate",title:"Zitate zuordnen",desc:"Wer sagt was, wann und warum?",items:[
+{t:"mc",q:"Wer sagt das?<blockquote>Klagen, nichts als Klagen! Bittschriften, nichts als Bittschriften!</blockquote>",o:["Der Prinz","Marinelli","Odoardo","Camillo Rota"],e:"Der Prinz in I,1. Er empfindet die Regierungsgeschäfte als lästig."},
+{t:"mc",q:"Was zeigt der Ausruf des Prinzen „Klagen, nichts als Klagen! Bittschriften, nichts als Bittschriften!“ (I,1)?",o:["Er empfindet seine Pflichten als Herrscher als lästig.","Er kümmert sich besonders gewissenhaft um sein Volk.","Er hat Angst vor einem Aufstand.","Er trauert um Appiani."],e:"Der Prinz will sich nicht mit den Sorgen seiner Untertanen befassen. Das passt zur Kritik am absolutistischen Herrscher."},
+{t:"mc",q:"Wer sagt das?<blockquote>Die Kunst geht nach Brot.</blockquote>",o:["Conti","Der Prinz","Appiani","Orsina"],e:"Der Maler Conti in I,2. Er deutet an, dass Künstler vom Geld und Wohlwollen des Hofes abhängig sind."},
+{t:"mc",q:"Wer sagt das?<blockquote>Ha! daß wir nicht unmittelbar mit den Augen malen!</blockquote>",o:["Conti","Emilia","Claudia","Marinelli"],e:"Conti in I,4. Er beklagt, dass beim Malen über Arm und Pinsel vieles verloren geht."},
+{t:"mc",q:"Bei welcher Gelegenheit sagt der Prinz „Recht gern.“?",o:["Als Rota ihm ein Todesurteil zur Unterschrift vorlegt (I,8)","Als Conti ihm Emilias Bildnis zeigt (I,4)","Als Orsina ihn um ein Gespräch bittet","Als Odoardo sich dem Gericht stellt"],e:"Die Leichtfertigkeit, mit der der Prinz ein Todesurteil unterschreiben will, erschreckt Rota. Sie zeigt fürstliche Willkür."},
+{t:"mc",q:"Wer sagt das?<blockquote>Wer über gewisse Dinge seinen Verstand nicht verlieret, der hat keinen zu verlieren.</blockquote>",o:["Orsina","Odoardo","Emilia","Der Prinz"],e:"Gräfin Orsina in IV,7, im Gespräch mit Odoardo. Sie rechtfertigt leidenschaftliche Gefühle gegenüber kühler Vernunft."},
+{t:"mc",q:"Wer sagt das?<blockquote>Gewalt! Gewalt! Wer kann der Gewalt nicht trotzen? Was Gewalt heißt, ist nichts: Verführung ist die wahre Gewalt.</blockquote>",o:["Emilia","Orsina","Claudia","Odoardo"],e:"Emilia in V,7. Sie fürchtet nicht Gewalt, sondern dass sie selbst verführt werden könnte."},
+{t:"mc",q:"Was bringt Emilia mit „Verführung ist die wahre Gewalt“ (V,7) zum Ausdruck?",o:["Angst vor ihrer eigenen Verführbarkeit","Hass auf ihren Vater","Liebe zu Appiani","Bewunderung für den Prinzen"],e:"Emilia fürchtet, ihrer Tugend nicht treu bleiben zu können. Ihr Tod erscheint ihr als einziger Ausweg."},
+{t:"mc",q:"Wer sagt das?<blockquote>Eine Rose gebrochen, ehe der Sturm sie entblättert.</blockquote>",o:["Emilia","Odoardo","Der Prinz","Appiani"],e:"Emilia in V,7, kurz bevor sie stirbt. Die Rose steht für ihre Unschuld, die vor dem „Sturm“ der Verführung bewahrt wird."},
+{t:"mc",q:"Welches sprachliche Mittel steckt in „Eine Rose gebrochen, ehe der Sturm sie entblättert“?",o:["Metapher","Anapher","Alliteration","Stichomythie"],e:"Rose und Sturm sind Metaphern: die Rose für Emilias Unschuld, der Sturm für die drohende Verführung."},
+{t:"mc",q:"Wer sagt das?<blockquote>Ist es, zum Unglücke so mancher, nicht genug, daß Fürsten Menschen sind: müssen sich auch noch Teufel in ihren Freund verstellen?</blockquote>",o:["Der Prinz","Odoardo","Orsina","Rota"],e:"Der Prinz in V,8, ganz am Ende. Er schiebt die Schuld auf Marinelli, den „Teufel“."},
+{t:"mc",q:"Was zeigt der Schlusssatz des Prinzen über Fürsten und „Teufel“ (V,8)?",o:["Er sieht sich selbst eher als Opfer und schiebt die Schuld ab.","Er übernimmt die volle Verantwortung.","Er bittet Odoardo um Vergebung.","Er tritt als Herrscher zurück."],e:"Der Prinz erkennt zwar Schuld an, lenkt sie aber auf Marinelli. Eine echte Einsicht oder Konsequenz fehlt."},
+{t:"mc",q:"In welchem Aufzug fallen die Zitate „Verführung ist die wahre Gewalt“ und „Eine Rose gebrochen …“?",o:["Im V. Aufzug","Im II. Aufzug","Im III. Aufzug","Im I. Aufzug"],e:"Beide stammen aus V,7, dem Gespräch zwischen Emilia und Odoardo."},
+{t:"mc",q:"Welches Zitat passt zur Kritik an fürstlicher Willkür?",o:["„Recht gern.“ (Prinz, I,8)","„Die Kunst geht nach Brot.“ (Conti, I,2)","„Eine Rose gebrochen …“ (Emilia, V,7)","„Ha! daß wir nicht unmittelbar mit den Augen malen!“ (Conti, I,4)"],e:"Der Prinz will ein Todesurteil ohne Prüfung unterschreiben. Über Leben und Tod wird nach Laune entschieden."}
+]},
+{id:"kontext",title:"Kontext und Epoche",desc:"Aufklärung, bürgerliches Trauerspiel, Lessing",items:[
+{t:"mc",q:"Wann und wo wurde „Emilia Galotti“ uraufgeführt?",o:["1772 in Braunschweig","1779 in Berlin","1755 in Hamburg","1800 in Weimar"],e:"Die Uraufführung fand 1772 in Braunschweig statt. Lessing war damals Bibliothekar in Wolfenbüttel."},
+{t:"mc",q:"Welcher Gattung gehört „Emilia Galotti“ an?",o:["Bürgerliches Trauerspiel","Komödie","Klassische Tragödie im Sinne der Ständeklausel","Märchendrama"],e:"Lessing nennt das Stück „ein Trauerspiel in fünf Aufzügen“. Es gilt als bürgerliches Trauerspiel."},
+{t:"mc",q:"Was besagt die Ständeklausel?",o:["Tragische Helden müssen von hohem Stand sein, Bürger gehören in die Komödie.","Jedes Drama muss fünf Aufzüge haben.","Bürger dürfen nicht ins Theater gehen.","Ein Drama darf nur an einem Ort spielen."],e:"Nach der Ständeklausel ist die Tragödie dem Adel vorbehalten. Das bürgerliche Trauerspiel bricht damit."},
+{t:"mc",q:"Inwiefern bricht „Emilia Galotti“ mit der Ständeklausel?",o:["Bürgerliche Figuren werden zu tragischen Figuren.","Es gibt gar keine Adligen im Stück.","Das Stück endet glücklich.","Es ist in Prosa und Versen geschrieben."],e:"Emilia und Odoardo sind Bürgerliche, ihr Schicksal wird ernst genommen und tragisch dargestellt."},
+{t:"mc",q:"Welche Vorlage verarbeitet Lessing?",o:["Die Geschichte der Virginia bei Livius","Die Odyssee von Homer","Shakespeares „Romeo und Julia“","Ein Märchen der Brüder Grimm"],e:"Bei Livius tötet Virginius seine Tochter Virginia, um sie vor Appius Claudius zu bewahren. Bei Livius führt das zu einem Volksaufstand."},
+{t:"mc",q:"Was verändert Lessing gegenüber der Virginia-Vorlage?",o:["Die politische Folge, der Volksaufstand, fehlt. Das Geschehen bleibt eine Familientragödie.","Er lässt die Tochter überleben.","Er verlegt das Geschehen nach Deutschland.","Er macht aus dem Vater einen Adligen."],e:"Lessing löst den Stoff aus dem staatspolitischen Zusammenhang. Darum endet das Stück ohne Umsturz."},
+{t:"mc",q:"Was ist ein Kerngedanke von Lessings Mitleidstheorie?",o:["Das Publikum soll mit den Figuren mitleiden und dadurch ein besserer Mensch werden.","Das Publikum soll über die Figuren lachen.","Das Theater soll vor allem unterhalten.","Das Publikum soll sich vor dem Herrscher fürchten."],e:"Für Lessing ist Mitleid die wichtigste Wirkung des Trauerspiels. Mitleid soll moralisch bessern."},
+{t:"mc",q:"Warum ist es für Lessings Wirkungsabsicht wichtig, dass die Hauptfiguren bürgerlich sind?",o:["Das bürgerliche Publikum kann sich mit ihnen identifizieren und so mitleiden.","Bürgerliche Figuren sind leichter zu spielen.","Adlige durften damals nicht auf die Bühne.","Bürgerliche Figuren sind lustiger."],e:"Mitleid entsteht, wenn wir uns in den Figuren wiedererkennen. Darum sollen die Figuren „von gleichem Schrot und Korne“ sein wie das Publikum."},
+{t:"mc",q:"Welche Haltung kennzeichnet die Epoche der Aufklärung?",o:["Vertrauen auf Vernunft, Mündigkeit und Kritik an Willkür","Rückzug in Gefühl und Natur ohne Vernunft","Verherrlichung des Krieges","Ablehnung jeder Bildung"],e:"Die Aufklärung setzt auf Vernunft und Mündigkeit. Kant fasst das 1784 in „Habe Mut, dich deines eigenen Verstandes zu bedienen!“ zusammen."},
+{t:"mc",q:"Welche Kritik am Absolutismus zeigt das Drama?",o:["Der Herrscher handelt nach Laune und missbraucht seine Macht.","Der Herrscher ist zu streng zu seinen Höflingen.","Der Herrscher regiert zu demokratisch.","Der Herrscher gibt zu viel Geld für Kunst aus."],e:"Der Prinz verfügt über Leben und Glück anderer nach seinen Wünschen, gedeckt durch Höflinge wie Marinelli."},
+{t:"mc",q:"Welche Werte stellt das Drama dem höfischen Leben gegenüber?",o:["Bürgerliche Tugend, Frömmigkeit, Familie und Aufrichtigkeit","Prunk, Ehrgeiz und Verstellung","Krieg und Eroberung","Reichtum und Luxus"],e:"Der Hof steht für Intrige und Verstellung, die Familie Galotti für Tugend und Aufrichtigkeit."},
+{t:"mc",q:"Warum spielt das Stück in Italien (Guastalla)?",o:["Die Verlegung erlaubt Kritik an Fürsten, ohne einen deutschen Hof direkt zu nennen.","Lessing wohnte in Italien.","In Deutschland gab es keine Prinzen.","Italienisch war Lessings Muttersprache."],e:"Die Verlegung in ein fremdes Fürstentum gilt oft als Schutz vor Zensur und Ärger mit dem eigenen Landesherrn."},
+{t:"mc",q:"Welches Werk Lessings gilt als frühes deutsches bürgerliches Trauerspiel?",o:["„Miß Sara Sampson“ (1755)","„Nathan der Weise“ (1779)","„Minna von Barnhelm“ (1767)","„Faust“"],e:"„Miß Sara Sampson“ gilt als erstes bedeutendes deutsches bürgerliches Trauerspiel. „Minna von Barnhelm“ ist ein Lustspiel, „Nathan der Weise“ ein dramatisches Gedicht. „Faust“ ist von Goethe."},
+{t:"mc",q:"Wie kann man deuten, dass Odoardo seine Tochter statt den Prinzen tötet?",o:["Als Ausdruck der Ohnmacht des Bürgertums gegenüber der fürstlichen Macht","Als Beweis, dass Odoardo den Prinzen bewundert","Als glückliches Ende","Als Zufall ohne Bedeutung"],e:"Odoardo richtet die Gewalt nicht gegen den Herrscher, sondern gegen die eigene Familie. Das zeigt die Grenzen bürgerlichen Widerstands."},
+{t:"mc",q:"In welcher Schrift entwickelt Lessing seine Theorie des Dramas besonders ausführlich?",o:["„Hamburgische Dramaturgie“","„Kritik der reinen Vernunft“","„Die Leiden des jungen Werthers“","„Laokoon oder über die Grenzen der Malerei und Poesie“"],e:"In der „Hamburgischen Dramaturgie“ (1767 bis 1769) beschäftigt sich Lessing mit Mitleid und Furcht im Trauerspiel. Den „Laokoon“ schrieb er zwar auch, er behandelt aber Malerei und Dichtung."}
+]},
+{id:"fachbegriffe",title:"Fachbegriffe",desc:"Dramenanalyse und rhetorische Mittel",items:[
+{t:"mc",q:"Was ist der Nebentext eines Dramas?",o:["Regieanweisungen, Personenverzeichnis, Angaben zu Ort und Szene","Die Dialoge der Figuren","Die Monologe der Hauptfigur","Das Vorwort des Herausgebers"],e:"Der Nebentext enthält alles, was nicht gesprochen wird, z. B. „(bei Seite)“ oder Angaben zum Schauplatz. Der Haupttext ist der gesprochene Text."},
+{t:"mc",q:"Was bezeichnet man als Beiseitesprechen?",o:["Eine Figur äußert etwas, das die anderen Figuren auf der Bühne nicht hören sollen.","Zwei Figuren flüstern miteinander.","Eine Figur verlässt die Bühne.","Eine Figur spricht im Schlaf."],e:"Beiseitesprechen verrät dem Publikum, was eine Figur wirklich denkt. Marinelli nutzt es mehrfach, z. B. um seine wahren Absichten zu zeigen."},
+{t:"mc",q:"Was ist eine Stichomythie?",o:["Rascher Wechsel kurzer Repliken, oft Zeile um Zeile","Ein langer Monolog","Eine Szene ohne Text","Ein Lied im Drama"],e:"Stichomythie zeigt meist Spannung oder Streit, die Figuren werfen sich die Sätze schnell zu."},
+{t:"mc",q:"Was ist ein Monolog?",o:["Eine Figur spricht allein, oft über Gedanken und Entscheidungen.","Zwei Figuren sprechen gleichberechtigt.","Der Erzähler spricht zum Publikum.","Eine Regieanweisung"],e:"Odoardo hat im V. Aufzug Monologe, in denen er zwischen Rache und Rückzug schwankt."},
+{t:"mc",q:"Was ist asymmetrische Kommunikation?",o:["Ein Gespräch, in dem eine Figur der anderen überlegen ist und es lenkt","Ein Gespräch zwischen Gleichrangigen","Ein Gespräch ohne Worte","Ein Gespräch in Versen"],e:"Beispiel: Prinz und Rota in I,8, Herrscher und Untergebener. Erkennbar u. a. an Gesprächsanteilen, Befehlen, Unterbrechungen."},
+{t:"mc",q:"Woran erkennt man, wer ein Gespräch lenkt?",o:["An Gesprächsanteilen, Themenwechseln, Fragen, Befehlen und Unterbrechungen","Nur an der Länge der Szene","Nur an den Namen der Figuren","Am Ort der Szene"],e:"Wer viel spricht, Themen setzt, unterbricht oder fordert, hat meist die Gesprächsführung."},
+{t:"mc",q:"Welches rhetorische Mittel liegt vor? „Ist es … nicht genug, daß Fürsten Menschen sind?“ (V,8)",o:["Rhetorische Frage","Alliteration","Anapher","Hyperbel"],e:"Eine rhetorische Frage erwartet keine Antwort, sie betont eine Aussage. Hier: Fürsten sind ohnehin schon fehlbar."},
+{t:"mc",q:"Welches Mittel liegt in „Was Gewalt heißt, ist nichts: Verführung ist die wahre Gewalt“ vor?",o:["Antithese","Ellipse","Euphemismus","Klimax"],e:"Gewalt und Verführung werden gegenübergestellt. Die Antithese betont, was Emilia eigentlich fürchtet."},
+{t:"mc",q:"„Klagen, nichts als Klagen! Bittschriften, nichts als Bittschriften!“ Welches Mittel fällt auf?",o:["Parallelismus mit Wiederholung","Metapher","Personifikation","Euphemismus"],e:"Gleicher Satzbau und Wiederholung betonen den Überdruss des Prinzen."},
+{t:"mc",q:"Was ist eine Aposiopese?",o:["Ein abgebrochener Satz, der Gedanke bleibt unvollendet","Eine Übertreibung","Ein Vergleich mit „wie“","Eine Wiederholung am Satzanfang"],e:"Im Dramentext oft durch Gedankenstriche markiert. Sie zeigt z. B. Erregung, Unsicherheit oder dass jemand etwas nicht aussprechen will."},
+{t:"mc",q:"Was ist eine Ellipse?",o:["Ein unvollständiger Satz, bei dem Satzteile fehlen","Ein besonders langer Satz","Eine Frage ohne Antwort","Ein Ausruf"],e:"Ellipsen wirken knapp, gehetzt oder erregt, z. B. „Gewalt! Gewalt!“."},
+{t:"mc",q:"Was meint Ironie?",o:["Das Gegenteil von dem sagen, was man meint","Eine sachliche Feststellung","Eine Übertreibung","Ein Vergleich"],e:"Orsina spricht etwa spöttisch und ironisch mit Marinelli, um ihn bloßzustellen."},
+{t:"mc",q:"Was ist ein Botenbericht?",o:["Eine Figur berichtet über ein Geschehen, das nicht auf der Bühne gezeigt wird.","Eine Figur liest einen Brief vor.","Eine Figur singt ein Lied.","Das Publikum wird direkt angesprochen."],e:"Der Überfall auf die Kutsche wird nicht gezeigt, sondern berichtet, z. B. durch Angelo."},
+{t:"mc",q:"Welches Merkmal gehört zur geschlossenen Form des Dramas?",o:["Fünf Aufzüge, wenige Schauplätze, kurzer Zeitraum, ein Handlungsstrang","Viele lose verbundene Szenen ohne Ordnung","Handlung über viele Jahre an vielen Orten","Offenes Ende ohne Lösung"],e:"„Emilia Galotti“ hat fünf Aufzüge, spielt an einem Tag und folgt einem Handlungsstrang."},
+{t:"mc",q:"Was ist ein Sprechakt?",o:["Eine Handlung, die man mit Sprache vollzieht, z. B. drohen, bitten, schmeicheln","Ein besonders lauter Satz","Eine Regieanweisung","Der Wechsel zwischen zwei Aufzügen"],e:"Bei der Analyse fragt man: Was tut die Figur mit ihrer Äußerung? Sie droht, bittet, rechtfertigt sich, weicht aus …"},
+{t:"mc",q:"Was ist eine Hyperbel?",o:["Eine Übertreibung","Eine Untertreibung","Eine Wiederholung","Ein Fremdwort"],e:"Hyperbeln verstärken Gefühle oder Aussagen, z. B. bei leidenschaftlichen Liebesbeteuerungen."},
+{t:"mc",q:"Was ist eine Anapher?",o:["Die Wiederholung desselben Wortes am Anfang aufeinanderfolgender Sätze oder Verse","Eine bildhafte Übertragung","Ein abgebrochener Satz","Eine Gegenüberstellung"],e:"Anaphern betonen und steigern eine Aussage."}
+],cards:[["Haupttext","Der gesprochene Text der Figuren (Dialoge, Monologe)"],["Nebentext","Regieanweisungen, Personenverzeichnis, Orts- und Szenenangaben"],["Dialog","Gespräch zwischen zwei oder mehr Figuren"],["Monolog","Eine Figur spricht allein, zeigt Gedanken und Entscheidungen"],["Beiseitesprechen","Äußerung, die andere Figuren nicht hören sollen, das Publikum aber schon"],["Stichomythie","Rascher Wechsel kurzer Repliken, oft bei Streit"],["Botenbericht","Bericht über Geschehen, das nicht auf der Bühne gezeigt wird"],["Symmetrische Kommunikation","Gleichrangige Gesprächspartner"],["Asymmetrische Kommunikation","Eine Figur ist überlegen und lenkt das Gespräch"],["Sprechakt","Handlung durch Sprache: drohen, bitten, schmeicheln, rechtfertigen"],["Rhetorische Frage","Frage ohne erwartete Antwort, betont eine Aussage"],["Antithese","Gegenüberstellung von Gegensätzen"],["Metapher","Bildhafte Übertragung, z. B. Rose für Unschuld"],["Aposiopese","Abgebrochener Satz, oft mit Gedankenstrich"],["Ellipse","Unvollständiger Satz, wirkt erregt oder knapp"],["Ironie","Das Gegenteil des Gemeinten sagen"],["Hyperbel","Übertreibung"],["Anapher","Wiederholung am Satz- oder Versanfang"],["Parallelismus","Gleicher Satzbau aufeinanderfolgender Sätze"],["Geschlossene Form","Fünf Aufzüge, Einheit von Zeit, Ort und Handlung, klare Ordnung"]]},
+{id:"aspekte",title:"Die 5 Analyseaspekte",desc:"Absichten, Redestrategien, Beziehung, Charakter, Stand",items:[
+{t:"mc",q:"Was untersucht man beim Aspekt „Absichten“?",o:["Welche Ziele eine Figur im Gespräch verfolgt","Welche Stilmittel eine Figur verwendet","Welchem Stand eine Figur angehört","Wie alt eine Figur ist"],e:"Leitfrage: Was will die Figur erreichen? Formulierung: „Marinelli verfolgt das Ziel, …“"},
+{t:"mc",q:"Was untersucht man beim Aspekt „Redestrategien“?",o:["Wie eine Figur sprachlich vorgeht, um ihre Ziele zu erreichen","Was die Figur vor der Szene erlebt hat","Wie viele Szenen eine Figur hat","Wo die Szene spielt"],e:"Leitfrage: Wie spricht die Figur? Schmeichelt, droht, weicht aus, fragt, unterbricht, nutzt Ironie oder rhetorische Mittel?"},
+{t:"mc",q:"Was untersucht man beim Aspekt „Beziehung“?",o:["Wie die Figuren zueinander stehen, z. B. Über- und Unterordnung, Nähe, Feindschaft","Welche Kleidung die Figuren tragen","Was die Figuren essen","Wann das Drama geschrieben wurde"],e:"Leitfrage: Wer dominiert? Wie verändert sich das Verhältnis in der Szene?"},
+{t:"mc",q:"Was untersucht man beim Aspekt „Charakter/Haltungen“?",o:["Eigenschaften, Einstellungen und Werte einer Figur, die sich im Gespräch zeigen","Nur das Aussehen der Figur","Die Biografie Lessings","Die Anzahl der Repliken"],e:"Leitfrage: Was zeigt die Szene über das Wesen und die Einstellungen der Figur?"},
+{t:"mc",q:"Was untersucht man beim Aspekt „Repräsentation des Standes“?",o:["Inwiefern eine Figur typische Werte und Verhaltensweisen ihres Standes (Adel/Hof oder Bürgertum) verkörpert","Wo die Figur wohnt","Wie viel Geld die Figur hat, in Zahlen","Ob die Figur verheiratet ist"],e:"Leitfrage: Steht die Figur für höfische Verstellung und Willkür oder für bürgerliche Tugend?"},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Marinelli will sich in I,6 für den Prinzen unentbehrlich machen.“",o:["Absichten","Redestrategien","Beziehung","Repräsentation des Standes"],e:"Es geht um Marinellis Ziel, also um seine Absicht."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Marinelli spricht in Andeutungen und lässt den Prinzen selbst die Schlüsse ziehen.“",o:["Redestrategien","Absichten","Charakter/Haltungen","Repräsentation des Standes"],e:"Es geht darum, wie Marinelli sprachlich vorgeht."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Formal ist der Prinz überlegen, tatsächlich lenkt Marinelli ihn.“",o:["Beziehung","Absichten","Redestrategien","Charakter/Haltungen"],e:"Es geht um das Verhältnis von Über- und Unterordnung."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Der Prinz handelt sprunghaft und lässt sich von seinen Gefühlen leiten.“",o:["Charakter/Haltungen","Redestrategien","Beziehung","Absichten"],e:"Hier werden Eigenschaften des Prinzen beschrieben."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Dass der Prinz ein Todesurteil ‚recht gern‘ unterschreiben will, zeigt die Willkür des absolutistischen Herrschers.“",o:["Repräsentation des Standes","Redestrategien","Beziehung","Absichten"],e:"Das Verhalten wird als typisch für den Herrscherstand gedeutet."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Odoardo macht Claudia in II,4 Vorwürfe und lässt sie kaum ausreden.“",o:["Redestrategien","Absichten","Repräsentation des Standes","Charakter/Haltungen"],e:"Vorwürfe und Unterbrechungen sind sprachliche Strategien."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Odoardo verfolgt das Ziel, seine Familie vom Hof fernzuhalten.“",o:["Absichten","Beziehung","Redestrategien","Charakter/Haltungen"],e:"„Verfolgt das Ziel“ zeigt: Es geht um die Absicht."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Odoardo bestimmt das Gespräch, Claudia ordnet sich unter und beschwichtigt.“",o:["Beziehung","Absichten","Repräsentation des Standes","Redestrategien"],e:"Es geht um die Rollenverteilung zwischen den Ehepartnern."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Odoardo zeigt sich als strenger, misstrauischer und leicht reizbarer Mann.“",o:["Charakter/Haltungen","Beziehung","Absichten","Redestrategien"],e:"Es werden Eigenschaften Odoardos beschrieben."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Odoardo verkörpert die bürgerliche Tugendmoral und das Misstrauen gegenüber dem Hof.“",o:["Repräsentation des Standes","Charakter/Haltungen","Absichten","Beziehung"],e:"„Verkörpert die bürgerliche …“: Die Figur steht für die Werte ihres Standes."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Der Prinz will in III,5 Emilias Vertrauen gewinnen und sie bei sich behalten.“",o:["Absichten","Redestrategien","Beziehung","Repräsentation des Standes"],e:"Es geht um das Ziel des Prinzen."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Der Prinz überhäuft Emilia mit Beteuerungen und lässt sie kaum zu Wort kommen.“",o:["Redestrategien","Charakter/Haltungen","Absichten","Beziehung"],e:"Beteuerungen und das Dominieren des Gesprächs sind sprachliches Vorgehen."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Emilia ist dem Prinzen ausgeliefert und kann sich ihm gegenüber kaum behaupten.“",o:["Beziehung","Redestrategien","Absichten","Repräsentation des Standes"],e:"Es geht um das Machtverhältnis zwischen den beiden."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Der Prinz behandelt Emilia so, als stünde ihm zu, was er begehrt.“",o:["Repräsentation des Standes","Redestrategien","Charakter/Haltungen","Absichten"],e:"Das Anspruchsdenken wird als typisch für den absolutistischen Herrscher gedeutet."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Marinelli tarnt in II,10 seinen Plan als ehrenvollen Auftrag des Prinzen.“",o:["Redestrategien","Absichten","Beziehung","Charakter/Haltungen"],e:"Die Tarnung ist sein sprachliches Vorgehen, die Absicht wäre: Appiani von der Hochzeit fernhalten."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Marinelli will Appiani noch am Hochzeitstag aus der Stadt bringen.“",o:["Absichten","Redestrategien","Beziehung","Repräsentation des Standes"],e:"Hier steht das Ziel im Mittelpunkt."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Appiani zeigt sich aufrichtig, stolz und unbestechlich.“",o:["Charakter/Haltungen","Beziehung","Redestrategien","Absichten"],e:"Es werden Eigenschaften Appianis beschrieben."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Appiani und Marinelli begegnen sich mit offener Feindschaft, am Ende steht eine Duellforderung.“",o:["Beziehung","Absichten","Redestrategien","Repräsentation des Standes"],e:"Es geht um das Verhältnis der beiden Figuren."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Appiani steht für einen Adligen, der das Hofleben ablehnt und bürgerliche Werte schätzt.“",o:["Repräsentation des Standes","Charakter/Haltungen","Beziehung","Absichten"],e:"Appiani wird als Vertreter einer bestimmten Haltung innerhalb des Adels gedeutet."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Orsina stellt Marinelli mit spöttischer Ironie bloß.“",o:["Redestrategien","Absichten","Beziehung","Repräsentation des Standes"],e:"Spott und Ironie sind sprachliche Mittel."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Orsina will sich am Prinzen rächen.“",o:["Absichten","Charakter/Haltungen","Redestrategien","Beziehung"],e:"Rache ist ihr Ziel."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „An Orsina zeigt sich, wie schnell man bei Hofe fallen gelassen wird.“",o:["Repräsentation des Standes","Beziehung","Absichten","Redestrategien"],e:"Ihr Schicksal steht für die Mechanismen des höfischen Lebens."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Emilia will lieber sterben, als verführt zu werden.“",o:["Absichten","Beziehung","Redestrategien","Repräsentation des Standes"],e:"Es geht um ihr Ziel in V,7."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Für Emilia steht die Unschuld über dem eigenen Leben, ein Kernwert bürgerlicher Tugend.“",o:["Repräsentation des Standes","Absichten","Beziehung","Redestrategien"],e:"Ihre Haltung wird als typisch bürgerlich gedeutet."},
+{t:"mc",q:"Zu welchem Aspekt gehört diese Beobachtung? „Zwischen Vater und Tochter herrscht ein Verhältnis von Autorität und Gehorsam, doch in V,7 drängt Emilia den Vater zur Tat.“",o:["Beziehung","Charakter/Haltungen","Absichten","Redestrategien"],e:"Es geht um das Verhältnis und wie es sich verschiebt."}
+],cards:[["Absichten","Was will die Figur erreichen? „Sie verfolgt das Ziel, …“"],["Redestrategien","Wie geht die Figur sprachlich vor? Schmeicheln, drohen, ausweichen, Ironie, Fragen, Unterbrechungen"],["Beziehung","Wie stehen die Figuren zueinander? Wer dominiert? Verändert sich das Verhältnis?"],["Charakter/Haltungen","Welche Eigenschaften, Einstellungen und Werte zeigt die Figur?"],["Repräsentation des Standes","Wofür steht die Figur? Höfische Verstellung und Willkür oder bürgerliche Tugend?"]]},
+{id:"aufbau",title:"Aufbau und Formulierungen",desc:"Basissatz, Gliederung, Zitieren, Sprache",items:[
+{t:"order",q:"Bring die Teile einer Szeneninterpretation in die richtige Reihenfolge.",o:["Einleitung mit Basissatz und Deutungshypothese","Einordnung der Szene in den Handlungszusammenhang","Knappe Inhaltsangabe der Szene","Analyse nach Aspekten mit Textbelegen","Schluss mit Fazit und Überprüfung der Deutungshypothese"],e:"So ist die Interpretation klar gegliedert. Die Analyse ist der längste Teil."},
+{t:"mc",q:"Was gehört in einen vollständigen Basissatz?",o:["Autor, Titel, Gattung, Erscheinungs- oder Uraufführungsjahr und Thema der Szene","Nur der Titel und die eigene Meinung","Die ganze Handlung des Dramas","Eine Liste aller Figuren"],e:"Beispiel: „In der Szene II,4 aus Gotthold Ephraim Lessings bürgerlichem Trauerspiel „Emilia Galotti“ (1772) geht es um …“"},
+{t:"mc",q:"Was fehlt in diesem Basissatz? „In der Szene II,4 aus „Emilia Galotti“ streiten Odoardo und Claudia über die Erziehung ihrer Tochter.“",o:["Autor, Gattung und Jahr","Das Thema","Die Szenenangabe","Der Titel"],e:"Ergänzt: „… aus Gotthold Ephraim Lessings bürgerlichem Trauerspiel „Emilia Galotti“ (1772) …“"},
+{t:"mc",q:"In welchem Tempus schreibt man eine Interpretation?",o:["Präsens","Präteritum","Perfekt","Futur"],e:"Interpretationen und Inhaltsangaben stehen im Präsens, Vorzeitiges im Perfekt."},
+{t:"mc",q:"Welche Angabe ist ein vollständiger Textbeleg?",o:["(II,4, Z. 12 f.)","(irgendwo am Anfang)","(Lessing)","(Emilia Galotti)"],e:"Belege nennen Akt, Szene und Zeile, so wie ihr es im Unterricht vereinbart habt."},
+{t:"mc",q:"Welcher Satz gibt eine Äußerung korrekt in indirekter Rede wieder?",o:["Odoardo sagt, er sei mit dem Leben in der Stadt nicht einverstanden.","Odoardo sagt, er ist mit dem Leben in der Stadt nicht einverstanden war.","Odoardo sagt: Ich sei nicht einverstanden.","Odoardo sagte, er wäre nicht einverstanden gewesen sein."],e:"In indirekter Rede steht der Konjunktiv I: „er sei“."},
+{t:"mc",q:"Welches Verb passt? „Claudia ___ ihren Mann, indem sie seine Sorgen herunterspielt.“",o:["beschwichtigt","bedroht","verspottet","befiehlt"],e:"Beschwichtigen heißt beruhigen, jemanden besänftigen."},
+{t:"mc",q:"Welches Verb passt? „Marinelli ___ Appiani, er handle gegen die Ehre, wenn er den Auftrag ablehne.“",o:["unterstellt","bestätigt","gesteht","bewundert"],e:"Unterstellen heißt jemandem etwas (Negatives) zuschreiben, ohne es zu beweisen."},
+{t:"mc",q:"Welches Verb passt? „Auf die direkte Frage ___ Marinelli ___, indem er das Thema wechselt.“",o:["weicht … aus","gibt … zu","stimmt … zu","hört … auf"],e:"Ausweichen ist eine typische Redestrategie Marinellis."},
+{t:"mc",q:"Welcher Satz verbindet Beobachtung, Beleg und Deutung am besten?",o:["Marinelli spricht nur in Andeutungen (vgl. I,6), wodurch er den Prinzen gezielt verunsichert und lenkt.","Marinelli redet in I,6 viel.","In I,6 steht: Marinelli spricht mit dem Prinzen.","Ich finde Marinelli unsympathisch."],e:"Gute Analysesätze nennen, was auffällt, belegen es und deuten die Wirkung oder Funktion."},
+{t:"mc",q:"Welcher Fehler steckt in diesem Satz? „In der Szene sagte der Prinz, dass er Emilia liebt.“",o:["Falsches Tempus (Präteritum statt Präsens)","Fehlender Titel","Falsche Figur","Kein Fehler"],e:"Richtig: „In der Szene sagt der Prinz, er liebe Emilia.“"},
+{t:"mc",q:"Welcher Fehler steckt in dieser Einleitung? „In der Szene aus Lessings Komödie „Emilia Galotti“ (1772) …“",o:["Falsche Gattung","Falsches Jahr","Falscher Autor","Falscher Titel"],e:"„Emilia Galotti“ ist ein bürgerliches Trauerspiel, keine Komödie."},
+{t:"mc",q:"Welcher Fehler steckt hier? „Die Szene ist sehr spannend und gut geschrieben, deshalb gefällt sie mir.“",o:["Persönliche Wertung statt Analyse","Falsches Tempus","Fehlende indirekte Rede","Kein Fehler"],e:"In der Analyse wird nicht bewertet, ob einem etwas gefällt. Man deutet Funktion und Wirkung."},
+{t:"mc",q:"Was gehört in die Einordnung in den Handlungszusammenhang?",o:["Was vor der Szene geschehen ist und welche Bedeutung die Szene für den weiteren Verlauf hat","Eine vollständige Nacherzählung des ganzen Dramas","Lessings Lebenslauf","Die eigene Meinung zum Stück"],e:"Die Einordnung ist knapp: Vorgeschichte der Szene und ihre Funktion im Drama."},
+{t:"mc",q:"Was ist bei der Inhaltsangabe der Szene wichtig?",o:["Knapp, sachlich, im Präsens, ohne wörtliche Zitate","Ausführlich mit vielen Zitaten","Im Präteritum wie eine Erzählung","Mit eigener Bewertung"],e:"Die Inhaltsangabe fasst nur das Wesentliche der Szene zusammen."},
+{t:"mc",q:"Was gehört in den Schluss?",o:["Ein Fazit, das die Ergebnisse bündelt und die Deutungshypothese überprüft","Neue Aspekte, die noch nicht untersucht wurden","Eine Inhaltsangabe","Die Aufgabenstellung"],e:"Der Schluss fasst zusammen und kann die Szene auf das ganze Drama beziehen."},
+{t:"mc",q:"Was ist eine Deutungshypothese?",o:["Eine erste, begründete Vermutung zur Bedeutung der Szene, die in der Analyse überprüft wird","Eine Zusammenfassung des ganzen Dramas","Ein wörtliches Zitat","Eine Frage an die Lehrkraft"],e:"Sie steht am Ende der Einleitung und gibt der Analyse eine Richtung."},
+{t:"mc",q:"Welche Formulierung leitet eine Deutung ein?",o:["„Dies verdeutlicht, dass …“","„Danach sagt er …“","„Dann geht sie ab.“","„Ich glaube nicht …“"],e:"Weitere Beispiele: „Dadurch wird deutlich, …“, „Damit verfolgt er das Ziel, …“, „Dies lässt darauf schließen, …“"}
+]}
+];
+const KEY="emiliaTraining.v1";let S={done:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)||S}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById("app");
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const allItems=m=>m.items.map((it,i)=>({...it,key:m.id+"-"+i,mod:m.id}));
+const pct=m=>{const n=m.items.length;let d=0;for(let i=0;i<n;i++)if(S.done[m.id+"-"+i])d++;return Math.round(d/n*100)};
+let R=null;
+function home(){
+ R=null;
+ app.innerHTML=`<section class="check"><h2>Klausur-Check</h2><p>21 gemischte Aufgaben aus allen Bausteinen. Am Ende siehst du, was du noch üben solltest.</p><div class="row"><button class="btn pri" id="ck">Check starten</button></div></section>
+ <div class="tiles">${D.map(m=>`<section class="tile"><h2>${m.title}</h2><p>${m.desc} · ${m.items.length} Aufgaben</p>
+ <div class="bar" role="progressbar" aria-valuenow="${pct(m)}" aria-valuemin="0" aria-valuemax="100" aria-label="Fortschritt ${m.title}"><i style="width:${pct(m)}%"></i></div>
+ <div class="row"><button class="btn pri" data-p="${m.id}">Üben</button>${m.cards?`<button class="btn" data-c="${m.id}">Karteikarten</button>`:""}<span class="small">${pct(m)} % sicher</span></div></section>`).join("")}</div>
+ <footer class="row"><button class="btn" id="rs">Fortschritt zurücksetzen</button></footer>`;
+ app.querySelector("#ck").onclick=()=>start(null);
+ app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>start(b.dataset.p));
+ app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>cards(b.dataset.c));
+ app.querySelector("#rs").onclick=()=>{const w=document.createElement("div");w.className="modal";w.innerHTML=`<div role="dialog" aria-modal="true"><p><b>Fortschritt wirklich löschen?</b></p><p class="small">Alle Markierungen „sicher“ auf diesem Gerät werden entfernt.</p><div class="row"><button class="btn pri" id="y">Löschen</button><button class="btn" id="n">Abbrechen</button></div></div>`;document.body.appendChild(w);w.querySelector("#n").focus();w.querySelector("#n").onclick=()=>w.remove();w.querySelector("#y").onclick=()=>{S={done:{}};save();w.remove();home()}};
+ window.scrollTo(0,0);
+}
+function start(mid){
+ let q;
+ if(mid){const m=D.find(x=>x.id===mid);const it=allItems(m);const open=sh(it.filter(x=>!S.done[x.key])),known=sh(it.filter(x=>S.done[x.key]));q=open.concat(known).slice(0,10);q=sh(q)}
+ else{q=[];D.forEach(m=>q.push(...sh(allItems(m)).slice(0,3)));q=sh(q)}
+ R={mid,q,i:0,wrong:[],rep:false,score:{},first:0,total:q.length};
+ ask();
+}
+function ask(){
+ if(R.i>=R.q.length){if(R.mid&&R.wrong.length&&!R.rep){R.q=sh(R.wrong);R.wrong=[];R.i=0;R.rep=true;}else return result()}
+ const it=R.q[R.i];const title=R.mid?D.find(m=>m.id===R.mid).title:"Klausur-Check";
+ const done=R.rep?R.i:R.i;const n=R.q.length;
+ let body;
+ if(it.t==="mc"){const ord=sh(it.o.map((t,j)=>({t,j})));body=`<div class="opts">${ord.map(o=>`<button class="opt" data-j="${o.j}">${esc(o.t)}</button>`).join("")}</div>`}
+ else{body=`<ol class="chosen" id="ch"></ol><div class="opts">${sh(it.o.map((t,j)=>({t,j}))).map(o=>`<button class="opt" data-j="${o.j}">${esc(o.t)}</button>`).join("")}</div><div class="row"><button class="btn" id="rz">Zurücksetzen</button><button class="btn pri" id="pr" disabled>Prüfen</button></div>`}
+ app.innerHTML=`<div class="head"><button class="btn" id="bk">← Übersicht</button><span class="small">${R.rep?"Wiederholung · ":""}${title} · ${done+1} von ${n}</span></div>
+ <div class="prog"><i style="width:${Math.round(done/n*100)}%"></i></div>
+ <div class="q">${it.q}</div>${body}<div id="fb"></div>`;
+ app.querySelector("#bk").onclick=home;
+ if(it.t==="mc"){app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===0;app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.j===0)x.classList.add("ok")});if(!ok)b.classList.add("bad");answer(it,ok,"")})}
+ else{const seq=[];const ch=app.querySelector("#ch"),pr=app.querySelector("#pr");
+  const draw=()=>{ch.innerHTML=seq.map(j=>`<li>${esc(it.o[j])}</li>`).join("");app.querySelectorAll(".opts .opt").forEach(x=>x.disabled=seq.includes(+x.dataset.j));pr.disabled=seq.length!==it.o.length};
+  app.querySelectorAll(".opts .opt").forEach(b=>b.onclick=()=>{seq.push(+b.dataset.j);draw();const nx=app.querySelector(".opts .opt:not([disabled])");(nx||pr).focus()});
+  app.querySelector("#rz").onclick=()=>{seq.length=0;draw()};
+  pr.onclick=()=>{const ok=seq.every((j,k)=>j===k);app.querySelector("#rz").disabled=true;pr.disabled=true;answer(it,ok,ok?"":`Richtige Reihenfolge:<ol>${it.o.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`)}}
+ window.scrollTo(0,0);
+}
+function answer(it,ok,extra){
+ if(!R.rep){const s=R.score[it.mod]||(R.score[it.mod]={r:0,n:0});s.n++;if(ok){s.r++;R.first++}}
+ if(ok)S.done[it.key]=true;else{delete S.done[it.key];R.wrong.push(it)}save();
+ const fb=app.querySelector("#fb");fb.innerHTML=`<div class="fb ${ok?"ok":"bad"}" role="status"><b>${ok?"Richtig.":"Nicht ganz."}</b>${esc(it.e)}${extra}</div><div class="row"><button class="btn pri" id="nx">Weiter</button></div>`;
+ const nx=fb.querySelector("#nx");nx.onclick=()=>{R.i++;ask()};nx.focus({preventScroll:true});fb.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function result(){
+ const p=Math.round(R.first/R.total*100);
+ let detail="";
+ if(!R.mid){const rows=D.map(m=>{const s=R.score[m.id]||{r:0,n:0};return{m,s}});const weak=rows.filter(x=>x.s.n&&x.s.r/x.s.n<.67);
+  detail=`<h3 style="margin-top:18px">Ergebnis nach Bausteinen</h3><div class="res">${rows.map(x=>`<div><div><b>${x.m.title}</b><div class="bar"><i style="width:${x.s.n?Math.round(x.s.r/x.s.n*100):0}%"></i></div></div><span>${x.s.r} / ${x.s.n}</span></div>`).join("")}</div>
+  <p>${weak.length?"Übe noch einmal: <b>"+weak.map(x=>x.m.title).join(", ")+"</b>.":"Stark, in allen Bausteinen sicher!"}</p>`}
+ app.innerHTML=`<div class="head"><span class="small">${R.mid?D.find(m=>m.id===R.mid).title:"Klausur-Check"}</span></div>
+ <p class="big">${R.first} / ${R.total}</p><p>beim ersten Versuch richtig (${p} %).${R.mid&&R.rep?" Die falschen Aufgaben hast du danach wiederholt.":""}</p>${detail}
+ <div class="row"><button class="btn pri" id="ag">Noch eine Runde</button><button class="btn" id="hm">Zur Übersicht</button></div>`;
+ app.querySelector("#ag").onclick=()=>start(R.mid);app.querySelector("#hm").onclick=home;window.scrollTo(0,0);
+}
+function cards(mid){
+ const m=D.find(x=>x.id===mid);let c=sh(m.cards),i=0,f=false;
+ const draw=()=>{app.innerHTML=`<div class="head"><button class="btn" id="bk">← Übersicht</button><span class="small">${m.title} · Karte ${i+1} von ${c.length}</span></div>
+ <button class="card" id="cd" aria-label="Karte umdrehen">${f?`<span class="b">${esc(c[i][1])}</span>`:`<span class="f">${esc(c[i][0])}</span>`}</button>
+ <p class="small">Antippen zum Umdrehen.</p><div class="row"><button class="btn" id="pv" ${i?"":"disabled"}>← Zurück</button><button class="btn pri" id="nx">${i<c.length-1?"Weiter →":"Fertig"}</button><button class="btn" id="mx">Mischen</button></div>`;
+ app.querySelector("#bk").onclick=home;
+ app.querySelector("#cd").onclick=()=>{f=!f;draw();app.querySelector("#cd").focus()};
+ app.querySelector("#pv").onclick=()=>{i--;f=false;draw()};
+ app.querySelector("#nx").onclick=()=>{if(i<c.length-1){i++;f=false;draw()}else home()};
+ app.querySelector("#mx").onclick=()=>{c=sh(c);i=0;f=false;draw()}};
+ draw();window.scrollTo(0,0);
+}
+document.addEventListener("keydown",e=>{if(!R&&!document.getElementById("cd"))return;const cd=document.getElementById("cd");if(cd&&(e.key==="ArrowRight"))document.getElementById("nx").click();if(cd&&e.key==="ArrowLeft"){const p=document.getElementById("pv");if(!p.disabled)p.click()}});
+home();
+}
+</script>
+</body>
+</html>
