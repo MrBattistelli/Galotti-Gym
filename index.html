@@ -42,6 +42,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .check{background:var(--soft);border-radius:14px;padding:16px;margin-bottom:14px}
 .check h2{font-size:24px}
 .check p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.teil2{display:block;margin-bottom:14px;padding:16px;border-radius:14px;border:2px solid var(--red);background:var(--bg);color:var(--ink);text-decoration:none}.teil2 b{display:block;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:24px;line-height:1.1;color:var(--red)}.teil2 span{display:block;margin-top:6px;color:var(--mut);font-size:15px}.teil2 i{font-style:normal;font-weight:700;color:var(--red)}
 .head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
 .q{font-size:20px;font-weight:650;margin:6px 0 14px}
 .q blockquote{margin:10px 0 0;padding:10px 14px;border-left:4px solid var(--red);background:var(--soft);font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:500;font-style:italic}
@@ -243,7 +244,7 @@ const pct=m=>{const n=m.items.length;let d=0;for(let i=0;i<n;i++)if(S.done[m.id+
 let R=null;
 function home(){
  R=null;
- app.innerHTML=`<section class="check"><h2>Klausur-Check</h2><p>21 gemischte Aufgaben aus allen Bausteinen. Am Ende siehst du, was du noch üben solltest.</p><div class="row"><button class="btn pri" id="ck">Check starten</button></div></section>
+ app.innerHTML=`<a class="teil2" href="werkstatt.html"><b>Teil 2: Szenen-Werkstatt</b><span>Szenen selbstständig interpretieren: Belege finden, Analysesätze bauen, eigene Sätze schreiben.</span><span><i>Zur Werkstatt →</i></span></a><section class="check"><h2>Klausur-Check</h2><p>21 gemischte Aufgaben aus allen Bausteinen. Am Ende siehst du, was du noch üben solltest.</p><div class="row"><button class="btn pri" id="ck">Check starten</button></div></section>
  <div class="tiles">${D.map(m=>`<section class="tile"><h2>${m.title}</h2><p>${m.desc} · ${m.items.length} Aufgaben</p>
  <div class="bar" role="progressbar" aria-valuenow="${pct(m)}" aria-valuemin="0" aria-valuemax="100" aria-label="Fortschritt ${m.title}"><i style="width:${pct(m)}%"></i></div>
  <div class="row"><button class="btn pri" data-p="${m.id}">Üben</button>${m.cards?`<button class="btn" data-c="${m.id}">Karteikarten</button>`:""}<span class="small">${pct(m)} % sicher</span></div></section>`).join("")}</div>

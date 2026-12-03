@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Szenen-Werkstatt · Emilia Galotti</title>
+<style>
+/* Gestaltung wie Teil 1: Bühnenrot, Weiß bzw. Nachtschwarz, Ocker als Akzent,
+   Serifenschrift des Systems für Titel und Szenentext, Systemsans für alles andere. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#130b0d);--ink:light-dark(#1d1416,#f3ecec);--mut:light-dark(#6b5a5d,#b9a9ac);
+--red:light-dark(#8e1a2e,#c8445a);--redbg:light-dark(#8e1a2e,#4a0f1a);--soft:light-dark(#f7eef0,#22151a);
+--line:light-dark(#e4d6d9,#3a2a2f);--ok:light-dark(#1f6b3a,#6fd193);--okbg:light-dark(#e7f4ec,#12261a);
+--bad:light-dark(#a3241b,#ff8a7e);--badbg:light-dark(#fbe9e7,#2b1210);--gold:light-dark(#b07a12,#e3b04b);
+--goldbg:light-dark(#fbf1d9,#2e2410);--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:24px}h3{font-size:20px}
+p{margin:8px 0}
+a{color:var(--red)}
+.top{background:var(--redbg);color:#fff;padding:18px max(5vw,16px) 24px}
+.topin{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center}
+.top h1{font-size:clamp(30px,6vw,44px)}
+.top p{margin:8px 0 0;color:#f3dfe3;font-size:16px}
+.top a.zu1{display:inline-block;color:#fff;font-size:15px;margin-bottom:10px;padding:6px 0;text-underline-offset:3px}
+.top svg{width:150px;height:118px;display:block}
+main{max-width:760px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[role=button]:focus-visible,[role=option]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.intro{background:var(--soft);border-radius:14px;padding:16px;margin-bottom:14px}
+.intro p{color:var(--ink);font-size:16px}
+.tiles{display:grid;gap:12px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.tile h2{font-size:22px}
+.tile p{margin:6px 0 10px;color:var(--mut);font-size:15px}
+.stufe{font-size:13px!important;font-weight:700;letter-spacing:.03em;color:var(--red)!important;margin:0 0 6px!important;display:flex;gap:8px;align-items:center}
+.dots{display:inline-flex;gap:3px}.dots i{width:14px;height:6px;border-radius:3px;background:var(--line)}.dots i.an{background:var(--red)}
+.bar{height:8px;border-radius:8px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.btn{min-height:46px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.klein{min-height:40px;padding:6px 12px;font-size:15px}
+.link{background:none;border:0;padding:4px 2px;color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.small{font-size:14px;color:var(--mut)}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.prog{height:6px;border-radius:6px;background:var(--soft);overflow:hidden;margin-bottom:14px}.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--red);margin:0 0 4px}
+.q{font-size:21px;font-weight:650;margin:4px 0 10px;font-family:inherit;line-height:1.35}
+.auftrag{margin-bottom:14px}
+blockquote.satz{margin:10px 0 14px;padding:12px 14px;border-left:4px solid var(--red);background:var(--soft);font-family:var(--serif);font-size:18px}
+.opts{display:grid;gap:10px}
+.opt{display:block;text-align:left;min-height:50px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:17px;width:100%}
+label.opt{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+label.opt input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--red)}
+label.opt:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+label.opt:has(input:checked){border-color:var(--red)}
+.opt.sel{border-color:var(--red)}
+.opt.ok,label.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad,label.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.soll{border-style:dashed;border-color:var(--ok)}
+.opt[disabled],label.opt.zu{cursor:default}
+.fb{margin-top:14px;padding:14px;border-radius:12px;border:1px solid var(--line)}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}.fb.bad{background:var(--badbg);border-color:var(--bad)}.fb.teil{background:var(--goldbg);border-color:var(--gold)}
+.fb>b:first-child{display:block;margin-bottom:4px;font-size:18px}
+.fb ul,.fb ol{margin:6px 0 0;padding-left:22px}
+.fb li{margin:4px 0}
+.muster{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--soft);border-left:4px solid var(--gold)}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--soft);border:1px solid var(--line);color:var(--ink);margin:2px 0}
+.badge.ok{background:var(--okbg);border-color:var(--ok)}.badge.bad{background:var(--badbg);border-color:var(--bad)}.badge.gold{background:var(--goldbg);border-color:var(--gold)}
+.big{font-family:var(--serif);font-size:clamp(40px,10vw,64px);font-weight:700;color:var(--red);line-height:1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:20}
+.modal>div{background:var(--bg);border-radius:14px;padding:20px;max-width:440px}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+/* Szenenwahl */
+.szwahl{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.szk{display:grid;gap:4px;text-align:left;cursor:pointer;font-size:16px}
+.szk .szid{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--red)}
+/* Szenentext */
+.szbox{border:1px solid var(--line);border-radius:14px;padding:12px 0 14px;background:var(--bg);margin:10px 0}
+.szkopf{padding:0 14px;font-weight:700}
+.hinweis{margin:4px 14px 10px;padding:8px 10px;border-radius:8px;background:var(--soft);font-size:14px;color:var(--ink)}
+.zeilen{font-family:var(--serif);font-size:max(17px,1.1rem);line-height:1.55;padding-right:8px}
+.z{display:grid;grid-template-columns:3.2em minmax(0,1fr);column-gap:.6em;padding:2px 8px 2px 0;border-left:4px solid transparent;border-radius:0 8px 8px 0;scroll-margin:90px 0 120px}
+.z.neu{margin-top:.45em}
+.z .nr{font:600 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--mut);text-align:right;padding-top:.5em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.z .sp{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.8em;letter-spacing:.06em;text-transform:uppercase}
+.nt{font-style:italic;color:var(--mut)}
+[role=listbox] .z{cursor:pointer}
+.z[aria-selected=true]{background:var(--soft);border-left-color:var(--red)}
+.z[aria-selected=true] .nr{color:var(--red)}
+.z.ok{background:var(--okbg);border-left-color:var(--ok)}
+.z.bad{background:var(--badbg);border-left-color:var(--bad)}
+.z.soll{box-shadow:inset 0 0 0 2px var(--ok)}
+.z:focus-visible{outline-offset:-2px}
+.z.grenze{border-top:3px solid var(--red);margin-top:14px;padding-top:6px;border-radius:0}
+.z.grenze.ok{border-top-color:var(--ok)}
+.szdet{margin:10px 0}
+.szdet>summary,.hilfe>summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0;color:var(--red)}
+.aktion{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.aktion #anz{flex:1 1 180px;font-size:15px}
+/* Satzbaukasten */
+fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;margin:0 0 12px}
+legend{font-weight:700;padding:0 6px;font-size:18px}
+.nrk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;margin-right:4px}
+.erk:not(:empty){margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:16px}
+.vorschau{padding:12px 14px;border-radius:12px;border:2px dashed var(--line);margin:4px 0 0}
+.vorschau p{font-family:var(--serif);font-size:18px;margin:4px 0 0}
+/* Fehlerjagd */
+.fj{font-family:var(--serif);font-size:19px;line-height:2;padding:14px 16px;border:1px solid var(--line);border-radius:14px;margin:10px 0}
+.fj p{margin:0}
+.ch{cursor:pointer;border-radius:4px;padding:2px 1px;text-decoration:underline dotted var(--mut) 1px;text-underline-offset:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ch[aria-pressed=true]{background:var(--goldbg);text-decoration:underline solid var(--gold) 3px}
+.ch[data-m]::after{content:attr(data-m);font:700 12px/1 system-ui,sans-serif;background:var(--gold);color:#fff;border-radius:10px;padding:2px 6px;margin-left:4px;vertical-align:3px}
+.ch.ok{background:var(--okbg);text-decoration:underline solid var(--ok) 3px}
+.ch.halb{background:var(--goldbg);text-decoration:underline wavy var(--gold) 2px}
+.ch.bad{background:var(--badbg);text-decoration:line-through var(--bad) 2px}
+.ch.verpasst{background:var(--badbg);text-decoration:underline wavy var(--bad) 2px}
+.markiert ol{padding-left:0;list-style:none;display:grid;gap:10px;margin:8px 0}
+.markiert li{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.markiert q{font-family:var(--serif);display:block;margin-bottom:6px}
+.markiert label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:6px 10px;max-width:100%}
+mark.korr{background:var(--okbg);color:inherit;border-bottom:2px solid var(--ok);padding:1px 2px}
+dl.arten dt{font-weight:700;margin-top:8px}dl.arten dd{margin:2px 0 0}
+/* Werkstatt */
+.stepper{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 16px}
+.step{min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);padding:6px 12px 6px 6px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.step span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--soft)}
+li[aria-current=step] .step{border-color:var(--red);background:var(--soft)}
+li[aria-current=step] .step span{background:var(--red);color:#fff}
+.step[disabled]{opacity:.45;cursor:default}
+.tipp{padding:10px 12px;border-radius:10px;background:var(--goldbg);border-left:4px solid var(--gold)}
+.satzk{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.lbl{display:block;font-weight:700;margin:8px 0 4px;font-size:15px}
+textarea{width:100%;min-height:140px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:17px;line-height:1.5;resize:vertical}
+.zwei{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin:8px 0}
+.zwei>div{padding:12px;border-radius:12px;background:var(--soft)}
+.zwei h4{margin:0 0 6px;font-size:15px}
+.eigen{white-space:pre-wrap;font-family:var(--serif);font-size:17px;margin:0}
+.phasen{padding-left:22px}.phasen li{margin:8px 0}
+.druck{border:1px solid var(--line);border-radius:14px;padding:20px}
+.druck h3{margin-top:16px}
+.druck .eigen{border-bottom:1px solid var(--line);padding-bottom:10px}
+@media(max-width:600px){.topin{grid-template-columns:minmax(0,1fr) 96px}.top svg{width:96px;height:76px}.q{font-size:19px}.z{grid-template-columns:2.6em minmax(0,1fr);column-gap:.45em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+ .top,.noprint,.head,footer,.stepper{display:none!important}
+ body{background:#fff;color:#000;font-size:12pt}
+ main{max-width:none;padding:0}
+ .druck{border:0;padding:0}
+ .small,.nt{color:#333}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+<div><a class="zu1" href="index.html">← Teil 1: Galotti-Gym</a><h1>Szenen-Werkstatt</h1><p>Emilia Galotti · Teil 2: Szenen selbstständig interpretieren</p></div>
+<svg viewBox="0 0 150 118" aria-hidden="true">
+<rect x="4" y="4" width="142" height="110" rx="4" fill="#2a070e"/>
+<path d="M4 4h142v14H4z" fill="#b8323f"/>
+<path d="M4 18c18 10 22 50 14 96H4z" fill="#a52535"/><path d="M146 18c-18 10-22 50-14 96h14z" fill="#a52535"/>
+<path d="M18 18c6 30 6 60-2 96" stroke="#7a1422" stroke-width="2" fill="none"/><path d="M132 18c-6 30-6 60 2 96" stroke="#7a1422" stroke-width="2" fill="none"/>
+<path d="M30 108h90" stroke="#e3b04b" stroke-width="2"/>
+<path d="M75 56c-11-6-24-7-36-4v42c12-3 25-2 36 4z" fill="#f3ecec"/>
+<path d="M75 56c11-6 24-7 36-4v42c-12-3-25-2-36 4z" fill="#e6d8da"/>
+<path d="M75 56v42" stroke="#9b8a8d" stroke-width="1.5"/>
+<g stroke="#b9a9ac" stroke-width="1.6" fill="none"><path d="M44 62c8-2 17-1 25 2M44 69c8-2 17-1 25 2M44 76c8-2 17-1 25 2M44 83c8-2 17-1 25 2"/><path d="M81 64c7-3 16-4 25-2M81 71c7-3 16-4 25-2M81 78c7-3 16-4 25-2"/></g>
+<path d="M81 85c7-3 16-4 25-2" stroke="#d8344a" stroke-width="2.4" fill="none"/>
+<path d="M118 26c-12 9-22 24-27 42l3 1c6-17 15-31 27-40z" fill="#e3b04b"/>
+<path d="M118 26c-4 10-12 22-22 30 7-11 14-22 22-30z" fill="#f0c86a"/>
+<path d="M91 68l-2 8 5-6z" fill="#e3b04b"/>
+</svg>
+</div></header>
+<main id="app"></main>
+<script>
+/* =====================================================================
+   DATEN DER SZENEN-WERKSTATT
+   Alle Inhalte der Werkstatt stehen hier. Zum Anpassen genügt es,
+   Texte zwischen den Anführungszeichen "..." oder zwischen den
+   Backticks `...` der Szenentexte zu ändern.
+
+   Szenentexte
+     Jede Zeile im Szenentext ist eine nummerierte Zeile in der App.
+     "Name: " am Zeilenanfang beginnt eine Replik. Der Name muss bei
+     "sprecher" der Szene stehen.
+     _Text zwischen Unterstrichen_ ist Nebentext und wird kursiv gesetzt.
+
+   Zeilenangaben
+     von/bis: erste und letzte Zeile einer Stelle.
+     zitat:   wörtlicher Text, der in diesen Zeilen stehen muss.
+     Belege in Texten: (II,10, Z. 5), (II,10, Z. 5 f.), (II,10, Z. 5-7).
+     Wer Zeilen im Szenentext einfügt oder löscht, verschiebt die
+     Nummern. Danach bitte die Tests laufen lassen (siehe README).
+
+   Aspekte: absichten, redestrategien, beziehung, charakter, stand
+   ===================================================================== */
+const DATEN = {
+
+  /* ---------- Die fünf Analyseaspekte (wie in Teil 1) ---------- */
+  aspekte: [
+    { id: "absichten", name: "Absichten", frage: "Was will die Figur erreichen?" },
+    { id: "redestrategien", name: "Redestrategien", frage: "Wie geht die Figur sprachlich vor, um ihr Ziel zu erreichen?" },
+    { id: "beziehung", name: "Beziehung", frage: "Wie stehen die Figuren zueinander? Wer dominiert, und verändert sich das Verhältnis?" },
+    { id: "charakter", name: "Charakter/Haltungen", frage: "Welche Eigenschaften, Einstellungen und Werte zeigt die Figur?" },
+    { id: "stand", name: "Repräsentation des Standes", frage: "Wofür steht die Figur: höfische Verstellung und Willkür oder bürgerliche Tugend?" }
+  ],
+
+  /* ---------- Szenen ---------- */
+  szenen: {
+    "II,4": {
+      titel: "Odoardo und Claudia",
+      ueberschrift: "Zweiter Aufzug, Vierter Auftritt",
+      kurz: "Am Hochzeitsmorgen streiten die Eltern über die Stadt, den Hof und den Prinzen.",
+      sprecher: ["Odoardo", "Claudia", "Pirro"],
+      text: `
+_Odoardo und Claudia Galotti. Pirro._
+Odoardo: Sie bleibt mir zu lang’ aus –
+Claudia: Noch einen Augenblick, Odoardo! Es würde sie
+schmerzen, deines Anblicks so zu verfehlen.
+Odoardo: Ich muß auch bey dem Grafen noch einsprechen.
+Kaum kann ichs erwarten, diesen würdigen jungen Mann
+meinen Sohn zu nennen. Alles entzückt mich an ihm. Und
+vor allem der Entschluß, in seinen väterlichen Thälern
+sich selbst zu leben.
+Claudia: Das Herz bricht mir, wenn ich hieran gedenke. –
+So ganz sollen wir sie verlieren, diese einzige geliebte
+Tochter?
+Odoardo: Was nennst du, sie verlieren? Sie in den Armen
+der Liebe zuwissen? Vermenge dein Vergnügen an ihr,
+nicht mit ihrem Glücke. – Du möchtest meinen alten
+Argwohn erneuern: – daß es mehr das Geräusch und die
+Zerstreuung der Welt, mehr die Nähe des Hofes war, als
+die Nothwendigkeit, unserer Tochter eine anständige
+Erziehung zu geben, was dich bewog, hier in der Stadt
+mit ihr zu bleiben; – fern von einem Manne und Vater,
+der euch so herzlich liebet.
+Claudia: Wie ungerecht, Odoardo! Aber laß mich heute nur
+ein einziges für diese Stadt, für diese Nähe des Hofes
+sprechen, die deiner strengen Tugend so verhaßt sind. –
+Hier, nur hier konnte die Liebe zusammen bringen, was
+für einander geschaffen war. Hier nur konnte der Graf
+Emilien finden; und fand sie.
+Odoardo: Das räum’ ich ein. Aber, gute Claudia, hattest
+du darum Recht, weil dir der Ausgang Recht giebt? – Gut,
+daß es mit dieser Stadterziehung so abgelaufen! Laß uns
+nicht weise seyn wollen, wo wir nichts, als glücklich
+gewesen! Gut, daß es so damit abgelaufen! – Nun haben
+sie sich gefunden, die für einander bestimmt waren: nun
+laß sie ziehen, wohin Unschuld und Ruhe sie rufen. – Was
+sollte der Graf hier? Sich bücken, schmeicheln und
+kriechen und die Marinellis auszustechen suchen? um
+endlich ein Glück zu machen, dessen er nicht bedarf? um
+endlich einer Ehre gewürdiget zu werden, die für ihn
+keine wäre? Pirro!
+Pirro: Hier bin ich.
+Odoardo: Geh und führe mein Pferd vor das Haus des
+Grafen. Ich komme nach, und will mich da wieder
+aufsetzen. _(Pirro geht ab.)_ – Warum soll der Graf hier
+dienen, wenn er dort selbst befehlen kann? – Dazu
+bedenkest du nicht, Claudia, daß durch unsere Tochter er
+es vollends mit dem Prinzen verderbt. Der Prinz haßt
+mich –
+Claudia: Vielleicht weniger, als du besorgest.
+Odoardo: Besorgest! Ich besorg’ auch so was!
+Claudia: Denn hab’ ich dir schon gesagt, daß der Prinz
+unsere Tochter gesehen hat?
+Odoardo: Der Prinz? Und wo das?
+Claudia: In der letzten Vegghia, bey dem Kanzler
+Grimaldi, die er mit seiner Gegenwart beehrte. Er
+bezeigte sich gegen sie so gnädig. – –
+Odoardo: So gnädig?
+Claudia: Er unterhielt sich mit ihr so lange – –
+Odoardo: Unterhielt sich mit ihr?
+Claudia: Schien von ihrer Munterkeit und ihrem Witze so
+bezaubert – –
+Odoardo: So bezaubert? –
+Claudia: Hat von ihrer Schönheit mit so vielen
+Lobeserhebungen gesprochen – –
+Odoardo: Lobeserhebungen? Und das alles erzählst du mir
+in einem Tone der Entzückung? O Claudia! eitle,
+thörichte Mutter!
+Claudia: Wie so?
+Odoardo: Nun gut, nun gut! Auch das ist so abgelaufen. –
+Ha! wenn ich mir einbilde – Das gerade wäre der Ort, wo
+ich am tödtlichsten zu verwunden bin! – Ein Wollüstling,
+der bewundert, begehrt. – Claudia! Claudia! der bloße
+Gedanke setzt mich in Wut. – Du hättest mir das sogleich
+sollen gemeldet haben. – Doch, ich möchte dir heute
+nicht gern etwas unangenehmes sagen. Und ich würde,
+_(indem sie ihn bey der Hand greift)_ wenn ich länger
+bliebe. – Drum laß mich! laß mich! – Gott befohlen,
+Claudia! – Kommt glücklich nach!
+`
+    },
+    "II,10": {
+      titel: "Marinelli und Appiani",
+      ueberschrift: "Zweiter Aufzug, Zehnter Auftritt",
+      kurz: "Marinelli überbringt Appiani einen Auftrag des Prinzen, und das Gespräch endet im Streit.",
+      sprecher: ["Marinelli", "Appiani"],
+      text: `
+_Marinelli. Appiani._
+Appiani: Nun, mein Herr?
+Marinelli: Ich komme von des Prinzen Durchlaucht.
+Appiani: Was ist zu seinem Befehle?
+Marinelli: Ich bin stolz, der Ueberbringer einer so
+vorzüglichen Gnade zu seyn. – Und wenn Graf Appiani
+nicht mit Gewalt einen seiner ergebensten Freunde in mir
+verkennen will – –
+Appiani: Ohne weitere Vorrede; wenn ich bitten darf.
+Marinelli: Auch das! – Der Prinz muß sogleich an den
+Herzog von Massa, in Angelegenheit seiner Vermählung mit
+dessen Prinzessinn Tochter, einen Bevollmächtigten
+senden. Er war lange unschlüßig, wen er dazu ernennen
+sollte. Endlich ist seine Wahl, Herr Graf auf Sie
+gefallen.
+Appiani: Auf mich?
+Marinelli: Und das, – wenn die Freundschaft ruhmredig
+seyn darf – nicht ohne mein Zuthun –
+Appiani: Wahrlich, Sie setzen mich wegen eines Dankes in
+Verlegenheit. – Ich habe schon längst nicht mehr
+erwartet, daß der Prinz mich zu brauchen geruhen werde. –
+Marinelli: Ich bin versichert, daß es ihm bloß an einer
+würdigen Gelegenheit gemangelt hat. Und wenn auch diese
+so eines Mannes, wie Graf Appiani, noch nicht würdig
+genug seyn sollte: so ist freylich meine Freundschaft zu
+voreilig gewesen.
+Appiani: Freundschaft und Freundschaft, um das dritte
+Wort! – Mit wem red’ ich denn? Des Marchese Marinelli
+Freundschaft hätt’ ich mir nie träumen lassen. –
+Marinelli: Ich erkenne mein Unrecht, Herr Graf, mein
+unverzeihliches Unrecht, daß ich, ohne Ihre Erlaubniß,
+Ihr Freund seyn wollen. – Bey dem allen: was thut das?
+Die Gnade des Prinzen, die Ihnen angetragene Ehre,
+bleiben, was sie sind: und ich zweifle nicht, Sie werden
+sie mit Begierd’ ergreifen.
+Appiani: _(nach einiger Ueberlegung)_ Allerdings.
+Marinelli: Nun so kommen Sie.
+Appiani: Wohin?
+Marinelli: Nach Dosalo, zu dem Prinzen. – Es liegt schon
+alles fertig; und Sie müssen noch heut’ abreisen.
+Appiani: Was sagen Sie? – Noch heute?
+Marinelli: Lieber noch in dieser nehmlichen Stunde, als
+in der folgenden. Die Sache ist von der äußersten Eil.
+Appiani: In Wahrheit? – So thut es mir leid, daß ich die
+Ehre, welche mir der Prinz zugedacht, verbitten muß.
+Marinelli: Wie?
+Appiani: Ich kann heute nicht abreisen; – auch morgen
+nicht; – auch übermorgen noch nicht. –
+Marinelli: Sie scherzen, Herr Graf.
+Appiani: Mit Ihnen?
+Marinelli: Unvergleichlich! Wenn der Scherz den Prinzen
+gilt, so ist er um so viel lustiger. – Sie können nicht?
+Appiani: Nein, mein Herr, nein. – Und ich hoffe, daß der
+Prinz selbst meine Entschuldigung wird gelten lassen.
+Marinelli: Die bin ich begierig, zu hören.
+Appiani: O, eine Kleinigkeit! – Sehen Sie; ich soll noch
+heut’ eine Frau nehmen.
+Marinelli: Nun? und dann?
+Appiani: Und dann? – und dann? – Ihre Frage ist auch
+verzweifelt naiv.
+Marinelli: Man hat Exempel, Herr Graf, daß sich
+Hochzeiten aufschieben lassen. – Ich glaube freylich
+nicht, daß der Braut oder dem Bräutigam immer damit
+gedient ist. Die Sache mag ihr Unangenehmes haben. Aber
+doch, dächt’ ich, der Befehl des Herrn –
+Appiani: Der Befehl des Herrn? – des Herrn? Ein Herr,
+den man sich selber wählt, ist unser Herr so eigentlich
+nicht – Ich gebe zu, daß Sie dem Prinzen unbedingtern
+Gehorsam schuldig wären. Aber nicht ich. – Ich kam an
+seinen Hof als ein Freywilliger. Ich wollte die Ehre
+haben, ihm zu dienen: aber nicht sein Sklave werden. Ich
+bin der Vasall eines grössern Herrn –
+Marinelli: Grösser oder kleiner: Herr ist Herr.
+Appiani: Daß ich mit Ihnen darüber stritte! – Genug,
+sagen Sie dem Prinzen, was Sie gehört haben: – daß es
+mir leid thut, seine Gnade nicht annehmen zu können;
+weil ich eben heut’ eine Verbindung vollzöge, die mein
+ganzes Glück ausmache.
+Marinelli: Wollen Sie ihm nicht zugleich wissen lassen,
+mit wem?
+Appiani: Mit Emilia Galotti.
+Marinelli: Der Tochter aus diesem Hause?
+Appiani: Aus diesem Hause.
+Marinelli: Hm! Hm!
+Appiani: Was beliebt?
+Marinelli: Ich sollte meynen, daß es sonach um so
+weniger Schwierigkeiten haben könne, die Ceremonie bis
+zu Ihrer Zurückkunft auszusetzen.
+Appiani: Die Ceremonie? Nur die Ceremonie?
+Marinelli: Die guten Aeltern werden es so genau nicht
+nehmen.
+Appiani: Die guten Aeltern?
+Marinelli: Und Emilia bleibt Ihnen ja wohl gewiß.
+Appiani: Ja wohl gewiß? – Sie sind mit Ihrem Ja wohl –
+ja wohl ein ganzer Affe!
+Marinelli: Mir das, Graf?
+Appiani: Warum nicht?
+Marinelli: Himmel und Hölle! – Wir werden uns sprechen.
+Appiani: Pah! Hämisch ist der Affe; aber –
+Marinelli: Tod und Verdammniß! – Graf, ich fodere
+Genugthuung.
+Appiani: Das versteht sich.
+Marinelli: Und würde sie gleich itzt nehmen: – nur daß
+ich dem zärtlichen Bräutigam den heutigen Tag nicht
+verderben mag.
+Appiani: Gutherziges Ding! Nicht doch! _(indem er ihn bey_
+_der Hand ergreift)_ Nach Massa freylich mag ich mich
+heute nicht schicken lassen: aber zu einem Spatziergange
+mit Ihnen hab’ ich Zeit übrig. – Kommen Sie, kommen Sie!
+Marinelli: _(der sich losreißt, und abgeht)_ Nur Geduld,
+Graf, nur Geduld!
+`
+    },
+    "III,5": {
+      titel: "Der Prinz und Emilia",
+      ueberschrift: "Dritter Aufzug, Fünfter Auftritt",
+      kurz: "Nach dem Überfall trifft Emilia auf Dosalo den Prinzen, Marinelli bleibt zurück.",
+      sprecher: ["Der Prinz", "Emilia", "Marinelli"],
+      text: `
+_Der Prinz. Emilia. Marinelli._
+Der Prinz: Wo ist sie? wo? – Wir suchen Sie überall,
+schönstes Fräulein. – Sie sind doch wohl? – Nun so ist
+alles wohl! Der Graf, Ihre Mutter, –
+Emilia: Ah, gnädigster Herr! wo sind sie? Wo ist meine
+Mutter?
+Der Prinz: Nicht weit; hier ganz in der Nähe.
+Emilia: Gott, in welchem Zustande werde ich die eine,
+oder den andern, vielleicht treffen! Ganz gewiß treffen! –
+denn Sie verheelen mir, gnädiger Herr – ich seh’ es, Sie
+verheelen mir –
+Der Prinz: Nicht doch, bestes Fräulein. – Geben Sie mir
+Ihren Arm, und folgen Sie mir getrost.
+Emilia: _(unentschlossen)_ Aber – wenn ihnen nichts
+wiederfahren – wenn meine Ahnungen mich trügen: – warum
+sind sie nicht schon hier? Warum kamen sie nicht mit
+Ihnen, gnädiger Herr?
+Der Prinz: So eilen Sie doch, mein Fräulein, alle diese
+Schreckenbilder mit eins verschwinden zu sehen. –
+Emilia: Was soll ich thun! _(die Hände ringend)_
+Der Prinz: Wie, mein Fräulein? Sollten Sie einen
+Verdacht gegen mich hegen? –
+Emilia: _(die vor ihm niederfällt)_ Zu Ihren Füßen,
+gnädiger Herr –
+Der Prinz: _(sie aufhebend)_ Ich bin äußerst beschämt. –
+Ja, Emilia, ich verdiene diesen stummen Vorwurf. – Mein
+Betragen diesen Morgen, ist nicht zu rechtfertigen: – zu
+entschuldigen höchstens. Verzeihen Sie meiner
+Schwachheit. Ich hätte Sie mit keinem Geständnisse
+beunruhigen sollen, von dem ich keinen Vortheil zu
+erwarten habe. Auch ward ich durch die sprachlose
+Bestürzung, mit der Sie es anhörten, genugsam bestraft. –
+Und könnt’ ich schon diesen Zufall, der mir nochmals,
+ehe alle meine Hoffnung auf ewig verschwindet, – mir
+nochmals das Glück Sie zu sehen und zu sprechen
+verschafft; könnt’ ich schon diesen Zufall für den Wink
+eines günstigen Glückes erklären, – für den
+wunderbarsten Aufschub meiner endlichen Verurtheilung
+erklären, um nochmals um Gnade flehen zu dürfen: so will
+ich doch – Beben Sie nicht, mein Fräulein – einzig und
+allein von Ihrem Blicke abhangen. Kein Wort, kein
+Seufzer, soll Sie beleidigen. – Nur kränke mich nicht
+Ihr Mißtrauen. Nur zweifeln Sie keinen Augenblick an der
+unumschränktesten Gewalt, die Sie über mich haben. Nur
+falle Ihnen nie bey, daß Sie eines andern Schutzes gegen
+mich bedürfen. – Und nun kommen Sie, mein Fräulein, –
+kommen Sie, wo Entzückungen auf Sie warten, die Sie mehr
+billigen. _(er führt sie, nicht ohne Sträuben, ab.)_
+Folgen Sie uns, Marinelli. –
+Marinelli: Folgen Sie uns – das mag heißen: folgen Sie
+uns nicht! – Was hätte ich ihnen auch zu folgen? Er mag
+sehen, wie weit er es unter vier Augen mit ihr bringt. –
+Alles, was ich zu thun habe, ist, – zu verhindern, daß
+sie nicht gestöret werden. Von dem Grafen zwar, hoffe
+ich nun wohl nicht. Aber von der Mutter; von der Mutter!
+Es sollte mich sehr wundern, wenn die so ruhig abgezogen
+wäre, und ihre Tochter im Stiche gelassen hätte. – Nun,
+Battista? was giebts?
+`
+    },
+    "IV,3": {
+      titel: "Orsina und Marinelli",
+      ueberschrift: "Vierter Aufzug, Dritter Auftritt",
+      kurz: "Die Gräfin Orsina kommt nach Dosalo und will den Prinzen sprechen.",
+      sprecher: ["Orsina", "Marinelli"],
+      text: `
+_Die Gräfinn Orsina. Marinelli._
+Orsina: _(ohne den Marinelli anfangs zu erblicken)_ Was
+ist das? – Niemand kömmt mir entgegen, außer ein
+Unverschämter, der mir lieber gar den Eintritt
+verweigert hätte? – Ich bin doch zu Dosalo? Zu dem
+Dosalo, wo mir sonst ein ganzes Heer geschäfftiger
+Augendiener entgegen stürzte? wo mich sonst Lieb’ und
+Entzücken erwarteten? – Der Ort ist es: aber, aber! –
+Sieh’ da, Marinelli! – Recht gut, daß der Prinz Sie
+mitgenommen. – Nein, nicht gut! Was ich mit ihm
+auszumachen hätte, hätte ich nur mit ihm auszumachen. –
+Wo ist er?
+Marinelli: Der Prinz, meine gnädige Gräfinn?
+Orsina: Wer sonst?
+Marinelli: Sie vermuthen ihn also hier? wissen ihn hier? –
+Er wenigstens ist der Gräfinn Orsina hier nicht
+vermuthend.
+Orsina: Nicht? So hat er meinen Brief heute morgen nicht
+erhalten?
+Marinelli: Ihren Brief? Doch ja; ich erinnere mich, daß
+er eines Briefes von Ihnen erwähnte.
+Orsina: Nun? habe ich ihn nicht in diesem Briefe auf
+heute um eine Zusammenkunft hier auf Dosalo gebeten? –
+Es ist wahr, es hat ihm nicht beliebet, mir schriftlich
+zu antworten. Aber ich erfuhr, daß er eine Stunde darauf
+wirklich nach Dosalo abgefahren. Ich glaubte, das sey
+Antworts genug; und ich komme.
+Marinelli: Ein sonderbarer Zufall!
+Orsina: Zufall? – Sie hören ja, daß es verabredet
+worden. So gut, als verabredet. Von meiner Seite, der
+Brief: von seiner, die That. – Wie er da steht, der Herr
+Marchese! Was er für Augen macht! Wundert sich das
+Gehirnchen? und worüber denn?
+Marinelli: Sie schienen gestern so weit entfernt, dem
+Prinzen jemals wieder vor die Augen zu kommen.
+Orsina: Beßrer Rath kömmt über Nacht. – Wo ist er? wo
+ist er? – Was gilts, er ist in dem Zimmer, wo ich das
+Gequicke, das Gekreusche hörte? – Ich wollte herein, und
+der Schurke von Bedienten trat vor.
+Marinelli: Meine liebste, beste Gräfinn –
+Orsina: Es war ein weibliches Gekreusche. Was gilts,
+Marinelli? – O sagen Sie mir doch, sagen Sie mir – wenn
+ich anders Ihre liebste, beste Gräfinn bin – Verdammt,
+über das Hofgeschmeiß! So viel Worte, so viel Lügen! –
+Nun, was liegt daran, ob Sie mir es voraus sagen oder
+nicht? Ich werd’ es ja wohl sehen. _(will gehen.)_
+Marinelli: _(der sie zurückhält)_ Wohin?
+Orsina: Wo ich längst seyn sollte. – Denken Sie, daß es
+schicklich ist, mit Ihnen hier in dem Vorgemache einen
+elenden Schnickschnack zu halten, indeß der Prinz in dem
+Gemache auf mich wartet?
+Marinelli: Sie irren sich, gnädige Gräfinn. Der Prinz
+erwartet Sie nicht. Der Prinz kann Sie hier nicht
+sprechen, – will Sie nicht sprechen.
+Orsina: Und wäre doch hier? und wäre doch auf meinen
+Brief hier?
+Marinelli: Nicht auf Ihren Brief –
+Orsina: Den er ja erhalten, sagen Sie –
+Marinelli: Erhalten, aber nicht gelesen.
+Orsina: _(heftig)_ Nicht gelesen? – _(minder heftig)_ Nicht
+gelesen? – _(wehmüthig, und eine Thräne aus dem Auge_
+_wischend)_ Nicht einmal gelesen?
+Marinelli: Aus Zerstreuung, weiß ich, – Nicht aus
+Verachtung.
+Orsina: _(stolz)_ Verachtung? – Wer denkt daran? – Wem
+brauchen Sie das zu sagen? – Sie sind ein unverschämter
+Tröster, Marinelli! – Verachtung! Verachtung! Mich
+verachtet man auch! mich! – _(gelinder, bis zum Tone der_
+_Schwermuth)_ Freylich liebt er mich nicht mehr. Das ist
+ausgemacht. Und an die Stelle der Liebe trat in seiner
+Seele etwas anders. Das ist natürlich. Aber warum denn
+eben Verachtung? Es braucht ja nur Gleichgültigkeit zu
+seyn. Nicht wahr, Marinelli?
+Marinelli: Allerdings, allerdings.
+Orsina: _(hönisch)_ Allerdings? – O des weisen Mannes, den
+man sagen lassen kann, was man will! – Gleichgültigkeit!
+Gleichgültigkeit an die Stelle der Liebe? – Das heißt,
+Nichts an die Stelle von Etwas. Denn lernen Sie,
+nachplauderndes Hofmännchen, lernen Sie von einem Weibe,
+daß Gleichgültigkeit ein leeres Wort, ein bloßer Schall
+ist, dem nichts, gar nichts entspricht. Gleichgültig ist
+die Seele nur gegen das, woran sie nicht denkt; nur
+gegen ein Ding, das für sie kein Ding ist. Und nur
+gleichgültig für ein Ding, das kein Ding ist, – das ist
+soviel, als gar nicht gleichgültig. – Ist dir das zu
+hoch, Mensch?
+Marinelli: _(vor sich)_ O weh! wie wahr ist es, was ich
+fürchtete!
+Orsina: Was murmeln Sie da?
+Marinelli: Lauter Bewunderung! – Und wem ist es nicht
+bekannt, gnädige Gräfinn, daß Sie eine Philosophinn
+sind?
+Orsina: Nicht wahr? – Ja, ja; ich bin eine. – Aber habe
+ich mir es itzt merken lassen, daß ich eine bin? – O
+pfuy, wenn ich mir es habe merken lassen; und wenn ich
+mir es öfterer habe merken lassen! Ist es wohl noch
+Wunder, daß mich der Prinz verachtet? Wie kann ein Mann
+ein Ding lieben, das, ihm zum Trotze, auch denken will?
+Ein Frauenzimmer, das denket, ist eben so ekel als ein
+Mann, der sich schminket. Lachen soll es, nichts als
+lachen, um immerdar den gestrengen Herrn der Schöpfung,
+bey guter Laune zu erhalten. – Nun, worüber lach’ ich
+denn gleich, Marinelli? – Ach, ja wohl! Ueber den
+Zufall! daß ich dem Prinzen schreibe, er soll nach
+Dosalo kommen; daß der Prinz meinen Brief nicht lieset,
+und daß er doch nach Dosalo kömmt. Ha! ha! ha! Wahrlich
+ein sonderbarer Zufall! Sehr lustig, sehr närrisch! –
+Und Sie lachen nicht mit, Marinelli? – Mitlachen kann ja
+wohl der gestrenge Herr der Schöpfung, ob wir arme
+Geschöpfe gleich nicht mitdenken dürfen. – _(ernsthaft_
+_und befehlend)_ So lachen Sie doch!
+Marinelli: Gleich, gnädige Gräfinn, gleich!
+Orsina: Stock! Und darüber geht der Augenblick vorbey.
+Nein, nein, lachen Sie nur nicht. – Denn sehen Sie,
+Marinelli, _(nachdenkend bis zur Rührung)_ was mich so
+herzlich zu lachen macht, das hat auch seine ernsthafte –
+sehr ernsthafte Seite. Wie alles in der Welt! – Zufall?
+Ein Zufall wär’ es, daß der Prinz nicht daran gedacht,
+mich hier zu sprechen, und mich doch hier sprechen muß?
+Ein Zufall? – Glauben Sie mir, Marinelli: das Wort
+Zufall ist Gotteslästerung. Nichts unter der Sonne ist
+Zufall; – am wenigsten das, wovon die Absicht so klar in
+die Augen leuchtet. – Allmächtige, allgütige Vorsicht,
+vergieb mir, daß ich mit diesem albernen Sünder einen
+Zufall genennet habe, was so offenbar dein Werk, wohl
+gar dein unmittelbares Werk ist! – _(hastig gegen_
+_Marinelli)_ Kommen Sie mir, und verleiten Sie mich noch
+einmal zu so einem Frevel!
+Marinelli: _(vor sich)_ Das geht weit! – Aber gnädige
+Gräfinn –
+Orsina: Still mit dem Aber! Die Aber kosten Ueberlegung: –
+und mein Kopf! mein Kopf! _(sich mit der Hand die Stirne_
+_haltend)_ – Machen Sie, Marinelli, machen Sie, daß ich
+ihn bald spreche, den Prinzen; sonst bin ich es wohl gar
+nicht im Stande. – Sie sehen, wir sollen uns sprechen;
+wir müssen uns sprechen –
+`
+    }
+  },
+
+  /* ---------- Modul 1: Beleg-Detektiv ----------
+     Jede Behauptung hat eine oder mehrere richtige Stellen. */
+  belegDetektiv: [
+    /* II,4 */
+    { szene: "II,4", aspekt: "absichten", behauptung: "Odoardo will, dass Emilia und Appiani die Stadt verlassen und fern vom Hof leben.",
+      stellen: [{ von: 33, bis: 34, zitat: "nun laß sie ziehen, wohin Unschuld und Ruhe sie rufen." }, { von: 43, bis: 44, zitat: "Warum soll der Graf hier dienen, wenn er dort selbst befehlen kann?" }],
+      erklaerung: "Odoardo stellt dem Hof die Ruhe des Landlebens gegenüber. Er will, dass das Paar dorthin zieht, wo der Graf „selbst befehlen“ kann und niemandem dienen muss." },
+    { szene: "II,4", aspekt: "absichten", behauptung: "Claudia will das Leben in der Stadt gegenüber Odoardo rechtfertigen.",
+      stellen: [{ von: 22, bis: 24, zitat: "Aber laß mich heute nur ein einziges für diese Stadt, für diese Nähe des Hofes sprechen" }, { von: 25, bis: 27, zitat: "Hier, nur hier konnte die Liebe zusammen bringen, was für einander geschaffen war. Hier nur konnte der Graf Emilien finden; und fand sie." }],
+      erklaerung: "Claudia bittet ausdrücklich darum, „für diese Stadt“ sprechen zu dürfen, und begründet das mit dem Erfolg: Nur in der Stadt hat Emilia den Grafen kennengelernt." },
+    { szene: "II,4", aspekt: "redestrategien", behauptung: "Odoardo wiederholt Claudias Worte als empörte Fragen.",
+      stellen: [{ von: 56, bis: 56, zitat: "So gnädig?" }, { von: 58, bis: 58, zitat: "Unterhielt sich mit ihr?" }, { von: 61, bis: 61, zitat: "So bezaubert?" }, { von: 64, bis: 65, zitat: "Lobeserhebungen? Und das alles erzählst du mir in einem Tone der Entzückung?" }],
+      erklaerung: "Jede Frage greift ein Wort aus Claudias Bericht auf. Diese Echofragen zeigen, wie Odoardos Misstrauen von Satz zu Satz wächst. Jede der vier Stellen ist ein richtiger Beleg." },
+    { szene: "II,4", aspekt: "redestrategien", behauptung: "Claudia bricht ihre Sätze über den Prinzen ab und lässt das Wichtigste unausgesprochen.",
+      stellen: [{ von: 54, bis: 55, zitat: "Er bezeigte sich gegen sie so gnädig." }, { von: 57, bis: 57, zitat: "Er unterhielt sich mit ihr so lange" }, { von: 59, bis: 60, zitat: "Schien von ihrer Munterkeit und ihrem Witze so bezaubert" }, { von: 62, bis: 63, zitat: "Hat von ihrer Schönheit mit so vielen Lobeserhebungen gesprochen" }],
+      erklaerung: "Claudias Sätze enden mit doppelten Gedankenstrichen (Aposiopese). Sie deutet an, was das Interesse des Prinzen bedeuten könnte, ohne es auszusprechen." },
+    { szene: "II,4", aspekt: "beziehung", behauptung: "Odoardo macht Claudia schwere Vorwürfe und beschimpft sie sogar.",
+      stellen: [{ von: 65, bis: 66, zitat: "O Claudia! eitle, thörichte Mutter!" }, { von: 72, bis: 73, zitat: "Du hättest mir das sogleich sollen gemeldet haben." }, { von: 15, bis: 16, zitat: "Du möchtest meinen alten Argwohn erneuern" }],
+      erklaerung: "Odoardo spricht als moralische Autorität in der Ehe. Er wirft Claudia Eitelkeit vor und tadelt sie, weil sie ihm die Begegnung verschwiegen hat." },
+    { szene: "II,4", aspekt: "beziehung", behauptung: "Claudia versucht, ihren aufgebrachten Mann zu beruhigen.",
+      stellen: [{ von: 48, bis: 48, zitat: "Vielleicht weniger, als du besorgest." }, { von: 75, bis: 75, zitat: "(indem sie ihn bey der Hand greift)" }],
+      erklaerung: "Claudia widerspricht vorsichtig und greift am Ende nach seiner Hand. Wort und Geste sollen den Streit entschärfen." },
+    { szene: "II,4", aspekt: "charakter", behauptung: "Odoardo ist leicht reizbar und kann seine Wut kaum beherrschen.",
+      stellen: [{ von: 71, bis: 72, zitat: "der bloße Gedanke setzt mich in Wut." }, { von: 76, bis: 76, zitat: "Drum laß mich! laß mich!" }],
+      erklaerung: "Schon die bloße Vorstellung bringt Odoardo in Wut. Er bricht auf, weil er fürchtet, sich sonst nicht beherrschen zu können." },
+    { szene: "II,4", aspekt: "stand", behauptung: "Odoardo verbindet das Leben am Hof mit Unterwürfigkeit und Intrige.",
+      stellen: [{ von: 35, bis: 36, zitat: "Sich bücken, schmeicheln und kriechen und die Marinellis auszustechen suchen?" }],
+      erklaerung: "Drei Verben der Unterwerfung und der Name Marinelli als Sammelbegriff für Höflinge: So sieht der Bürger Odoardo das Hofleben." },
+    { szene: "II,4", aspekt: "stand", behauptung: "Odoardo sieht im Prinzen einen Verführer, der die bürgerliche Tugend bedroht.",
+      stellen: [{ von: 70, bis: 71, zitat: "Ein Wollüstling, der bewundert, begehrt." }, { von: 69, bis: 70, zitat: "Das gerade wäre der Ort, wo ich am tödtlichsten zu verwunden bin!" }],
+      erklaerung: "Für Odoardo ist die Tugend der Tochter auch seine eigene Ehre. Der Prinz erscheint ihm als Inbegriff höfischer Begierde." },
+
+    /* II,10 */
+    { szene: "II,10", aspekt: "redestrategien", behauptung: "Marinelli tarnt seinen Plan als ehrenvollen Auftrag.",
+      stellen: [{ von: 5, bis: 6, zitat: "Ich bin stolz, der Ueberbringer einer so vorzüglichen Gnade zu seyn." }, { von: 33, bis: 33, zitat: "Die Gnade des Prinzen, die Ihnen angetragene Ehre" }],
+      erklaerung: "Marinelli spricht von „Gnade“ und „Ehre“. Wer so einen Auftrag ablehnt, scheint den Prinzen zu beleidigen. Dass der Auftrag die Hochzeit verhindern soll, verschweigt er." },
+    { szene: "II,10", aspekt: "absichten", behauptung: "Marinelli will Appiani noch am Hochzeitstag aus der Stadt schaffen.",
+      stellen: [{ von: 40, bis: 40, zitat: "Sie müssen noch heut’ abreisen." }, { von: 42, bis: 43, zitat: "Lieber noch in dieser nehmlichen Stunde, als in der folgenden. Die Sache ist von der äußersten Eil." }],
+      erklaerung: "Die Eile verrät den eigentlichen Zweck: Appiani soll fort sein, bevor die Trauung stattfindet." },
+    { szene: "II,10", aspekt: "redestrategien", behauptung: "Marinelli drängt sich Appiani als Freund auf.",
+      stellen: [{ von: 6, bis: 8, zitat: "wenn Graf Appiani nicht mit Gewalt einen seiner ergebensten Freunde in mir verkennen will" }, { von: 25, bis: 26, zitat: "so ist freylich meine Freundschaft zu voreilig gewesen." }, { von: 31, bis: 32, zitat: "daß ich, ohne Ihre Erlaubniß, Ihr Freund seyn wollen." }],
+      erklaerung: "Marinelli nennt sich immer wieder Appianis Freund. Die Freundschaft ist eine Strategie: Sie soll Vertrauen schaffen und den Auftrag als Gefallen erscheinen lassen." },
+    { szene: "II,10", aspekt: "beziehung", behauptung: "Appiani weist Marinellis Freundschaftsangebot schroff zurück.",
+      stellen: [{ von: 27, bis: 28, zitat: "Freundschaft und Freundschaft, um das dritte Wort!" }, { von: 28, bis: 29, zitat: "Des Marchese Marinelli Freundschaft hätt’ ich mir nie träumen lassen." }],
+      erklaerung: "Appiani zählt spöttisch mit, wie oft Marinelli von Freundschaft spricht. Zwischen den beiden herrscht von Anfang an Misstrauen." },
+    { szene: "II,10", aspekt: "charakter", behauptung: "Appiani versteht sich als freier Mann und nicht als Untertan.",
+      stellen: [{ von: 66, bis: 68, zitat: "Ein Herr, den man sich selber wählt, ist unser Herr so eigentlich nicht" }, { von: 70, bis: 71, zitat: "Ich wollte die Ehre haben, ihm zu dienen: aber nicht sein Sklave werden." }],
+      erklaerung: "Appiani unterscheidet zwischen freiwilligem Dienst und Unterwerfung. Er ist stolz und lässt sich nicht befehlen." },
+    { szene: "II,10", aspekt: "stand", behauptung: "Marinelli vertritt die höfische Auffassung, dass der Wille des Fürsten über allem steht.",
+      stellen: [{ von: 73, bis: 73, zitat: "Grösser oder kleiner: Herr ist Herr." }, { von: 64, bis: 65, zitat: "Aber doch, dächt’ ich, der Befehl des Herrn" }],
+      erklaerung: "Für den Höfling Marinelli zählt nur die Rangordnung. Der Befehl des Fürsten steht über persönlichen Gründen, sogar über einer Hochzeit." },
+    { szene: "II,10", aspekt: "redestrategien", behauptung: "Marinelli spielt die Hochzeit herunter, damit der Aufschub harmlos wirkt.",
+      stellen: [{ von: 87, bis: 88, zitat: "die Ceremonie bis zu Ihrer Zurückkunft auszusetzen." }, { von: 90, bis: 91, zitat: "Die guten Aeltern werden es so genau nicht nehmen." }, { von: 93, bis: 93, zitat: "Und Emilia bleibt Ihnen ja wohl gewiß." }],
+      erklaerung: "Marinelli macht die Hochzeit zur bloßen „Ceremonie“ und tut so, als sei ein Aufschub für alle unproblematisch. Appiani durchschaut diese Verharmlosung." },
+    { szene: "II,10", aspekt: "beziehung", behauptung: "Der Streit eskaliert bis zur Beleidigung und zur Forderung nach einem Duell.",
+      stellen: [{ von: 95, bis: 95, zitat: "ja wohl ein ganzer Affe!" }, { von: 100, bis: 101, zitat: "Graf, ich fodere Genugthuung." }],
+      erklaerung: "Appiani beleidigt Marinelli offen, Marinelli fordert „Genugthuung“, also ein Duell. Aus dem höflichen Gespräch ist offene Feindschaft geworden." },
+    { szene: "II,10", aspekt: "charakter", behauptung: "Marinelli verbirgt seine Rache hinter scheinbarer Rücksicht.",
+      stellen: [{ von: 103, bis: 105, zitat: "nur daß ich dem zärtlichen Bräutigam den heutigen Tag nicht verderben mag." }, { von: 110, bis: 111, zitat: "Nur Geduld, Graf, nur Geduld!" }],
+      erklaerung: "Marinelli gibt sich rücksichtsvoll, droht aber zugleich. Wer das Drama kennt, hört in „Nur Geduld“ schon den geplanten Überfall." },
+
+    /* III,5 */
+    { szene: "III,5", aspekt: "absichten", behauptung: "Der Prinz will Emilia dazu bringen, ihm zu folgen.",
+      stellen: [{ von: 12, bis: 13, zitat: "Geben Sie mir Ihren Arm, und folgen Sie mir getrost." }, { von: 46, bis: 46, zitat: "Und nun kommen Sie, mein Fräulein," }, { von: 47, bis: 48, zitat: "kommen Sie, wo Entzückungen auf Sie warten, die Sie mehr billigen." }],
+      erklaerung: "Am Anfang und am Ende seiner Reden fordert der Prinz Emilia auf, mit ihm zu gehen. Darum geht es ihm in der ganzen Szene." },
+    { szene: "III,5", aspekt: "redestrategien", behauptung: "Der Prinz weicht Emilias Fragen nach ihrer Familie aus.",
+      stellen: [{ von: 7, bis: 7, zitat: "Nicht weit; hier ganz in der Nähe." }, { von: 12, bis: 12, zitat: "Nicht doch, bestes Fräulein." }, { von: 18, bis: 19, zitat: "So eilen Sie doch, mein Fräulein, alle diese Schreckenbilder mit eins verschwinden zu sehen." }],
+      erklaerung: "Der Prinz sagt nie, wo Claudia und Appiani wirklich sind. Er beruhigt Emilia mit vagen Auskünften und lenkt sie ab." },
+    { szene: "III,5", aspekt: "redestrategien", behauptung: "Der Prinz stellt sich als reuigen und machtlosen Bittsteller dar.",
+      stellen: [{ von: 26, bis: 26, zitat: "Ja, Emilia, ich verdiene diesen stummen Vorwurf." }, { von: 39, bis: 39, zitat: "um nochmals um Gnade flehen zu dürfen" }, { von: 43, bis: 44, zitat: "an der unumschränktesten Gewalt, die Sie über mich haben." }],
+      erklaerung: "Der Fürst spricht so, als sei Emilia die Herrscherin und er der Bittende. Diese scheinbare Unterwerfung soll ihr Vertrauen gewinnen." },
+    { szene: "III,5", aspekt: "beziehung", behauptung: "Emilia ist dem Prinzen ausgeliefert und folgt ihm gegen ihren Willen.",
+      stellen: [{ von: 23, bis: 24, zitat: "(die vor ihm niederfällt) Zu Ihren Füßen, gnädiger Herr" }, { von: 48, bis: 48, zitat: "(er führt sie, nicht ohne Sträuben, ab.)" }],
+      erklaerung: "Der Nebentext zeigt das Machtverhältnis: Emilia fällt vor ihm nieder, und der Prinz führt sie fort, obwohl sie sich sträubt." },
+    { szene: "III,5", aspekt: "charakter", behauptung: "Emilia ist verängstigt und ahnt, dass etwas Schlimmes geschehen ist.",
+      stellen: [{ von: 8, bis: 9, zitat: "Gott, in welchem Zustande werde ich die eine, oder den andern, vielleicht treffen! Ganz gewiß treffen!" }, { von: 15, bis: 15, zitat: "wenn meine Ahnungen mich trügen" }, { von: 20, bis: 20, zitat: "Was soll ich thun! (die Hände ringend)" }],
+      erklaerung: "Emilia fürchtet um Mutter und Bräutigam und spürt, dass man ihr etwas verschweigt. Ausrufe und Nebentext zeigen ihre Angst." },
+    { szene: "III,5", aspekt: "stand", behauptung: "Emilia begegnet dem Prinzen mit der Unterwürfigkeit, die eine Bürgerliche dem Fürsten schuldet.",
+      stellen: [{ von: 5, bis: 5, zitat: "Ah, gnädigster Herr!" }, { von: 10, bis: 10, zitat: "denn Sie verheelen mir, gnädiger Herr" }, { von: 16, bis: 17, zitat: "Warum kamen sie nicht mit Ihnen, gnädiger Herr?" }, { von: 23, bis: 24, zitat: "Zu Ihren Füßen, gnädiger Herr" }],
+      erklaerung: "Die Anrede „gnädiger Herr“ und der Kniefall zeigen den Standesunterschied. Selbst in ihrer Angst bleibt Emilia in der Rolle der Untertanin." },
+    { szene: "III,5", aspekt: "charakter", behauptung: "Marinelli denkt nur an den reibungslosen Ablauf seines Plans.",
+      stellen: [{ von: 51, bis: 52, zitat: "Er mag sehen, wie weit er es unter vier Augen mit ihr bringt." }, { von: 53, bis: 54, zitat: "zu verhindern, daß sie nicht gestöret werden." }],
+      erklaerung: "Marinelli spricht kühl und ohne Mitgefühl. Emilias Lage interessiert ihn nur als Teil seiner Intrige." },
+    { szene: "III,5", aspekt: "beziehung", behauptung: "Marinelli versteht die Wünsche des Prinzen, ohne dass dieser sie aussprechen muss.",
+      stellen: [{ von: 50, bis: 51, zitat: "das mag heißen: folgen Sie uns nicht!" }],
+      erklaerung: "Marinelli deutet die Aufforderung „Folgen Sie uns“ als ihr Gegenteil. Zwischen Herr und Höfling herrscht ein stilles Einverständnis." },
+
+    /* IV,3 */
+    { szene: "IV,3", aspekt: "absichten", behauptung: "Orsina will den Prinzen unbedingt sprechen.",
+      stellen: [{ von: 12, bis: 12, zitat: "Wo ist er?" }, { von: 36, bis: 37, zitat: "Wo ist er? wo ist er?" }, { von: 133, bis: 134, zitat: "Machen Sie, Marinelli, machen Sie, daß ich ihn bald spreche, den Prinzen" }],
+      erklaerung: "Orsina fragt immer wieder nach dem Prinzen und verlangt am Ende, dass Marinelli ihr ein Gespräch verschafft." },
+    { szene: "IV,3", aspekt: "absichten", behauptung: "Marinelli will verhindern, dass Orsina zum Prinzen vordringt.",
+      stellen: [{ von: 47, bis: 47, zitat: "(der sie zurückhält) Wohin?" }, { von: 52, bis: 54, zitat: "Der Prinz erwartet Sie nicht. Der Prinz kann Sie hier nicht sprechen," }],
+      erklaerung: "Marinelli hält Orsina körperlich zurück und erklärt, der Prinz wolle sie nicht sprechen. Er soll sie im Auftrag des Prinzen abweisen." },
+    { szene: "IV,3", aspekt: "redestrategien", behauptung: "Orsina verspottet Marinelli mit herabsetzenden Bezeichnungen.",
+      stellen: [{ von: 32, bis: 33, zitat: "Wundert sich das Gehirnchen?" }, { von: 79, bis: 79, zitat: "nachplauderndes Hofmännchen" }, { von: 85, bis: 86, zitat: "Ist dir das zu hoch, Mensch?" }, { von: 113, bis: 113, zitat: "Stock!" }],
+      erklaerung: "Verkleinerungsformen wie „Gehirnchen“ und „Hofmännchen“, Schimpfwörter und das plötzliche Duzen machen Marinelli lächerlich." },
+    { szene: "IV,3", aspekt: "redestrategien", behauptung: "Marinelli antwortet ausweichend und schmeichelt Orsina.",
+      stellen: [{ von: 40, bis: 40, zitat: "Meine liebste, beste Gräfinn" }, { von: 74, bis: 74, zitat: "Allerdings, allerdings." }, { von: 90, bis: 92, zitat: "Lauter Bewunderung! […] Und wem ist es nicht bekannt, gnädige Gräfinn, daß Sie eine Philosophinn sind?" }],
+      erklaerung: "Marinelli vermeidet klare Antworten. Er schmeichelt und stimmt zu, um Orsina zu beruhigen und Zeit zu gewinnen." },
+    { szene: "IV,3", aspekt: "charakter", behauptung: "Orsina ist tief gekränkt, auch wenn sie stolz wirken will.",
+      stellen: [{ von: 60, bis: 62, zitat: "(heftig) Nicht gelesen? […] (minder heftig) Nicht gelesen? […] (wehmüthig, und eine Thräne aus dem Auge wischend) Nicht einmal gelesen?" }, { von: 67, bis: 68, zitat: "Mich verachtet man auch! mich!" }],
+      erklaerung: "Der Nebentext zeigt, wie ihre Empörung in Trauer umschlägt. Dass der Prinz ihren Brief nicht einmal gelesen hat, trifft sie tief." },
+    { szene: "IV,3", aspekt: "charakter", behauptung: "Orsina sieht sich als denkende Frau und kritisiert, dass Männer das nicht ertragen.",
+      stellen: [{ von: 97, bis: 98, zitat: "Wie kann ein Mann ein Ding lieben, das, ihm zum Trotze, auch denken will?" }, { von: 100, bis: 102, zitat: "Lachen soll es, nichts als lachen, um immerdar den gestrengen Herrn der Schöpfung, bey guter Laune zu erhalten." }],
+      erklaerung: "Orsina beschreibt bitter-ironisch, welche Rolle Frauen zugedacht ist: Sie sollen gefallen und lachen, nicht denken." },
+    { szene: "IV,3", aspekt: "stand", behauptung: "Orsina durchschaut die Verlogenheit des Hofes.",
+      stellen: [{ von: 43, bis: 44, zitat: "Verdammt, über das Hofgeschmeiß! So viel Worte, so viel Lügen!" }, { von: 6, bis: 7, zitat: "wo mir sonst ein ganzes Heer geschäfftiger Augendiener entgegen stürzte?" }],
+      erklaerung: "Früher umschwärmten sie die „Augendiener“, jetzt empfängt sie niemand. Orsina kennt den Hof von innen und nennt ihn verlogen." },
+    { szene: "IV,3", aspekt: "beziehung", behauptung: "Orsina behandelt Marinelli von oben herab und erteilt ihm Befehle.",
+      stellen: [{ von: 66, bis: 67, zitat: "Sie sind ein unverschämter Tröster, Marinelli!" }, { von: 110, bis: 111, zitat: "(ernsthaft und befehlend) So lachen Sie doch!" }, { von: 113, bis: 114, zitat: "Stock! Und darüber geht der Augenblick vorbey. Nein, nein, lachen Sie nur nicht." }],
+      erklaerung: "Orsina befiehlt Marinelli zu lachen und widerruft den Befehl sofort. Sie führt das Gespräch, er reagiert nur." },
+    { szene: "IV,3", aspekt: "beziehung", behauptung: "Marinelli fühlt sich von Orsina bedroht, zeigt es aber nur beiseite.",
+      stellen: [{ von: 87, bis: 88, zitat: "(vor sich) O weh! wie wahr ist es, was ich fürchtete!" }, { von: 129, bis: 129, zitat: "(vor sich) Das geht weit!" }],
+      erklaerung: "Nur im Beiseitesprechen zeigt Marinelli seine Angst vor Orsinas Scharfsinn. Ihr gegenüber verstellt er sich." }
+  ],
+
+  /* ---------- Modul 2: Satzbaukasten ----------
+     typ "satz": drei Bausteine mit je einer richtigen Option.
+     typ "aspekt": ein fertiger Satz, gesucht ist der passende Aspekt. */
+  satzbaukasten: [
+    /* II,4 */
+    { szene: "II,4", typ: "satz", aspekt: "redestrategien",
+      auftrag: "Baue einen Analysesatz zu Odoardos Redestrategie, als Claudia vom Prinzen erzählt.",
+      bausteine: [
+        { name: "Beobachtung", optionen: [
+          { text: "Odoardo greift Claudias Worte auf und wiederholt sie als empörte Fragen,", richtig: true, erklaerung: "Die Beobachtung beschreibt genau, wie Odoardo spricht." },
+          { text: "Claudia erzählt Odoardo, dass der Prinz Emilia bei Grimaldi gesehen hat,", fehler: "Nacherzählung", erklaerung: "Das gibt nur den Inhalt wieder. Eine Beobachtung zur Redestrategie beschreibt, wie Odoardo spricht." },
+          { text: "Odoardo verhält sich hier total übertrieben,", fehler: "Persönliche Wertung", erklaerung: "„Total übertrieben“ ist eine Meinung. Beschreibe, was im Text zu beobachten ist." }
+        ] },
+        { name: "Beleg", optionen: [
+          { text: "zum Beispiel „So gnädig?“ (II,4, Z. 56) und „So bezaubert?“ (II,4, Z. 61),", richtig: true, erklaerung: "Beide Zitate sind Echofragen und belegen die Beobachtung mit Zeilenangabe." },
+          { text: "zum Beispiel „Ich muß auch bey dem Grafen noch einsprechen.“ (II,4, Z. 5),", fehler: "Unpassender Beleg", erklaerung: "Das Zitat passt nicht: Hier wiederholt Odoardo keine Worte Claudias." },
+          { text: "zum Beispiel, wenn er sich über den Prinzen aufregt,", fehler: "Beleg ohne Zitat und Zeile", erklaerung: "Das ist eine Umschreibung. Ein Beleg braucht die Textstelle mit Zeilenangabe." }
+        ] },
+        { name: "Deutung", optionen: [
+          { text: "wodurch deutlich wird, wie sein Misstrauen gegenüber dem Prinzen mit jeder Antwort wächst.", richtig: true, erklaerung: "Die Deutung erklärt, was die Wiederholungen zeigen." },
+          { text: "wodurch deutlich wird, dass Odoardo seinen künftigen Schwiegersohn sehr schätzt.", fehler: "Deutung ohne Bezug zur Beobachtung", erklaerung: "Das stimmt für den Anfang der Szene, folgt aber nicht aus den Echofragen." },
+          { text: "danach nennt er Claudia eine eitle, thörichte Mutter und geht.", fehler: "Nacherzählung", erklaerung: "Hier wird nur weitererzählt, was passiert. Die Wirkung der Fragen wird nicht gedeutet." }
+        ] }
+      ] },
+    { szene: "II,4", typ: "satz", aspekt: "stand",
+      auftrag: "Baue einen Analysesatz dazu, wie Odoardo als Bürger das Hofleben sieht.",
+      bausteine: [
+        { name: "Beobachtung", optionen: [
+          { text: "Odoardo beschreibt das Leben am Hof als Selbsterniedrigung,", richtig: true, erklaerung: "Die Beobachtung fasst Odoardos Sicht auf den Hof treffend zusammen." },
+          { text: "Odoardo erzählt, dass der Graf bald mit Emilia aufs Land zieht,", fehler: "Nacherzählung", erklaerung: "Das ist Inhalt, aber keine Beobachtung dazu, wie Odoardo den Hof sieht." },
+          { text: "Odoardo hat ein ziemlich altmodisches Weltbild,", fehler: "Persönliche Wertung", erklaerung: "„Altmodisch“ ist eine heutige Bewertung und keine Beobachtung am Text." }
+        ] },
+        { name: "Beleg", optionen: [
+          { text: "wenn er fragt, ob der Graf sich hier „bücken, schmeicheln und kriechen“ (II,4, Z. 35 f.) solle,", richtig: true, erklaerung: "Das Zitat zeigt die Unterwürfigkeit, die Odoardo mit dem Hof verbindet." },
+          { text: "wenn er sagt: „Ich komme nach, und will mich da wieder aufsetzen.“ (II,4, Z. 42 f.),", fehler: "Unpassender Beleg", erklaerung: "Odoardo spricht hier über sein Pferd, nicht über den Hof." },
+          { text: "wenn er sagt, der Graf solle nicht am Hof bleiben,", fehler: "Beleg ohne Zitat und Zeile", erklaerung: "Das ist eine Umschreibung. Ein Beleg braucht die Textstelle mit Zeilenangabe." }
+        ] },
+        { name: "Deutung", optionen: [
+          { text: "was die bürgerliche Kritik an einem Hof zeigt, an dem man nur durch Unterwürfigkeit aufsteigt.", richtig: true, erklaerung: "Die Deutung ordnet die Aussage dem Stand zu und erklärt sie." },
+          { text: "was zeigt, dass Claudia gern in der Stadt lebt.", fehler: "Deutung ohne Bezug zur Beobachtung", erklaerung: "Das betrifft Claudia, nicht Odoardos Bild vom Hof." },
+          { text: "was ich heute noch genauso sehe.", fehler: "Persönliche Wertung", erklaerung: "Deine Meinung gehört nicht in den Analysesatz. Erkläre, was die Stelle zeigt." }
+        ] }
+      ] },
+    { szene: "II,4", typ: "satz", aspekt: "beziehung",
+      auftrag: "Baue einen Analysesatz dazu, wie Claudia am Ende auf ihren Mann reagiert.",
+      bausteine: [
+        { name: "Beobachtung", optionen: [
+          { text: "Claudia versucht, ihren aufgebrachten Mann zu beruhigen,", richtig: true, erklaerung: "Die Beobachtung beschreibt Claudias Verhalten gegenüber Odoardo." },
+          { text: "Claudia sagt, dass der Prinz Emilia bei einer Vegghia gesehen hat,", fehler: "Nacherzählung", erklaerung: "Das ist Inhalt aus der Mitte der Szene und keine Beobachtung zu ihrer Reaktion am Ende." },
+          { text: "Claudia ist viel sympathischer als Odoardo,", fehler: "Persönliche Wertung", erklaerung: "Sympathie ist eine persönliche Wertung und keine Beobachtung am Text." }
+        ] },
+        { name: "Beleg", optionen: [
+          { text: "indem sie ihn, wie es im Nebentext heißt, „bey der Hand greift“ (II,4, Z. 75),", richtig: true, erklaerung: "Der Nebentext belegt die beruhigende Geste." },
+          { text: "indem sie fragt: „Wie so?“ (II,4, Z. 67),", fehler: "Unpassender Beleg", erklaerung: "„Wie so?“ ist eine Rückfrage auf Odoardos Vorwurf, keine Beruhigung." },
+          { text: "indem sie ihn umarmt und tröstet,", fehler: "Beleg ohne Zitat und Zeile", erklaerung: "Das steht so nicht im Text, und eine Zeilenangabe fehlt." }
+        ] },
+        { name: "Deutung", optionen: [
+          { text: "wodurch deutlich wird, dass sie den Streit nicht austragen, sondern versöhnlich beenden will.", richtig: true, erklaerung: "Die Deutung erklärt, was die Geste über ihr Verhältnis zu Odoardo zeigt." },
+          { text: "wodurch deutlich wird, dass sie die Nähe des Hofes schätzt.", fehler: "Deutung ohne Bezug zur Beobachtung", erklaerung: "Das stimmt für die Szene, folgt aber nicht aus der Geste am Ende." },
+          { text: "danach verabschiedet sich Odoardo und reitet zum Grafen.", fehler: "Nacherzählung", erklaerung: "Hier wird nur der weitere Ablauf erzählt, statt die Geste zu deuten." }
+        ] }
+      ] },
+    { szene: "II,4", typ: "aspekt", satz: "Odoardo bezeichnet den Prinzen als „Wollüstling, der bewundert, begehrt“ (II,4, Z. 70 f.). Damit verkörpert er das Misstrauen des tugendhaften Bürgers gegenüber einem Hof, an dem Begierde mehr zählt als Moral.",
+      loesung: "stand", erklaerung: "Die Aussage wird als typisch für die bürgerliche Haltung gegenüber dem Hof gedeutet." },
+    { szene: "II,4", typ: "aspekt", satz: "Claudia beginnt ihre Verteidigung mit einer Bitte: „laß mich heute nur ein einziges für diese Stadt, für diese Nähe des Hofes sprechen“ (II,4, Z. 22-24). Sie formuliert vorsichtig, um Odoardo nicht weiter zu reizen.",
+      loesung: "redestrategien", erklaerung: "Es geht darum, wie Claudia sprachlich vorgeht: vorsichtig, bittend, beschwichtigend." },
+
+    /* II,10 */
+    { szene: "II,10", typ: "satz", aspekt: "redestrategien",
+      auftrag: "Baue einen Analysesatz dazu, wie Marinelli seinen Plan tarnt.",
+      bausteine: [
+        { name: "Beobachtung", optionen: [
+          { text: "Marinelli stellt den Auftrag als besondere Gunst des Prinzen dar,", richtig: true, erklaerung: "Die Beobachtung beschreibt Marinellis sprachliches Vorgehen." },
+          { text: "Marinelli kommt zu Appiani und sagt ihm, dass er nach Massa reisen soll,", fehler: "Nacherzählung", erklaerung: "Das ist nur der Inhalt. Wie Marinelli den Auftrag darstellt, bleibt offen." },
+          { text: "Marinelli ist ein widerlicher Schleimer,", fehler: "Persönliche Wertung", erklaerung: "Das ist eine abwertende Meinung, keine Beobachtung am Text." }
+        ] },
+        { name: "Beleg", optionen: [
+          { text: "indem er sich als „Ueberbringer einer so vorzüglichen Gnade“ (II,10, Z. 5 f.) bezeichnet,", richtig: true, erklaerung: "Das Zitat zeigt, wie Marinelli den Auftrag als Gnade ausgibt." },
+          { text: "indem er sagt: „Nun so kommen Sie.“ (II,10, Z. 37),", fehler: "Unpassender Beleg", erklaerung: "Hier drängt Marinelli zum Aufbruch, von Gnade oder Ehre ist keine Rede." },
+          { text: "indem er von einer großen Ehre spricht,", fehler: "Beleg ohne Zitat und Zeile", erklaerung: "Das ist eine Umschreibung. Ein Beleg braucht die Textstelle mit Zeilenangabe." }
+        ] },
+        { name: "Deutung", optionen: [
+          { text: "sodass Appiani den Auftrag kaum ablehnen kann, ohne den Prinzen zu beleidigen.", richtig: true, erklaerung: "Die Deutung erklärt die Funktion der Tarnung." },
+          { text: "sodass deutlich wird, dass Appiani Emilia wirklich liebt.", fehler: "Deutung ohne Bezug zur Beobachtung", erklaerung: "Das stimmt, folgt aber nicht aus Marinellis Worten über die Gnade." },
+          { text: "was ich ziemlich hinterhältig finde.", fehler: "Persönliche Wertung", erklaerung: "Deine Meinung ersetzt keine Deutung. Erkläre, was Marinelli damit erreicht." }
+        ] }
+      ] },
+    { szene: "II,10", typ: "satz", aspekt: "charakter",
+      auftrag: "Baue einen Analysesatz zu Appianis Haltung gegenüber dem Prinzen.",
+      bausteine: [
+        { name: "Beobachtung", optionen: [
+          { text: "Appiani lehnt die Unterordnung unter den Prinzen ausdrücklich ab,", richtig: true, erklaerung: "Die Beobachtung trifft Appianis Haltung." },
+          { text: "Appiani sagt, dass er heute heiratet und deshalb nicht reisen kann,", fehler: "Nacherzählung", erklaerung: "Das ist der Inhalt seiner Absage, aber keine Beobachtung zu seiner Haltung gegenüber dem Prinzen." },
+          { text: "Appiani ist mir von allen Figuren am sympathischsten,", fehler: "Persönliche Wertung", erklaerung: "Das ist deine Meinung und keine Beobachtung am Text." }
+        ] },
+        { name: "Beleg", optionen: [
+          { text: "denn er wolle dem Prinzen dienen, „aber nicht sein Sklave werden“ (II,10, Z. 71),", richtig: true, erklaerung: "Das Zitat belegt die Ablehnung der Unterordnung. Beachte den Konjunktiv I „wolle“." },
+          { text: "denn er antwortet: „Mit Emilia Galotti.“ (II,10, Z. 81),", fehler: "Unpassender Beleg", erklaerung: "Hier nennt Appiani nur den Namen der Braut. Über sein Verhältnis zum Prinzen sagt das nichts." },
+          { text: "denn er will nicht „sein Sklave werden“,", fehler: "Beleg ohne Zeile", erklaerung: "Das Zitat stimmt, aber Szene und Zeile fehlen." }
+        ] },
+        { name: "Deutung", optionen: [
+          { text: "was zeigt, dass er seine Ehre nicht von der Gunst des Fürsten, sondern von seiner Freiheit abhängig macht.", richtig: true, erklaerung: "Die Deutung erklärt, welche Haltung hinter der Aussage steht." },
+          { text: "danach beleidigt er Marinelli als Affen.", fehler: "Nacherzählung", erklaerung: "Hier wird nur der weitere Verlauf erzählt." },
+          { text: "was zeigt, dass Marinelli die Hochzeit verhindern will.", fehler: "Deutung ohne Bezug zur Beobachtung", erklaerung: "Das stimmt, betrifft aber Marinelli und nicht Appianis Haltung." }
+        ] }
+      ] },
+    { szene: "II,10", typ: "satz", aspekt: "absichten",
+      auftrag: "Baue einen Analysesatz dazu, warum Marinelli die Hochzeit herunterspielt.",
+      bausteine: [
+        { name: "Beobachtung", optionen: [
+          { text: "Marinelli spielt die Bedeutung der Hochzeit herunter,", richtig: true, erklaerung: "Die Beobachtung beschreibt, was Marinelli mit der Hochzeit macht." },
+          { text: "Marinelli fragt Appiani, wen er heiraten will,", fehler: "Nacherzählung", erklaerung: "Das ist Inhalt, aber keine Beobachtung zu seinem Vorgehen." },
+          { text: "Marinelli hat keine Ahnung von Liebe,", fehler: "Persönliche Wertung", erklaerung: "Das ist eine Meinung über die Figur und keine Beobachtung am Text." }
+        ] },
+        { name: "Beleg", optionen: [
+          { text: "indem er die Trauung eine bloße „Ceremonie“ (II,10, Z. 87) nennt,", richtig: true, erklaerung: "Das Wort „Ceremonie“ macht aus der Hochzeit eine Formalität." },
+          { text: "indem er sagt: „Ich komme von des Prinzen Durchlaucht.“ (II,10, Z. 3),", fehler: "Unpassender Beleg", erklaerung: "Mit diesem Satz eröffnet Marinelli das Gespräch. Über die Hochzeit sagt er hier nichts." },
+          { text: "indem er die Hochzeit eine Kleinigkeit nennt,", fehler: "Falsche Zuordnung und fehlende Zeile", erklaerung: "Von einer „Kleinigkeit“ spricht Appiani, und zwar spöttisch. Außerdem fehlt die Zeilenangabe." }
+        ] },
+        { name: "Deutung", optionen: [
+          { text: "um den Aufschub harmlos erscheinen zu lassen und Appiani doch noch zur Abreise zu bewegen.", richtig: true, erklaerung: "Die Deutung nennt das Ziel hinter der Verharmlosung." },
+          { text: "um zu zeigen, dass er den Prinzen bewundert.", fehler: "Deutung ohne Bezug zur Beobachtung", erklaerung: "Das hat nichts mit der Verharmlosung der Hochzeit zu tun." },
+          { text: "worauf Appiani zurückfragt: „Nur die Ceremonie?“", fehler: "Nacherzählung", erklaerung: "Hier wird nur weitererzählt, was Appiani antwortet." }
+        ] }
+      ] },
+    { szene: "II,10", typ: "aspekt", satz: "Appiani wiederholt Marinellis Worte spöttisch, etwa mit „Die Ceremonie? Nur die Ceremonie?“ (II,10, Z. 89). So entlarvt er die Kälte, mit der Marinelli über die Hochzeit spricht.",
+      loesung: "redestrategien", erklaerung: "Spöttische Wiederholung ist ein sprachliches Mittel, also eine Redestrategie." },
+    { szene: "II,10", typ: "aspekt", satz: "Marinelli will Appiani noch „in dieser nehmlichen Stunde“ (II,10, Z. 42) auf den Weg nach Massa schicken, damit die Trauung nicht stattfindet.",
+      loesung: "absichten", erklaerung: "Es geht um Marinellis Ziel: Appiani soll vor der Hochzeit verschwinden." },
+
+    /* III,5 */
+    { szene: "III,5", typ: "satz", aspekt: "redestrategien",
+      auftrag: "Baue einen Analysesatz dazu, wie der Prinz auf Emilias Frage nach ihrer Familie reagiert.",
+      bausteine: [
+        { name: "Beobachtung", optionen: [
+          { text: "Der Prinz beruhigt Emilia mit einer Auskunft, die nichts verrät,", richtig: true, erklaerung: "Die Beobachtung beschreibt seine ausweichende Antwort." },
+          { text: "Emilia fragt den Prinzen, wo ihre Mutter und der Graf sind,", fehler: "Nacherzählung", erklaerung: "Das ist Emilias Frage, aber keine Beobachtung zum Vorgehen des Prinzen." },
+          { text: "Der Prinz ist in dieser Szene einfach nur gruselig,", fehler: "Persönliche Wertung", erklaerung: "Das ist ein persönlicher Eindruck und keine Beobachtung am Text." }
+        ] },
+        { name: "Beleg", optionen: [
+          { text: "wenn er nur antwortet: „Nicht weit; hier ganz in der Nähe.“ (III,5, Z. 7),", richtig: true, erklaerung: "Die Antwort klingt beruhigend, sagt aber nichts Genaues." },
+          { text: "wenn er sagt: „Folgen Sie uns, Marinelli.“ (III,5, Z. 49),", fehler: "Unpassender Beleg", erklaerung: "Dieser Satz richtet sich an Marinelli und hat mit Emilias Frage nichts zu tun." },
+          { text: "wenn er sagt, dass alles gut ist,", fehler: "Beleg ohne Zitat und Zeile", erklaerung: "Das steht so nicht im Text, und eine Zeilenangabe fehlt." }
+        ] },
+        { name: "Deutung", optionen: [
+          { text: "damit sie keinen Verdacht schöpft und ihm folgt.", richtig: true, erklaerung: "Die Deutung nennt den Zweck der ausweichenden Antwort." },
+          { text: "was zeigt, dass Emilia sehr fromm ist.", fehler: "Deutung ohne Bezug zur Beobachtung", erklaerung: "Emilias Frömmigkeit hat mit der Antwort des Prinzen nichts zu tun." },
+          { text: "dann kniet Emilia vor ihm nieder.", fehler: "Nacherzählung", erklaerung: "Hier wird nur weitererzählt, was passiert." }
+        ] }
+      ] },
+    { szene: "III,5", typ: "satz", aspekt: "beziehung",
+      auftrag: "Baue einen Analysesatz zum Verhältnis zwischen Emilia und dem Prinzen.",
+      bausteine: [
+        { name: "Beobachtung", optionen: [
+          { text: "Emilia unterwirft sich dem Prinzen sogar körperlich,", richtig: true, erklaerung: "Die Beobachtung bezieht sich auf ihr Verhalten gegenüber dem Prinzen." },
+          { text: "Der Prinz sagt Emilia, dass sie ihm folgen soll,", fehler: "Nacherzählung", erklaerung: "Das ist Inhalt, aber keine genaue Beobachtung zum Verhältnis." },
+          { text: "Emilia ist viel zu naiv,", fehler: "Persönliche Wertung", erklaerung: "„Viel zu naiv“ ist eine Wertung und keine Beobachtung." }
+        ] },
+        { name: "Beleg", optionen: [
+          { text: "wie der Nebentext „die vor ihm niederfällt“ (III,5, Z. 23) zeigt,", richtig: true, erklaerung: "Der Nebentext belegt den Kniefall." },
+          { text: "wie ihre Frage „Wo ist meine Mutter?“ (III,5, Z. 5 f.) zeigt,", fehler: "Unpassender Beleg", erklaerung: "Die Frage nach der Mutter belegt keine Unterwerfung." },
+          { text: "wie ihr Satz „Ich bin äußerst beschämt.“ (III,5, Z. 25) zeigt,", fehler: "Falsch zugeordneter Beleg", erklaerung: "Diesen Satz sagt der Prinz, nicht Emilia." }
+        ] },
+        { name: "Deutung", optionen: [
+          { text: "was das Machtgefälle zwischen dem Fürsten und der bürgerlichen Emilia sichtbar macht.", richtig: true, erklaerung: "Die Deutung erklärt, was der Kniefall über das Verhältnis zeigt." },
+          { text: "was für mich die traurigste Stelle der Szene ist.", fehler: "Persönliche Wertung", erklaerung: "Deine Empfindung ersetzt keine Deutung." },
+          { text: "was zeigt, dass Marinelli den Überfall geplant hat.", fehler: "Deutung ohne Bezug zur Beobachtung", erklaerung: "Das stimmt, hat aber nichts mit Emilias Kniefall zu tun." }
+        ] }
+      ] },
+    { szene: "III,5", typ: "satz", aspekt: "redestrategien",
+      auftrag: "Baue einen Analysesatz dazu, wie der Prinz in seiner langen Rede über Macht spricht.",
+      bausteine: [
+        { name: "Beobachtung", optionen: [
+          { text: "Der Prinz stellt die Machtverhältnisse scheinbar auf den Kopf,", richtig: true, erklaerung: "Die Beobachtung erfasst den Kern seiner Rede." },
+          { text: "Der Prinz entschuldigt sich für sein Verhalten am Morgen,", fehler: "Nacherzählung", erklaerung: "Das ist richtig, gibt aber nur den Inhalt wieder und passt nicht zum Thema Macht." },
+          { text: "Der Prinz übertreibt maßlos und lügt, was das Zeug hält,", fehler: "Persönliche Wertung", erklaerung: "Das ist umgangssprachlich und wertend. Beschreibe stattdessen, was er sagt." }
+        ] },
+        { name: "Beleg", optionen: [
+          { text: "wenn er von der „unumschränktesten Gewalt, die Sie über mich haben“ (III,5, Z. 44), spricht,", richtig: true, erklaerung: "Das Zitat zeigt die scheinbare Umkehrung der Macht." },
+          { text: "wenn er fragt: „Wo ist sie? wo?“ (III,5, Z. 2),", fehler: "Unpassender Beleg", erklaerung: "Mit dieser Frage betritt er die Szene. Über Macht sagt sie nichts." },
+          { text: "wenn er Emilia mit „gnädiger Herr“ (III,5, Z. 17) anredet,", fehler: "Falsch zugeordneter Beleg", erklaerung: "„Gnädiger Herr“ sagt Emilia zum Prinzen, nicht umgekehrt." }
+        ] },
+        { name: "Deutung", optionen: [
+          { text: "wodurch er Emilia in Sicherheit wiegt, obwohl in Wahrheit sie ihm ausgeliefert ist.", richtig: true, erklaerung: "Die Deutung erklärt die Wirkung der scheinbaren Unterwerfung." },
+          { text: "wodurch deutlich wird, dass Odoardo dem Hof misstraut.", fehler: "Deutung ohne Bezug zur Beobachtung", erklaerung: "Odoardo kommt in dieser Szene nicht vor." },
+          { text: "und danach führt er sie aus dem Zimmer.", fehler: "Nacherzählung", erklaerung: "Hier wird nur weitererzählt, was passiert." }
+        ] }
+      ] },
+    { szene: "III,5", typ: "aspekt", satz: "Zwischen dem Prinzen und Marinelli herrscht ein stilles Einverständnis: Marinelli versteht „Folgen Sie uns“ als Aufforderung, gerade nicht zu folgen, wie sein Satz „das mag heißen: folgen Sie uns nicht!“ (III,5, Z. 50 f.) zeigt.",
+      loesung: "beziehung", erklaerung: "Es geht um das Verhältnis von Herr und Höfling." },
+    { szene: "III,5", typ: "aspekt", satz: "Der Prinz verfolgt das Ziel, Emilia mit sich zu nehmen und sie für sich zu gewinnen, wie seine Aufforderung „Und nun kommen Sie, mein Fräulein“ (III,5, Z. 46) zeigt.",
+      loesung: "absichten", erklaerung: "„Verfolgt das Ziel“ zeigt: Es geht um die Absicht des Prinzen." },
+
+    /* IV,3 */
+    { szene: "IV,3", typ: "satz", aspekt: "redestrategien",
+      auftrag: "Baue einen Analysesatz dazu, wie Orsina auf Marinellis Zustimmung reagiert.",
+      bausteine: [
+        { name: "Beobachtung", optionen: [
+          { text: "Orsina greift Marinellis knappe Zustimmung spöttisch auf,", richtig: true, erklaerung: "Die Beobachtung beschreibt Orsinas sprachliches Vorgehen." },
+          { text: "Marinelli stimmt Orsina zu, und Orsina antwortet ihm,", fehler: "Nacherzählung", erklaerung: "Das gibt nur den Ablauf wieder." },
+          { text: "Orsina ist ziemlich arrogant,", fehler: "Persönliche Wertung", erklaerung: "„Arrogant“ ist eine Wertung. Beschreibe, wie sie spricht." }
+        ] },
+        { name: "Beleg", optionen: [
+          { text: "indem sie ihn als Mann verhöhnt, „den man sagen lassen kann, was man will“ (IV,3, Z. 75 f.),", richtig: true, erklaerung: "Das Zitat belegt den Spott über den Jasager." },
+          { text: "indem sie fragt: „Wer sonst?“ (IV,3, Z. 14),", fehler: "Unpassender Beleg", erklaerung: "Diese Frage steht am Anfang und hat mit seiner Zustimmung nichts zu tun." },
+          { text: "indem sie ihn einen „ganzen Affen“ nennt,", fehler: "Falsch zugeordneter Beleg", erklaerung: "Als Affen beschimpft Appiani Marinelli in II,10. Außerdem fehlt die Zeilenangabe." }
+        ] },
+        { name: "Deutung", optionen: [
+          { text: "wodurch sie Marinelli als charakterlosen Jasager entlarvt.", richtig: true, erklaerung: "Die Deutung erklärt, was der Spott bewirkt." },
+          { text: "wodurch deutlich wird, dass der Prinz Emilia liebt.", fehler: "Deutung ohne Bezug zur Beobachtung", erklaerung: "Das hat mit Orsinas Spott über Marinelli nichts zu tun." },
+          { text: "was ich richtig witzig finde.", fehler: "Persönliche Wertung", erklaerung: "Deine Meinung ersetzt keine Deutung." }
+        ] }
+      ] },
+    { szene: "IV,3", typ: "satz", aspekt: "charakter",
+      auftrag: "Baue einen Analysesatz dazu, wie Orsina auf den ungelesenen Brief reagiert.",
+      bausteine: [
+        { name: "Beobachtung", optionen: [
+          { text: "Orsinas Fassung bricht Schritt für Schritt zusammen,", richtig: true, erklaerung: "Die Beobachtung beschreibt die Veränderung in Orsinas Verhalten." },
+          { text: "Marinelli erzählt Orsina, dass der Prinz ihren Brief nicht gelesen hat,", fehler: "Nacherzählung", erklaerung: "Das ist der Auslöser, aber keine Beobachtung zu Orsina." },
+          { text: "Orsina tut mir an dieser Stelle richtig leid,", fehler: "Persönliche Wertung", erklaerung: "Mitleid ist eine persönliche Reaktion, keine Beobachtung am Text." }
+        ] },
+        { name: "Beleg", optionen: [
+          { text: "wie die Regieanweisungen von „heftig“ über „minder heftig“ bis „wehmüthig, und eine Thräne aus dem Auge wischend“ (IV,3, Z. 60-62) zeigen,", richtig: true, erklaerung: "Der Nebentext belegt den Wechsel von Empörung zu Trauer." },
+          { text: "wie die Regieanweisung „ohne den Marinelli anfangs zu erblicken“ (IV,3, Z. 2) zeigt,", fehler: "Unpassender Beleg", erklaerung: "Diese Anweisung beschreibt ihren Auftritt, nicht ihre Reaktion auf den Brief." },
+          { text: "wie die Regieanweisungen zeigen,", fehler: "Beleg ohne Zitat und Zeile", erklaerung: "Welche Regieanweisungen? Zitiere sie und nenne die Zeilen." }
+        ] },
+        { name: "Deutung", optionen: [
+          { text: "was zeigt, wie sehr sie die Gleichgültigkeit des Prinzen trifft, obwohl sie stolz wirken will.", richtig: true, erklaerung: "Die Deutung erklärt, was der Stimmungswechsel über Orsina verrät." },
+          { text: "danach sagt sie, dass man sie verachtet.", fehler: "Nacherzählung", erklaerung: "Hier wird nur weitererzählt." },
+          { text: "was zeigt, dass Marinelli den Überfall geplant hat.", fehler: "Deutung ohne Bezug zur Beobachtung", erklaerung: "Das hat mit Orsinas Reaktion nichts zu tun." }
+        ] }
+      ] },
+    { szene: "IV,3", typ: "satz", aspekt: "stand",
+      auftrag: "Baue einen Analysesatz zu Orsinas Urteil über den Hof.",
+      bausteine: [
+        { name: "Beobachtung", optionen: [
+          { text: "Orsina verurteilt die Verlogenheit des Hofes,", richtig: true, erklaerung: "Die Beobachtung fasst Orsinas Urteil zusammen." },
+          { text: "Orsina kommt nach Dosalo und fragt nach dem Prinzen,", fehler: "Nacherzählung", erklaerung: "Das ist Handlung, aber keine Beobachtung zu ihrem Urteil über den Hof." },
+          { text: "Orsina hat mit allem völlig recht,", fehler: "Persönliche Wertung", erklaerung: "Ob sie recht hat, ist deine Meinung. Beschreibe, was sie sagt." }
+        ] },
+        { name: "Beleg", optionen: [
+          { text: "wenn sie ausruft: „So viel Worte, so viel Lügen!“ (IV,3, Z. 44),", richtig: true, erklaerung: "Der Ausruf belegt ihr Urteil über die Höflinge." },
+          { text: "wenn sie fragt: „Ich bin doch zu Dosalo?“ (IV,3, Z. 5),", fehler: "Unpassender Beleg", erklaerung: "Hier vergewissert sie sich nur, wo sie ist." },
+          { text: "wenn sie über die Höflinge schimpft,", fehler: "Beleg ohne Zitat und Zeile", erklaerung: "Das ist eine Umschreibung ohne Textstelle." }
+        ] },
+        { name: "Deutung", optionen: [
+          { text: "wodurch sie als Kennerin des Hofes dessen Schmeichelei und Lügen offenlegt.", richtig: true, erklaerung: "Die Deutung erklärt, warum ihr Urteil Gewicht hat." },
+          { text: "wodurch deutlich wird, dass Appiani den Hof ablehnt.", fehler: "Deutung ohne Bezug zur Beobachtung", erklaerung: "Appiani kommt in dieser Szene nicht vor." },
+          { text: "und dann will sie in das Zimmer des Prinzen gehen.", fehler: "Nacherzählung", erklaerung: "Hier wird nur weitererzählt." }
+        ] }
+      ] },
+    { szene: "IV,3", typ: "aspekt", satz: "Marinelli spricht seine wahren Gedanken nur beiseite aus, etwa „O weh! wie wahr ist es, was ich fürchtete!“ (IV,3, Z. 87 f.). Gegenüber Orsina verstellt er sich.",
+      loesung: "redestrategien", erklaerung: "Beiseitesprechen und Verstellung beschreiben, wie Marinelli sprachlich vorgeht." },
+    { szene: "IV,3", typ: "aspekt", satz: "An Orsina zeigt sich, wie schnell man bei Hofe fallen gelassen wird: Wo ihr früher „ein ganzes Heer geschäfftiger Augendiener“ (IV,3, Z. 6 f.) entgegenkam, empfängt sie jetzt niemand.",
+      loesung: "stand", erklaerung: "Orsinas Schicksal steht für die Mechanismen des höfischen Lebens." }
+  ],
+
+  /* ---------- Modul 3: Deutungshypothesen ----------
+     Genau eine Hypothese je Szene hat beste: true. */
+  hypothesen: [
+    { szene: "II,4", optionen: [
+      { text: "In II,4 prallen am Hochzeitsmorgen zwei Haltungen aufeinander: Claudia schätzt die Nähe zum Hof, Odoardo sieht darin eine Gefahr für Emilias Tugend. Sein heftiges Misstrauen gegenüber dem Prinzen deutet die Bedrohung an, die sich im weiteren Verlauf erfüllt.",
+        beste: true, erklaerung: "Die Hypothese nennt den Konflikt, die gegensätzlichen Haltungen und die Funktion der Szene. Sie lässt sich am Text überprüfen, etwa an Odoardos Hofkritik und an seiner Reaktion auf Claudias Bericht." },
+      { text: "Die Szene handelt von Liebe, Familie und Gesellschaft.", schwaeche: "zu allgemein",
+        erklaerung: "Das passt auf fast jede Szene des Dramas. Über II,4 sagt die Hypothese nichts Bestimmtes." },
+      { text: "Odoardo und Claudia warten auf Emilia, sie sprechen über den Grafen, dann erzählt Claudia von der Vegghia, und Odoardo reitet davon.", schwaeche: "nur inhaltlich",
+        erklaerung: "Das ist eine Inhaltsangabe. Eine Hypothese deutet, was die Szene zeigt." },
+      { text: "Die Szene zeigt, dass Claudia heimlich mit dem Prinzen zusammenarbeitet, um Emilias Hochzeit zu verhindern.", schwaeche: "nicht am Text belegbar",
+        erklaerung: "Dafür gibt es im Text keinen Hinweis. Claudia verteidigt die Stadt gerade damit, dass Emilia dort den Grafen gefunden hat." }
+    ] },
+    { szene: "II,10", optionen: [
+      { text: "In II,10 treffen zwei Auffassungen von Adel aufeinander: Marinelli verkörpert den berechnenden Höfling, für den der Wille des Fürsten über allem steht, Appiani den freien Adligen, der sich nicht unterwirft. Das Scheitern der Intrige im Gespräch lässt die Gewalt des folgenden Überfalls erahnen.",
+        beste: true, erklaerung: "Die Hypothese erfasst Konflikt, Figuren und Funktion der Szene. Sie lässt sich an „Herr ist Herr“ und an Appianis Satz über den Sklaven überprüfen." },
+      { text: "Die Szene zeigt, dass Menschen oft unterschiedlicher Meinung sind.", schwaeche: "zu allgemein",
+        erklaerung: "Das gilt für fast jedes Gespräch. Was diese Szene besonders macht, bleibt offen." },
+      { text: "Die Szene zeigt, dass Appiani Marinelli einen Affen nennt.", schwaeche: "zu eng",
+        erklaerung: "Die Beleidigung ist ein wichtiges Detail. Die Hypothese erfasst aber nicht die ganze Szene mit Auftrag, Weigerung und Streit um Gehorsam." },
+      { text: "Die Szene zeigt, dass Appiani insgeheim lieber als Gesandter nach Massa reisen würde, als Emilia zu heiraten.", schwaeche: "nicht am Text belegbar",
+        erklaerung: "Der Text sagt das Gegenteil: Appiani nennt die Hochzeit eine Verbindung, die sein „ganzes Glück“ ausmache." }
+    ] },
+    { szene: "III,5", optionen: [
+      { text: "In III,5 nutzt der Prinz Emilias Angst und Unwissenheit aus: Hinter Entschuldigungen und der Beteuerung, sie habe Gewalt über ihn, verbirgt er, dass sie ihm ausgeliefert ist. Marinellis kurzer Monolog am Ende zeigt, dass alles Teil der Intrige ist.",
+        beste: true, erklaerung: "Die Hypothese verbindet Redestrategie, Machtverhältnis und Funktion der Szene. Sie lässt sich am Text überprüfen, etwa am Nebentext „nicht ohne Sträuben“." },
+      { text: "Der Prinz trifft Emilia auf Dosalo, sie fragt nach ihrer Mutter, er entschuldigt sich und führt sie hinaus, danach spricht Marinelli allein.", schwaeche: "nur inhaltlich",
+        erklaerung: "Das ist eine Inhaltsangabe ohne Deutung." },
+      { text: "Die Szene zeigt, dass Emilia den Prinzen „gnädigster Herr“ nennt.", schwaeche: "zu eng",
+        erklaerung: "Die Anrede ist ein gutes Detail für die Analyse, aber keine Hypothese zur ganzen Szene." },
+      { text: "Die Szene zeigt, dass Emilia sich in den Prinzen verliebt hat und gern mit ihm geht.", schwaeche: "nicht am Text belegbar",
+        erklaerung: "Der Nebentext sagt ausdrücklich, dass der Prinz sie „nicht ohne Sträuben“ fortführt." }
+    ] },
+    { szene: "IV,3", optionen: [
+      { text: "In IV,3 erweist sich Orsina als scharfsinnige, aber tief gekränkte Frau: Sie durchschaut Marinellis Ausflüchte, verspottet ihn und ahnt hinter dem angeblichen Zufall eine Absicht. Damit wird sie zu einer Gefahr für die Intrige.",
+        beste: true, erklaerung: "Die Hypothese nennt Orsinas Haltung, ihr Verhältnis zu Marinelli und die Funktion der Szene. Belege bieten etwa ihr Spott und ihr Satz über den Zufall." },
+      { text: "Die Szene handelt von Liebe und Enttäuschung.", schwaeche: "zu allgemein",
+        erklaerung: "Das passt auf viele Szenen und sagt nichts Bestimmtes über Orsina und Marinelli." },
+      { text: "Orsina kommt nach Dosalo, Marinelli sagt ihr, dass der Prinz ihren Brief nicht gelesen hat, und sie will den Prinzen sprechen.", schwaeche: "nur inhaltlich",
+        erklaerung: "Das ist eine Inhaltsangabe. Was die Szene zeigt, bleibt offen." },
+      { text: "Die Szene zeigt, dass Orsina das Wort Zufall nicht mag.", schwaeche: "zu eng",
+        erklaerung: "Der Zufall ist ein wichtiges Motiv, aber die Hypothese übersieht Kränkung, Spott und Machtkampf." }
+    ] }
+  ],
+
+  /* ---------- Modul 4: Fehlerjagd ----------
+     Ein Abschnitt ist entweder ein Text (richtig) oder ein Fehler:
+     { falsch: "...", richtig: "...", typ: "...", erklaerung: "..." }
+     Ein richtiger Abschnitt kann einen Hinweis haben:
+     { text: "...", hinweis: "..." } */
+  fehlerarten: [
+    { id: "tempus", name: "Falsches Tempus", info: "Interpretationen stehen im Präsens, Vorzeitiges im Perfekt." },
+    { id: "beleg", name: "Fehlender oder falscher Beleg", info: "Zitate brauchen Szene und Zeile, und die Angabe muss stimmen." },
+    { id: "nacherzaehlung", name: "Nacherzählung statt Deutung", info: "Der Satz gibt nur Handlung wieder, statt zu erklären, was sie zeigt." },
+    { id: "wertung", name: "Persönliche Wertung", info: "Ob dir etwas gefällt, gehört nicht in die Interpretation." },
+    { id: "basissatz", name: "Falsche Gattung oder falsches Jahr im Basissatz", info: "„Emilia Galotti“ ist ein bürgerliches Trauerspiel von 1772." },
+    { id: "konjunktiv", name: "Fehlender Konjunktiv I in der indirekten Rede", info: "Indirekte Rede steht im Konjunktiv I: er sei, sie habe." }
+  ],
+  fehlerjagd: [
+    { szene: "II,4", art: "Einleitung", abschnitte: [
+      "In der Szene II,4 aus Gotthold Ephraim Lessings",
+      { falsch: "Komödie „Emilia Galotti“ (1772)", richtig: "bürgerlichem Trauerspiel „Emilia Galotti“ (1772)", typ: "basissatz",
+        erklaerung: "„Emilia Galotti“ ist ein bürgerliches Trauerspiel und keine Komödie." },
+      "streiten Odoardo und Claudia Galotti am Morgen der Hochzeit ihrer Tochter",
+      "über das Leben in der Stadt und die Nähe zum Hof.",
+      { text: "Zuvor hat der Prinz erfahren, dass Emilia noch heute", hinweis: "Das Perfekt ist hier richtig: Es beschreibt, was vor der Szene geschehen ist." },
+      "den Grafen Appiani heiraten soll, und Marinelli freie Hand gegeben.",
+      { falsch: "Zu Beginn lobte Odoardo seinen künftigen Schwiegersohn,", richtig: "Zu Beginn lobt Odoardo seinen künftigen Schwiegersohn,", typ: "tempus",
+        erklaerung: "Interpretationen stehen im Präsens. Das Präteritum „lobte“ passt nicht." },
+      "der mit Emilia in seine väterlichen Täler ziehen will.",
+      { falsch: "Claudia entgegnet, nur in der Stadt hat der Graf Emilia finden können,", richtig: "Claudia entgegnet, nur in der Stadt habe der Graf Emilia finden können,", typ: "konjunktiv",
+        erklaerung: "Claudias Aussage wird in indirekter Rede wiedergegeben. Deshalb steht der Konjunktiv I „habe“." },
+      "doch Odoardo misstraut dem Hof zutiefst.",
+      { text: "Als Claudia berichtet, der Prinz habe Emilia", hinweis: "Hier steht der Konjunktiv I „habe“ richtig." },
+      "auf einer Abendgesellschaft bewundert, reagiert Odoardo empört.",
+      { falsch: "Er nennt den Prinzen einen „Wollüstling“ (II,4, Z. 12).", richtig: "Er nennt den Prinzen einen „Wollüstling“ (II,4, Z. 70).", typ: "beleg",
+        erklaerung: "Die Zeilenangabe stimmt nicht. Das Wort steht in Odoardos letzter Rede am Ende der Szene." },
+      { falsch: "Sein Verhalten ist total übertrieben und peinlich.", richtig: "Seine heftige Reaktion zeigt, wie sehr er die Verführungsmacht des Hofes fürchtet.", typ: "wertung",
+        erklaerung: "„Total übertrieben und peinlich“ ist eine persönliche Wertung. Erkläre stattdessen, was das Verhalten zeigt." },
+      { falsch: "Am Ende verabschiedet sich Odoardo, und Claudia bleibt allein zurück.", richtig: "Die Szene lässt sich als Vorausdeutung lesen: Odoardos Angst vor dem Prinzen nimmt die Bedrohung vorweg, die Emilia an diesem Tag trifft.", typ: "nacherzaehlung",
+        erklaerung: "Am Ende der Einleitung steht die Deutungshypothese. Hier wird nur der Schluss der Szene nacherzählt." }
+    ] },
+    { szene: "II,10", art: "Analyseabsatz", abschnitte: [
+      "Marinelli versucht, Appiani mit schmeichelnden Worten",
+      "für den Auftrag des Prinzen zu gewinnen.",
+      "Er bezeichnet sich als „Ueberbringer einer so vorzüglichen Gnade“ (II,10, Z. 5 f.)",
+      "und stellt die Gesandtschaft damit als Ehre dar, die man kaum ablehnen kann.",
+      { falsch: "Zudem behauptet er, der Prinz ist lange unschlüssig gewesen,", richtig: "Zudem behauptet er, der Prinz sei lange unschlüssig gewesen,", typ: "konjunktiv",
+        erklaerung: "Marinellis Behauptung steht in indirekter Rede. Richtig ist der Konjunktiv I „sei“." },
+      { text: "bevor seine Wahl auf Appiani gefallen sei.", hinweis: "Hier steht der Konjunktiv I „sei“ richtig." },
+      { falsch: "Appiani durchschaute diese Schmeichelei jedoch sofort", richtig: "Appiani durchschaut diese Schmeichelei jedoch sofort", typ: "tempus",
+        erklaerung: "Die Interpretation steht im Präsens. „Durchschaute“ ist Präteritum." },
+      "und weist die angebliche Freundschaft spöttisch zurück.",
+      "Als Appiani ablehnt, wechselt Marinelli die Strategie",
+      "und beruft sich auf den „Befehl des Herrn“ (II,10, Z. 65).",
+      { falsch: "Schließlich erklärt er knapp: „Herr ist Herr“ (II,10, Z. 20).", richtig: "Schließlich erklärt er knapp: „Herr ist Herr“ (II,10, Z. 73).", typ: "beleg",
+        erklaerung: "Die Zeilenangabe ist falsch. Der Satz steht später, in Marinellis Antwort auf Appianis Rede über den freiwilligen Dienst." },
+      { falsch: "Ich finde Marinelli in dieser Szene einfach widerlich.", richtig: "Seine Freundschaftsbeteuerungen erweisen sich damit als bloße Taktik.", typ: "wertung",
+        erklaerung: "Das ist eine persönliche Wertung. Gefragt ist, was Marinellis Vorgehen zeigt." },
+      { falsch: "Danach fragt Marinelli, wen Appiani heiratet, und Appiani nennt Emilia Galotti.", richtig: "Indem er die Hochzeit zur bloßen „Ceremonie“ (II,10, Z. 87) herabsetzt, zeigt er, wie wenig ihm die Gefühle anderer gelten.", typ: "nacherzaehlung",
+        erklaerung: "Der Satz erzählt nur den Gesprächsverlauf nach. Er erklärt nicht, was Marinellis Vorgehen bedeutet." },
+      "So verbindet sich in seiner Rede Schmeichelei mit kaum verhülltem Druck."
+    ] },
+    { szene: "III,5", art: "Einleitung", abschnitte: [
+      "Die Szene III,5 aus Gotthold Ephraim Lessings bürgerlichem Trauerspiel",
+      { falsch: "„Emilia Galotti“, das 1755 uraufgeführt wurde,", richtig: "„Emilia Galotti“, das 1772 uraufgeführt wurde,", typ: "basissatz",
+        erklaerung: "Das Stück wurde 1772 in Braunschweig uraufgeführt. 1755 erschien Lessings „Miß Sara Sampson“." },
+      "spielt auf dem Lustschloss Dosalo, wohin Emilia",
+      "nach dem Überfall auf die Hochzeitskutsche gebracht worden ist.",
+      { falsch: "Bei dem Überfall verwundeten Marinellis Helfer den Grafen Appiani tödlich.", richtig: "Bei dem Überfall haben Marinellis Helfer den Grafen Appiani tödlich verwundet.", typ: "tempus",
+        erklaerung: "Vorzeitiges steht im Perfekt. Das Präteritum „verwundeten“ passt nicht zum Präsens der Interpretation." },
+      "Emilia kennt die Hintergründe nicht und fragt den Prinzen",
+      "nach ihrer Mutter und dem Grafen.",
+      { falsch: "Der Prinz antwortet, beide sind ganz in der Nähe,", richtig: "Der Prinz antwortet, beide seien ganz in der Nähe,", typ: "konjunktiv",
+        erklaerung: "Die Antwort des Prinzen steht in indirekter Rede. Richtig ist der Konjunktiv I „seien“." },
+      "und drängt sie, ihm zu folgen.",
+      { falsch: "Emilia fällt sogar vor ihm nieder: „Zu Ihren Füßen, gnädiger Herr“.", richtig: "Emilia fällt sogar vor ihm nieder: „Zu Ihren Füßen, gnädiger Herr“ (III,5, Z. 23 f.).", typ: "beleg",
+        erklaerung: "Das Zitat steht ohne Beleg. Nenne Szene und Zeile." },
+      "Der Prinz entschuldigt sich für sein Verhalten am Morgen",
+      { text: "und beteuert, sie habe Gewalt über ihn.", hinweis: "Hier steht der Konjunktiv I „habe“ richtig." },
+      "Diese Beteuerung verschleiert, dass in Wahrheit Emilia ihm ausgeliefert ist.",
+      { falsch: "Danach führt der Prinz Emilia hinaus, und Marinelli bleibt allein zurück.", richtig: "Die Szene zeigt, wie der Prinz Emilias Angst ausnutzt und seine Macht hinter scheinbarer Unterwürfigkeit verbirgt.", typ: "nacherzaehlung",
+        erklaerung: "Am Ende der Einleitung steht die Deutungshypothese. Hier wird nur nacherzählt, wie die Szene endet." }
+    ] },
+    { szene: "IV,3", art: "Analyseabsatz", abschnitte: [
+      "Orsina beherrscht das Gespräch, obwohl Marinelli sie abweisen soll.",
+      { falsch: "Als Marinelli behauptet, der Prinz hat ihren Brief nicht gelesen,", richtig: "Als Marinelli behauptet, der Prinz habe ihren Brief nicht gelesen,", typ: "konjunktiv",
+        erklaerung: "Marinellis Behauptung steht in indirekter Rede. Richtig ist der Konjunktiv I „habe“." },
+      "verliert sie zunächst die Fassung, wie die Regieanweisungen",
+      "„heftig“ und „minder heftig“ (IV,3, Z. 60) zeigen.",
+      { falsch: "Dann fing sie sich jedoch und ging zum Angriff über.", richtig: "Dann fängt sie sich jedoch und geht zum Angriff über.", typ: "tempus",
+        erklaerung: "Die Interpretation steht im Präsens, nicht im Präteritum." },
+      "Sie verspottet Marinelli als „nachplauderndes Hofmännchen“ (IV,3, Z. 79)",
+      "und duzt ihn plötzlich herablassend: „Ist dir das zu hoch, Mensch?“ (IV,3, Z. 85 f.).",
+      { falsch: "Das ist ziemlich gemein, aber Marinelli hat es verdient.", richtig: "Die Verkleinerungsform und der Wechsel zum „dir“ machen Marinelli lächerlich.", typ: "wertung",
+        erklaerung: "Ob Marinelli es verdient hat, ist eine persönliche Wertung. Erkläre die Wirkung ihrer Sprache." },
+      { falsch: "Auch mit dem Befehl „So lachen Sie doch!“ (IV,3, Z. 40)", richtig: "Auch mit dem Befehl „So lachen Sie doch!“ (IV,3, Z. 111)", typ: "beleg",
+        erklaerung: "Die Zeilenangabe ist falsch. Der Befehl steht viel später, kurz vor Marinellis Antwort „Gleich, gnädige Gräfinn, gleich!“." },
+      "behandelt sie ihn wie einen Untergebenen.",
+      { falsch: "Danach sagt Marinelli „Gleich, gnädige Gräfinn, gleich!“, und Orsina redet weiter über den Zufall.", richtig: "Marinellis unterwürfige Antworten zeigen, dass er ihr sprachlich nicht gewachsen ist.", typ: "nacherzaehlung",
+        erklaerung: "Der Satz gibt nur den Ablauf wieder. Gedeutet wird nichts." },
+      "Ihre Ironie dient so dazu, die Verlogenheit des Hofes bloßzustellen."
+    ] }
+  ],
+
+  /* ---------- Modul 5: Szenen-Werkstatt ----------
+     einordnung: Bausteine, richtig: true gehört zur Einordnung.
+     phasen: Musterphasen, "ab" ist die erste Zeile, "anker" ein Zitat aus dieser Zeile.
+     empfohlen: besonders ergiebige Aspekte.
+     muster: ein Mustersatz je Aspekt (eine mögliche Deutung). */
+  phasenSpielraum: 3,
+  checkliste: [
+    "Mein Satz enthält einen Beleg mit Szene und Zeile, zum Beispiel (II,10, Z. 5 f.).",
+    "Ich schreibe im Präsens.",
+    "Ich deute, statt nur nachzuerzählen: Ich sage, was die Stelle zeigt oder bewirkt.",
+    "Ich nutze mindestens einen Fachbegriff, zum Beispiel rhetorische Frage, Aposiopese, Nebentext oder asymmetrische Kommunikation."
+  ],
+  formulierungshilfen: [
+    "Dies verdeutlicht, dass …",
+    "Dadurch wird deutlich, wie …",
+    "Damit verfolgt er/sie das Ziel, …",
+    "Die Wiederholung von … betont …",
+    "Der Nebentext „…“ zeigt, dass …",
+    "Dies lässt darauf schließen, dass …"
+  ],
+  werkstatt: {
+    "II,4": {
+      einordnung: [
+        { text: "Am Morgen hat der Prinz von Marinelli erfahren, dass Emilia noch heute Graf Appiani heiraten soll, und ihm freie Hand gegeben.", richtig: true,
+          erklaerung: "Das geschieht in I,6. Odoardo und Claudia wissen davon nichts, ihr Gespräch steht also schon im Schatten der Intrige." },
+        { text: "Odoardo ist am Hochzeitsmorgen überraschend vom Land in die Stadt gekommen und hat erfahren, dass Emilia allein zur Messe gegangen ist.", richtig: true,
+          erklaerung: "Das zeigt II,2. Schon dort ist Odoardo besorgt, weil Emilia allein gegangen ist." },
+        { text: "Emilia hat ihren Eltern bereits erzählt, dass der Prinz sie in der Kirche angesprochen hat.", richtig: false,
+          erklaerung: "Davon erzählt Emilia erst in II,6, und zwar nur ihrer Mutter." },
+        { text: "Appiani hat den Auftrag, als Gesandter nach Massa zu reisen, schon abgelehnt.", richtig: false,
+          erklaerung: "Marinelli überbringt den Auftrag erst in II,10." },
+        { text: "Gleich danach kommt Emilia verstört aus der Kirche zurück, wo der Prinz sie angesprochen hat.", richtig: true,
+          erklaerung: "So bestätigt II,6 nachträglich Odoardos Sorge: Die Gefahr, die er fürchtet, ist schon eingetreten." },
+        { text: "Die Szene bereitet den Konflikt zwischen bürgerlicher Familie und Hof vor, der das ganze Drama bestimmt.", richtig: true,
+          erklaerung: "Das ist die Funktion der Szene im Drama." },
+        { text: "Odoardo erfährt in dieser Szene von Orsina, dass der Prinz Emilia begehrt.", richtig: false,
+          erklaerung: "Orsina und Odoardo begegnen sich erst im IV. Aufzug." }
+      ],
+      phasen: [
+        { ab: 1, anker: "Odoardo und Claudia Galotti. Pirro.", titel: "Warten auf Emilia", inhalt: "Odoardo freut sich auf seinen Schwiegersohn, Claudia fürchtet den Abschied von der Tochter." },
+        { ab: 13, anker: "Was nennst du, sie verlieren?", titel: "Streit um Stadt und Hof", inhalt: "Odoardo wirft Claudia vor, die Nähe des Hofes zu suchen. Claudia verteidigt die Stadt, Odoardo kritisiert das Hofleben." },
+        { ab: 48, anker: "Vielleicht weniger, als du besorgest.", titel: "Claudias Bericht über den Prinzen", inhalt: "Claudia erzählt von der Begegnung bei Grimaldi. Odoardos Echofragen zeigen sein wachsendes Misstrauen." },
+        { ab: 68, anker: "Nun gut, nun gut! Auch das ist so abgelaufen.", titel: "Ausbruch und Aufbruch", inhalt: "Odoardo nennt den Prinzen einen Wollüstling, kann seinen Zorn kaum beherrschen und bricht auf." }
+      ],
+      empfohlen: ["beziehung", "charakter", "stand"],
+      muster: {
+        absichten: "Odoardo verfolgt das Ziel, Emilia und Appiani möglichst bald aus der Stadt fortzubringen. Er will sie ziehen lassen, „wohin Unschuld und Ruhe sie rufen“ (II,4, Z. 34), denn das Landleben erscheint ihm als Schutz vor dem Hof.",
+        redestrategien: "Odoardo greift Claudias Bericht über den Prinzen in kurzen Echofragen auf, etwa „So gnädig?“ (II,4, Z. 56) und „So bezaubert?“ (II,4, Z. 61). Durch diese Wiederholungen stellt er jede ihrer Aussagen in Frage, und sein Misstrauen steigert sich bis zum Vorwurf an die „eitle, thörichte Mutter“ (II,4, Z. 65 f.).",
+        beziehung: "Das Gespräch zeigt ein ungleiches Verhältnis der Eheleute: Odoardo erhebt Vorwürfe und beansprucht die moralische Autorität, während Claudia ihn zu beschwichtigen versucht, etwa mit „Vielleicht weniger, als du besorgest“ (II,4, Z. 48). Am Ende will sie ihn mit einer Geste zurückhalten, indem sie ihn „bey der Hand greift“ (II,4, Z. 75).",
+        charakter: "Odoardo zeigt sich als misstrauischer und leicht erregbarer Mann. Schon die Vorstellung, der Prinz könne Emilia begehren, bringt ihn außer sich: „der bloße Gedanke setzt mich in Wut“ (II,4, Z. 71 f.). Dass er mit den Worten „Drum laß mich! laß mich!“ (II,4, Z. 76) aufbricht, zeigt, wie schwer er seine Gefühle beherrschen kann.",
+        stand: "Odoardo verkörpert die bürgerliche Kritik am Hof. Wer dort aufsteigen will, muss sich nach seiner Ansicht „bücken, schmeicheln und kriechen“ (II,4, Z. 35 f.), und den Prinzen nennt er einen „Wollüstling, der bewundert, begehrt“ (II,4, Z. 70 f.). Dem Hof als Ort der Unterwürfigkeit und Verführung stellt er bürgerliche Tugend gegenüber."
+      }
+    },
+    "II,10": {
+      einordnung: [
+        { text: "Der Prinz hat Marinelli freie Hand gegeben, die Hochzeit zwischen Emilia und Appiani zu verhindern.", richtig: true,
+          erklaerung: "Das geschieht in I,6. Marinelli handelt also mit Vollmacht des Prinzen." },
+        { text: "Marinelli hat vorgeschlagen, Appiani als Gesandten nach Massa zu schicken, und zwar mit der Bedingung, dass er noch heute abreist.", richtig: true,
+          erklaerung: "Auch das steht in I,6. In II,10 setzt Marinelli diesen Plan um." },
+        { text: "Kurz zuvor hat Emilia ihrer Mutter von der Begegnung mit dem Prinzen in der Kirche erzählt, und Claudia hat ihr geraten, Appiani nichts davon zu sagen.", richtig: true,
+          erklaerung: "Das zeigt II,6. Appiani ahnt deshalb nicht, was hinter dem Auftrag steckt." },
+        { text: "Appiani weiß bereits, dass der Prinz Emilia in der Kirche angesprochen hat.", richtig: false,
+          erklaerung: "Emilia und Claudia verschweigen ihm die Begegnung." },
+        { text: "Der Überfall auf die Hochzeitskutsche ist bereits geschehen.", richtig: false,
+          erklaerung: "Der Überfall folgt erst zu Beginn des III. Aufzugs." },
+        { text: "Weil Appiani ablehnt, scheitert Marinellis Plan. Kurz darauf wird die Kutsche auf dem Weg zur Trauung überfallen, und Appiani wird tödlich getroffen.", richtig: true,
+          erklaerung: "Das ist die Folge der Szene: Marinelli greift zur Gewalt." },
+        { text: "Marinelli kommt, um Appiani im Auftrag Odoardos zur Hochzeit zu gratulieren.", richtig: false,
+          erklaerung: "Marinelli kommt im Auftrag des Prinzen und will die Hochzeit verhindern." }
+      ],
+      phasen: [
+        { ab: 1, anker: "Marinelli. Appiani.", titel: "Der Auftrag", inhalt: "Marinelli kündigt eine Gnade des Prinzen an und nennt die Gesandtschaft nach Massa." },
+        { ab: 16, anker: "Auf mich?", titel: "Streit um die angebliche Freundschaft", inhalt: "Marinelli nennt sich Appianis Freund, Appiani weist das spöttisch zurück." },
+        { ab: 36, anker: "(nach einiger Ueberlegung) Allerdings.", titel: "Zusage und Weigerung", inhalt: "Appiani scheint anzunehmen, lehnt aber ab, als er hört, dass er sofort abreisen soll." },
+        { ab: 61, anker: "Man hat Exempel, Herr Graf", titel: "Streit um Gehorsam", inhalt: "Marinelli beruft sich auf den Befehl des Herrn, Appiani auf seine Freiheit." },
+        { ab: 79, anker: "Wollen Sie ihm nicht zugleich wissen lassen", titel: "Herabsetzung, Beleidigung, Drohung", inhalt: "Marinelli spielt die Hochzeit herunter, Appiani beleidigt ihn, Marinelli fordert Genugtuung und droht." }
+      ],
+      empfohlen: ["absichten", "redestrategien", "stand"],
+      muster: {
+        absichten: "Marinelli verfolgt das Ziel, Appiani noch am Hochzeitstag aus der Stadt zu entfernen. Deshalb drängt er auf sofortige Abreise: Appiani müsse „noch heut’ abreisen“ (II,10, Z. 40), am besten noch „in dieser nehmlichen Stunde“ (II,10, Z. 42).",
+        redestrategien: "Marinelli tarnt seinen Plan als ehrenvollen Auftrag. Er bezeichnet sich als „Ueberbringer einer so vorzüglichen Gnade“ (II,10, Z. 5 f.) und betont „die Ihnen angetragene Ehre“ (II,10, Z. 33). So soll eine Ablehnung wie eine Kränkung des Prinzen wirken.",
+        beziehung: "Zwischen Appiani und Marinelli herrscht von Anfang an Misstrauen, das sich bis zur offenen Feindschaft steigert. Appiani weist die angebliche Freundschaft mit „Freundschaft und Freundschaft, um das dritte Wort!“ (II,10, Z. 27 f.) zurück, später gipfelt sein Spott in der Beleidigung „ein ganzer Affe“ (II,10, Z. 95), und Marinelli fordert „Genugthuung“ (II,10, Z. 101).",
+        charakter: "Appiani zeigt sich als stolzer und unabhängiger Mann. Er unterscheidet klar zwischen Dienst und Unterwerfung: Er wollte dem Prinzen dienen, „aber nicht sein Sklave werden“ (II,10, Z. 71). Diese Haltung macht ihn für Marinellis Intrige unberechenbar.",
+        stand: "Die beiden Figuren verkörpern zwei Formen des Adels. Für den Höfling Marinelli gilt ohne Einschränkung „Herr ist Herr“ (II,10, Z. 73), er ordnet sich dem Fürsten bedingungslos unter. Appiani dagegen versteht sich als freier Adliger, der „als ein Freywilliger“ (II,10, Z. 70) an den Hof kam und sich dort nicht unterwerfen will."
+      }
+    },
+    "III,5": {
+      einordnung: [
+        { text: "Auf dem Weg zur Trauung haben Marinellis Helfer die Kutsche überfallen, und Appiani ist dabei tödlich getroffen worden.", richtig: true,
+          erklaerung: "Das geschieht zu Beginn des III. Aufzugs und wird berichtet, nicht gezeigt." },
+        { text: "Emilia ist von Marinellis Diener Battista nach Dosalo gebracht worden, auf das Lustschloss des Prinzen.", richtig: true,
+          erklaerung: "Das zeigt III,4. Emilia ist also im Machtbereich des Prinzen." },
+        { text: "Emilia weiß nicht, was mit ihrer Mutter und dem Grafen geschehen ist, und hofft, dass sie nachkommen.", richtig: true,
+          erklaerung: "Deshalb fragt sie gleich zu Beginn nach ihnen." },
+        { text: "Emilia weiß bereits, dass Marinelli den Überfall geplant hat.", richtig: false,
+          erklaerung: "Emilia hält die Täter für Räuber. Die Intrige durchschaut sie nicht." },
+        { text: "Der Prinz gesteht Emilia in dieser Szene zum ersten Mal seine Liebe.", richtig: false,
+          erklaerung: "Seine Liebe hat er ihr schon am Morgen in der Kirche gestanden. Darauf spielt er mit „Mein Betragen diesen Morgen“ (III,5, Z. 26 f.) an." },
+        { text: "Im IV. Aufzug kommen erst die Gräfin Orsina und dann Odoardo nach Dosalo, und die Lage spitzt sich zu.", richtig: true,
+          erklaerung: "Die Szene ist der Anfang von Emilias Gefangenschaft auf Dosalo, die im IV. und V. Aufzug zur Katastrophe führt." },
+        { text: "Odoardo wartet bereits im Nebenzimmer auf seine Tochter.", richtig: false,
+          erklaerung: "Odoardo kommt erst im IV. Aufzug nach Dosalo." }
+      ],
+      phasen: [
+        { ab: 1, anker: "Der Prinz. Emilia. Marinelli.", titel: "Fragen nach der Familie", inhalt: "Der Prinz begrüßt Emilia, sie fragt nach Mutter und Graf und erhält nur ausweichende Antworten." },
+        { ab: 12, anker: "Nicht doch, bestes Fräulein.", titel: "Drängen und Zögern", inhalt: "Der Prinz fordert sie auf, ihm zu folgen. Emilia zögert, ringt die Hände und fällt vor ihm nieder." },
+        { ab: 25, anker: "(sie aufhebend) Ich bin äußerst beschämt.", titel: "Die lange Rede des Prinzen", inhalt: "Der Prinz entschuldigt sich, beteuert seine Ergebenheit und führt Emilia fort." },
+        { ab: 50, anker: "das mag heißen: folgen Sie uns nicht!", titel: "Marinellis Monolog", inhalt: "Marinelli bleibt allein zurück und denkt an den Ablauf seines Plans und an die Mutter." }
+      ],
+      empfohlen: ["absichten", "redestrategien", "beziehung"],
+      muster: {
+        absichten: "Der Prinz verfolgt das Ziel, Emilia von ihrer Familie fernzuhalten und für sich zu gewinnen. Deshalb beruhigt er sie mit der vagen Auskunft „Nicht weit; hier ganz in der Nähe“ (III,5, Z. 7) und fordert sie auf: „Geben Sie mir Ihren Arm, und folgen Sie mir getrost“ (III,5, Z. 12 f.).",
+        redestrategien: "Der Prinz kehrt die Machtverhältnisse scheinbar um. Er stellt sich als reuiger Bittsteller dar, der „um Gnade flehen“ (III,5, Z. 39) möchte, und spricht von der „unumschränktesten Gewalt, die Sie über mich haben“ (III,5, Z. 44). Mit dieser scheinbaren Unterwerfung verschleiert er, dass in Wahrheit Emilia ihm ausgeliefert ist.",
+        beziehung: "Das Verhältnis ist von einem starken Machtgefälle geprägt. Emilia redet den Prinzen mit „gnädigster Herr“ (III,5, Z. 5) an, und der Nebentext „die vor ihm niederfällt“ (III,5, Z. 23) zeigt ihre Unterwerfung. Am Ende führt er sie fort, „nicht ohne Sträuben“ (III,5, Z. 48), sie folgt ihm also gegen ihren Willen.",
+        charakter: "Emilia erscheint verängstigt und hilflos, aber nicht ahnungslos. Sie fürchtet das Schlimmste für ihre Familie und spricht ihren Verdacht offen aus: „Sie verheelen mir“ (III,5, Z. 10 f.). Ausrufe wie „Was soll ich thun!“ (III,5, Z. 20) zeigen, dass sie keinen Ausweg sieht.",
+        stand: "In der Szene zeigt sich die Macht des absolutistischen Fürsten über die bürgerliche Emilia: Der Prinz bestimmt, wohin sie geht, und führt sie fort, „nicht ohne Sträuben“ (III,5, Z. 48). Marinellis Monolog macht deutlich, dass der Höfling diese Gewalt deckt, denn er sieht seine Aufgabe darin, „zu verhindern, daß sie nicht gestöret werden“ (III,5, Z. 53 f.)."
+      }
+    },
+    "IV,3": {
+      einordnung: [
+        { text: "Der Prinz hat sich von seiner früheren Geliebten Orsina abgewandt. Ihren Brief vom Morgen hat er ungelesen beiseitegelegt.", richtig: true,
+          erklaerung: "Das zeigt I,1. Orsina weiß nicht, dass der Brief ungelesen blieb." },
+        { text: "Nach dem Überfall ist Emilia auf Dosalo, und Appiani ist tot.", richtig: true,
+          erklaerung: "Das ist die Lage zu Beginn des IV. Aufzugs." },
+        { text: "Der Prinz will Orsina nicht sprechen und hat sich in ein Kabinett zurückgezogen, von dem aus er das Gespräch mithören kann.", richtig: true,
+          erklaerung: "Das zeigt IV,2. Marinelli spricht also auch für den versteckten Prinzen." },
+        { text: "Orsina weiß bereits, dass Emilia sich auf Dosalo befindet.", richtig: false,
+          erklaerung: "In dieser Szene hört sie nur ein „weibliches Gekreusche“ (IV,3, Z. 41). Wer die Frau ist, erfährt sie erst danach." },
+        { text: "Odoardo hat Orsina nach Dosalo geschickt, um Emilia zu befreien.", richtig: false,
+          erklaerung: "Orsina kommt aus eigenem Antrieb. Odoardo trifft sie erst später." },
+        { text: "Später gibt Orsina Odoardo einen Dolch und stachelt ihn zur Rache am Prinzen an.", richtig: true,
+          erklaerung: "Das geschieht in IV,7. Orsina wird so zu einer Gefahr für den Prinzen." },
+        { text: "Am Ende des Dramas heiratet Orsina den Prinzen.", richtig: false,
+          erklaerung: "Davon ist nirgends die Rede. Der Prinz will die Prinzessin von Massa heiraten." }
+      ],
+      phasen: [
+        { ab: 1, anker: "Die Gräfinn Orsina. Marinelli.", titel: "Ankunft und Frage nach dem Brief", inhalt: "Orsina wundert sich über den Empfang, fragt nach dem Prinzen und nach ihrem Brief." },
+        { ab: 28, anker: "Ein sonderbarer Zufall!", titel: "Zufall oder Verabredung", inhalt: "Marinelli spricht von Zufall, Orsina will zum Prinzen, Marinelli hält sie zurück." },
+        { ab: 59, anker: "Erhalten, aber nicht gelesen.", titel: "Kränkung und Spott", inhalt: "Der ungelesene Brief trifft Orsina tief. Sie fängt sich und verspottet Marinelli." },
+        { ab: 90, anker: "Lauter Bewunderung!", titel: "Die denkende Frau", inhalt: "Orsina spricht bitter über Frauen, die denken wollen, und befiehlt Marinelli zu lachen." },
+        { ab: 112, anker: "Gleich, gnädige Gräfinn, gleich!", titel: "Kein Zufall", inhalt: "Orsina erkennt hinter dem Zufall eine Absicht und verlangt, den Prinzen zu sprechen." }
+      ],
+      empfohlen: ["redestrategien", "beziehung", "charakter"],
+      muster: {
+        absichten: "Orsina verfolgt das Ziel, den Prinzen sofort zur Rede zu stellen. Immer wieder fragt sie „Wo ist er?“ (IV,3, Z. 12) und verlangt am Ende: „Machen Sie, Marinelli, machen Sie, daß ich ihn bald spreche“ (IV,3, Z. 133 f.). Marinelli dagegen soll sie vom Prinzen fernhalten.",
+        redestrategien: "Orsina verspottet Marinelli mit Ironie und herabsetzenden Bezeichnungen. Sie nennt ihn ein „nachplauderndes Hofmännchen“ (IV,3, Z. 79) und fragt herablassend: „Ist dir das zu hoch, Mensch?“ (IV,3, Z. 85 f.). Der plötzliche Wechsel vom höflichen „Sie“ zum „dir“ betont ihre Verachtung.",
+        beziehung: "Orsina dominiert das Gespräch, obwohl Marinelli sie abweisen soll. Sie erteilt ihm Befehle wie „So lachen Sie doch!“ (IV,3, Z. 111), während er nur unterwürfig antwortet: „Gleich, gnädige Gräfinn, gleich!“ (IV,3, Z. 112). Seine Furcht vor ihrem Scharfsinn zeigt er nur beiseite: „O weh! wie wahr ist es, was ich fürchtete!“ (IV,3, Z. 87 f.).",
+        charakter: "Orsina zeigt sich als kluge, stolze und zugleich tief verletzte Frau. Der Nebentext macht ihren Stimmungswechsel sichtbar: Von „heftig“ über „minder heftig“ bis „wehmüthig, und eine Thräne aus dem Auge wischend“ (IV,3, Z. 60-62) bricht ihre Fassung zusammen, als sie hört, dass ihr Brief ungelesen blieb.",
+        stand: "An Orsina zeigt sich die Kehrseite des höfischen Lebens: Wo ihr früher „ein ganzes Heer geschäfftiger Augendiener“ (IV,3, Z. 6 f.) entgegenkam, empfängt sie nun niemand. Sie selbst entlarvt die Hofgesellschaft mit dem Ausruf „So viel Worte, so viel Lügen!“ (IV,3, Z. 44)."
+      }
+    }
+  }
+};
+
+</script>
+<script>
+/* =====================================================================
+   PROGRAMM DER SZENEN-WERKSTATT
+   Für inhaltliche Änderungen ist hier nichts zu tun, alle Inhalte stehen
+   im Objekt DATEN oben.
+   ===================================================================== */
+(function () {
+"use strict";
+const KEY = "galottiWerkstatt.v1";
+const app = document.getElementById("app");
+const ASP = {}; DATEN.aspekte.forEach(a => ASP[a.id] = a);
+const FA = {}; DATEN.fehlerarten.forEach(f => FA[f.id] = f);
+const SZ = Object.keys(DATEN.szenen);
+const HINWEIS = "Die Zeilennummern gelten nur für diese App, in eurer Reclam-Ausgabe weichen sie ab.";
+const ruhig = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+const leer = () => ({ v: 1, m1: {}, m2: {}, m3: {}, m4: {}, m5: {} });
+let S = leer();
+try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); if (o && o.v === 1) S = Object.assign(leer(), o); } } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const $ = s => app.querySelector(s), $$ = s => [...app.querySelectorAll(s)];
+const zs = (a, b) => a === b ? "Z. " + a : (b === a + 1 ? "Z. " + a + " f." : "Z. " + a + "-" + b);
+const glatt = el => el && el.scrollIntoView({ block: "nearest", behavior: ruhig() ? "auto" : "smooth" });
+let R = null;
+
+/* ---------- Szenentext ---------- */
+const CACHE = {};
+function zeilen(sz) {
+  if (CACHE[sz]) return CACHE[sz];
+  const d = DATEN.szenen[sz];
+  const roh = d.text.split("\n").map(l => l.trim()).filter(l => l.length);
+  return CACHE[sz] = roh.map((l, i) => {
+    let sp = null, rest = l;
+    for (const n of d.sprecher) if (l.startsWith(n + ": ")) { sp = n; rest = l.slice(n.length + 2); break; }
+    let html = "";
+    rest.split("_").forEach((t, k) => { if (t) html += k % 2 ? '<i class="nt">' + esc(t) + "</i>" : esc(t); });
+    return { nr: i + 1, sp, html };
+  });
+}
+function szeneHTML(sz, modus) {
+  const d = DATEN.szenen[sz], lb = modus !== "lesen";
+  const attr = lb ? ' role="listbox" aria-multiselectable="true" aria-label="' + (modus === "wahl" ? "Szenentext: Zeilen auswählen" : "Szenentext: Phasengrenzen setzen") + '"' : "";
+  return '<section class="szbox" aria-label="Szenentext ' + sz + '"><div class="szkopf">' + sz + " · " + esc(d.titel) + ' <span class="small">· ' + esc(d.ueberschrift) + '</span></div><p class="hinweis">' + HINWEIS + '</p><div class="zeilen"' + attr + ">" +
+    zeilen(sz).map(l => '<div class="z' + (l.sp ? " neu" : "") + '"' + (lb ? ' role="option" aria-selected="false" tabindex="-1"' : "") + ' data-n="' + l.nr + '"><span class="nr"><span class="sr">Zeile </span>' + l.nr + '</span><span class="tx">' + (l.sp ? '<b class="sp">' + esc(l.sp) + ".</b> " : "") + l.html + "</span></div>").join("") + "</div></section>";
+}
+const szeneDetails = (sz, offen) => '<details class="szdet"' + (offen ? " open" : "") + "><summary>Szene " + sz + " anzeigen</summary>" + szeneHTML(sz, "lesen") + "</details>";
+function waehlbar(box, umschalten) {
+  const opts = [...box.querySelectorAll("[role=option]")]; let cur = 0;
+  if (opts[0]) opts[0].tabIndex = 0;
+  const setz = i => { i = Math.max(0, Math.min(opts.length - 1, i)); opts[cur].tabIndex = -1; cur = i; opts[cur].tabIndex = 0; opts[cur].focus(); };
+  box.addEventListener("click", e => { const o = e.target.closest("[role=option]"); if (!o) return; opts[cur].tabIndex = -1; cur = opts.indexOf(o); o.tabIndex = 0; if (!box.dataset.zu) umschalten(o); });
+  box.addEventListener("keydown", e => {
+    const i = opts.indexOf(e.target); if (i < 0) return; const k = e.key;
+    if (k === "ArrowDown") { e.preventDefault(); setz(i + 1); } else if (k === "ArrowUp") { e.preventDefault(); setz(i - 1); }
+    else if (k === "Home") { e.preventDefault(); setz(0); } else if (k === "End") { e.preventDefault(); setz(opts.length - 1); }
+    else if (k === "PageDown") { e.preventDefault(); setz(i + 10); } else if (k === "PageUp") { e.preventDefault(); setz(i - 10); }
+    else if (k === " " || k === "Enter") { e.preventDefault(); if (!box.dataset.zu) umschalten(e.target); }
+  });
+  return opts;
+}
+function zurZeile(n) { const z = app.querySelector('.z[data-n="' + n + '"]'); if (!z) return; z.scrollIntoView({ block: "center", behavior: ruhig() ? "auto" : "smooth" }); if (z.hasAttribute("tabindex")) z.focus({ preventScroll: true }); }
+
+/* ---------- Allgemeines ---------- */
+const MOD = [
+  { id: "m1", titel: "Beleg-Detektiv", text: "Tippe die Zeilen an, die eine Behauptung über die Szene belegen.", zeit: "etwa 10 Minuten je Szene",
+    anleitung: "Zu jeder Behauptung suchst du im Szenentext die Zeile oder die Zeilen, die sie belegen. Wähle zuerst eine Szene." },
+  { id: "m2", titel: "Satzbaukasten", text: "Setze Analysesätze aus Beobachtung, Beleg und Deutung zusammen und ordne fertige Sätze einem Aspekt zu.", zeit: "etwa 10 Minuten je Szene",
+    anleitung: "Ein guter Analysesatz verbindet drei Bausteine: Beobachtung, Beleg und Deutung. Wähle zuerst eine Szene." },
+  { id: "m3", titel: "Deutungshypothese wählen", text: "Erkenne, welche Hypothese eine Szene am besten erfasst, und warum die anderen schwächer sind.", zeit: "etwa 5 Minuten je Szene",
+    anleitung: "Eine Deutungshypothese steht am Ende der Einleitung. Sie ist begründet, erfasst die ganze Szene und lässt sich am Text überprüfen. Wähle eine Szene." },
+  { id: "m4", titel: "Fehlerjagd", text: "Finde Fehler in Beispielinterpretationen und benenne die Fehlerart.", zeit: "etwa 10 Minuten je Text",
+    anleitung: "In jedem Beispieltext stecken mehrere typische Fehler. Wähle eine Szene." },
+  { id: "m5", titel: "Szenen-Werkstatt", text: "Arbeite eine Szene Schritt für Schritt durch und schreibe eigene Analysesätze.", zeit: "etwa 30 bis 45 Minuten je Szene",
+    anleitung: "In fünf Schritten arbeitest du eine Szene durch: Einordnung, Phasen, drei Aspekte, eigene Sätze und Selbstabgleich. Was du schreibst, bleibt auf diesem Gerät. Wähle eine Szene." }
+];
+const posten = (mid, sz) => mid === "m1" ? DATEN.belegDetektiv.map((x, i) => Object.assign({ key: "b" + i }, x)).filter(x => x.szene === sz)
+  : DATEN.satzbaukasten.map((x, i) => Object.assign({ key: "s" + i }, x)).filter(x => x.szene === sz);
+function szenenFuer(mid) {
+  if (mid === "m1" || mid === "m2") return SZ.filter(s => posten(mid, s).length);
+  if (mid === "m3") return SZ.filter(s => DATEN.hypothesen.some(h => h.szene === s));
+  if (mid === "m4") return SZ.filter(s => DATEN.fehlerjagd.some(h => h.szene === s));
+  return SZ.filter(s => DATEN.werkstatt[s]);
+}
+function fortschritt(mid, sz) {
+  const liste = sz ? [sz] : szenenFuer(mid);
+  if (mid === "m1" || mid === "m2") { const l = liste.flatMap(s => posten(mid, s)); return [l.filter(x => S[mid][x.key]).length, l.length]; }
+  const ok = s => mid === "m3" ? S.m3[s] === true : mid === "m4" ? !!(S.m4[s] && S.m4[s].fertig) : !!(S.m5[s] && S.m5[s].fertig);
+  return [liste.filter(ok).length, liste.length];
+}
+function zeigen(html) {
+  app.innerHTML = html; window.scrollTo(0, 0);
+  const h = $("#h"); if (h) h.focus({ preventScroll: true });
+}
+const kopf = (zurueck, info) => '<div class="head"><button class="btn" id="bk">← ' + zurueck + '</button><span class="small">' + (info || "") + "</span></div>";
+function frage(text, jaText, ja) {
+  const w = document.createElement("div"); w.className = "modal";
+  w.innerHTML = '<div role="dialog" aria-modal="true" aria-labelledby="mt"><p id="mt"><b>' + esc(text) + '</b></p><p class="small">Das lässt sich nicht rückgängig machen.</p><div class="row"><button class="btn pri" id="mja">' + esc(jaText) + '</button><button class="btn" id="mnein">Abbrechen</button></div></div>';
+  document.body.appendChild(w);
+  const zu = () => { w.remove(); document.removeEventListener("keydown", tk); };
+  const tk = e => { if (e.key === "Escape") zu(); if (e.key === "Tab") { const b = [...w.querySelectorAll("button")]; const i = b.indexOf(document.activeElement); e.preventDefault(); b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); } };
+  document.addEventListener("keydown", tk);
+  w.querySelector("#mnein").focus(); w.querySelector("#mnein").onclick = zu;
+  w.querySelector("#mja").onclick = () => { zu(); ja(); };
+}
+
+/* ---------- Startseite ---------- */
+function home() {
+  R = null;
+  zeigen('<section class="intro"><h2 id="h" tabindex="-1">Vom Lesen zum Deuten</h2><p>In Teil 1 hast du Wissen trainiert. Hier wendest du es an: Du liest eine Szene genau, belegst Beobachtungen mit Zeilenangaben, deutest sie und verbindest alles zu Analysesätzen. Die fünf Aspekte aus Teil 1 bleiben die Grundlage. Die Module werden von 1 bis 5 schwieriger.</p></section>' +
+    '<div class="tiles">' + MOD.map((m, i) => { const [d, n] = fortschritt(m.id); const p = n ? Math.round(d / n * 100) : 0;
+      return '<section class="tile"><p class="stufe"><span class="dots" aria-hidden="true">' + [1, 2, 3, 4, 5].map(k => '<i class="' + (k <= i + 1 ? "an" : "") + '"></i>').join("") + "</span>Modul " + (i + 1) + " · Stufe " + (i + 1) + " von 5</p><h2>" + m.titel + "</h2><p>" + m.text + '</p><p class="small">' + m.zeit + '</p><div class="bar" role="progressbar" aria-valuenow="' + p + '" aria-valuemin="0" aria-valuemax="100" aria-label="Fortschritt ' + m.titel + '"><i style="width:' + p + '%"></i></div><div class="row"><button class="btn pri" data-m="' + m.id + '">Starten</button><span class="small">' + d + " von " + n + " geschafft</span></div></section>"; }).join("") + "</div>" +
+    '<section class="tile" style="margin-top:12px"><h2>Szenen lesen</h2><p>Alle vier Szenen mit Zeilennummern, zum Lesen vor dem Üben.</p><div class="row">' + SZ.map(s => '<button class="btn" data-l="' + s + '">' + s + " " + esc(DATEN.szenen[s].titel) + "</button>").join("") + "</div></section>" +
+    '<footer><p><a href="index.html">← Zurück zu Teil 1: Galotti-Gym</a></p><p class="small">Datenschutz: Die Werkstatt speichert Fortschritt und eigene Sätze nur auf diesem Gerät im Browser. Es gibt kein Konto, und es wird nichts gesendet. Auf geteilten Geräten am Ende bitte alles löschen.</p><div class="row"><button class="btn" id="rs">Fortschritt und Texte löschen</button></div></footer>');
+  $$("[data-m]").forEach(b => b.onclick = () => modul(b.dataset.m));
+  $$("[data-l]").forEach(b => b.onclick = () => lesen(b.dataset.l));
+  $("#rs").onclick = () => frage("Fortschritt und alle eigenen Texte auf diesem Gerät löschen?", "Alles löschen", () => { S = leer(); save(); home(); });
+}
+function lesen(sz) {
+  zeigen(kopf("Übersicht", "Szene lesen") + '<h2 id="h" tabindex="-1">' + sz + ": " + esc(DATEN.szenen[sz].titel) + "</h2><p>" + esc(DATEN.szenen[sz].kurz) + "</p>" + szeneHTML(sz, "lesen") +
+    '<div class="row">' + SZ.filter(s => s !== sz).map(s => '<button class="btn" data-l="' + s + '">' + s + " lesen</button>").join("") + "</div>");
+  $("#bk").onclick = home; $$("[data-l]").forEach(b => b.onclick = () => lesen(b.dataset.l));
+}
+function modul(mid) {
+  R = null; const m = MOD.find(x => x.id === mid);
+  zeigen(kopf("Übersicht", "Modul " + (MOD.indexOf(m) + 1)) + '<h2 id="h" tabindex="-1">' + m.titel + "</h2><p>" + m.anleitung + '</p><div class="tiles szwahl">' +
+    szenenFuer(mid).map(s => { const [d, n] = fortschritt(mid, s); return '<button class="tile szk" data-s="' + s + '"><span class="szid">' + s + "</span><b>" + esc(DATEN.szenen[s].titel) + '</b><span class="small">' + esc(DATEN.szenen[s].kurz) + '</span><span class="small">' + d + " von " + n + " geschafft</span></button>"; }).join("") + "</div>");
+  $("#bk").onclick = home;
+  $$("[data-s]").forEach(b => b.onclick = () => { const s = b.dataset.s; if (mid === "m1" || mid === "m2") runde(mid, s); else if (mid === "m3") m3(s); else if (mid === "m4") m4(s); else m5(s); });
+}
+
+/* ---------- Runden für Modul 1 und 2 ---------- */
+function runde(mid, sz) { const q = posten(mid, sz); R = { mid, sz, q, i: 0, wrong: [], rep: false, first: 0, total: q.length }; weiter(); }
+function weiter() {
+  if (R.i >= R.q.length) { if (R.wrong.length && !R.rep) { R.q = R.wrong; R.wrong = []; R.i = 0; R.rep = true; } else return ergebnis(); }
+  const it = R.q[R.i];
+  const info = (R.rep ? "Wiederholung · " : "") + MOD.find(m => m.id === R.mid).titel + " · " + R.sz + " · " + (R.i + 1) + " von " + R.q.length;
+  const k = kopf("Szenenwahl", info) + '<div class="prog"><i style="width:' + Math.round(R.i / R.q.length * 100) + '%"></i></div>';
+  if (R.mid === "m1") beleg(it, k); else if (it.typ === "satz") satz(it, k); else aspektwahl(it, k);
+  $("#bk").onclick = () => modul(R.mid);
+}
+function gewertet(it, ok) {
+  if (!R.rep && ok) R.first++;
+  if (ok) S[R.mid][it.key] = true; else { delete S[R.mid][it.key]; R.wrong.push(it); }
+  save();
+}
+function ergebnis() {
+  const p = R.total ? Math.round(R.first / R.total * 100) : 0;
+  zeigen(kopf("Szenenwahl", MOD.find(m => m.id === R.mid).titel + " · " + R.sz) + '<h2 id="h" tabindex="-1">Runde geschafft</h2><p class="big">' + R.first + " / " + R.total + "</p><p>beim ersten Versuch richtig (" + p + " %)." + (R.rep ? " Die anderen Aufgaben hast du danach wiederholt." : "") + "</p>" +
+    '<div class="row"><button class="btn pri" id="ag">Noch einmal</button><button class="btn" id="sw">Andere Szene</button><button class="btn" id="hm">Zur Übersicht</button></div>');
+  const mid = R.mid, sz = R.sz;
+  $("#bk").onclick = () => modul(mid); $("#ag").onclick = () => runde(mid, sz); $("#sw").onclick = () => modul(mid); $("#hm").onclick = home;
+}
+function weiterKnopf(ort) {
+  ort.insertAdjacentHTML("beforeend", '<div class="row"><button class="btn pri" id="nx">Weiter</button></div>');
+  const nx = ort.querySelector("#nx"); nx.onclick = () => { R.i++; weiter(); }; nx.focus({ preventScroll: true });
+}
+
+/* ---------- Modul 1: Beleg-Detektiv ---------- */
+function beleg(it, k) {
+  zeigen(k + '<section class="auftrag"><p class="tag">' + esc(ASP[it.aspekt].name) + '</p><h2 id="h" tabindex="-1" class="q">' + esc(it.behauptung) + '</h2><p class="small">Tippe die Zeile oder die Zeilen an, die diese Behauptung belegen. Es kann mehrere richtige Stellen geben, eine genügt. Mit den Pfeiltasten wechselst du die Zeile, mit der Leertaste wählst du sie.</p></section><div id="fb"></div>' +
+    szeneHTML(R.sz, "wahl") + '<div class="aktion" id="ak"><span id="anz" aria-live="polite">Keine Zeile gewählt</span><button class="btn" id="lo" disabled>Auswahl löschen</button><button class="btn pri" id="pr" disabled>Prüfen</button></div>');
+  const box = $("[role=listbox]"), gew = new Set();
+  const neu = () => { const l = [...gew].sort((a, b) => a - b); $("#anz").textContent = l.length ? (l.length === 1 ? "1 Zeile gewählt: " : l.length + " Zeilen gewählt: ") + l.map(n => "Z. " + n).join(", ") : "Keine Zeile gewählt"; $("#pr").disabled = $("#lo").disabled = !l.length; };
+  waehlbar(box, o => { const n = +o.dataset.n; if (gew.has(n)) gew.delete(n); else gew.add(n); o.setAttribute("aria-selected", gew.has(n)); neu(); });
+  $("#lo").onclick = () => { gew.clear(); $$(".z[aria-selected=true]").forEach(z => z.setAttribute("aria-selected", "false")); neu(); };
+  $("#pr").onclick = () => {
+    const soll = new Set(); it.stellen.forEach(s => { for (let n = s.von; n <= s.bis; n++) soll.add(n); });
+    const l = [...gew].sort((a, b) => a - b), rich = l.filter(n => soll.has(n)), falsch = l.filter(n => !soll.has(n));
+    const st = !falsch.length && rich.length ? "ok" : rich.length ? "teil" : "bad";
+    box.dataset.zu = "1"; box.setAttribute("aria-disabled", "true");
+    $$(".z").forEach(z => { const n = +z.dataset.n; if (gew.has(n)) z.classList.add(soll.has(n) ? "ok" : "bad"); else if (soll.has(n)) z.classList.add("soll"); });
+    gewertet(it, st === "ok");
+    const nah = n => soll.has(n - 1) || soll.has(n + 1);
+    const fb = $("#fb");
+    fb.innerHTML = '<div class="fb ' + st + '" role="status"><b>' + (st === "ok" ? "Richtig." : st === "teil" ? "Teilweise richtig." : "Nicht ganz.") + "</b><p>" + esc(it.erklaerung) + "</p><p><b>" + (it.stellen.length > 1 ? "Richtige Stellen" : "Richtige Stelle") + ":</b></p><ul>" +
+      it.stellen.map(s => '<li><button class="link" data-z="' + s.von + '">' + zs(s.von, s.bis) + "</button> „" + esc(s.zitat) + "“</li>").join("") + "</ul>" +
+      (falsch.length ? "<p>Nicht passend: " + falsch.map(n => "Z. " + n + (nah(n) ? " (knapp daneben)" : "")).join(", ") + ".</p>" : "") + "</div>";
+    fb.querySelectorAll("[data-z]").forEach(b => b.onclick = () => zurZeile(+b.dataset.z));
+    const ak = $("#ak"); ak.innerHTML = '<span id="anz">' + (st === "ok" ? "Richtig." : "Die richtigen Zeilen sind grün umrandet.") + "</span>"; weiterKnopf(ak);
+    glatt(fb);
+  };
+}
+
+/* ---------- Modul 2: Satzbaukasten ---------- */
+function satz(it, k) {
+  const ord = it.bausteine.map(b => sh(b.optionen.map((o, j) => Object.assign({ j }, o))));
+  zeigen(k + '<p class="tag">' + esc(ASP[it.aspekt].name) + '</p><h2 id="h" tabindex="-1" class="q">' + esc(it.auftrag) + '</h2><p class="small">Wähle zu jedem Baustein die passende Formulierung. Achte auf typische Fehler.</p>' + szeneDetails(R.sz) +
+    it.bausteine.map((b, n) => '<fieldset class="bau"><legend><span class="nrk">' + (n + 1) + "</span> " + esc(b.name) + '</legend><div class="opts">' + ord[n].map(o => '<label class="opt"><input type="radio" name="b' + n + '" value="' + o.j + '"><span>' + esc(o.text) + "</span></label>").join("") + '</div><div class="erk" id="e' + n + '"></div></fieldset>').join("") +
+    '<div class="vorschau"><b>Dein Satz</b><p id="vs" aria-live="polite">Wähle zu jedem Baustein eine Möglichkeit.</p></div><div class="row"><button class="btn pri" id="pr" disabled>Prüfen</button></div><div id="fb"></div>');
+  const wahl = () => it.bausteine.map((b, n) => { const r = app.querySelector('input[name="b' + n + '"]:checked'); return r ? +r.value : -1; });
+  $$("fieldset.bau input").forEach(r => r.onchange = () => { const w = wahl(); $("#vs").textContent = w.some(j => j >= 0) ? w.map((j, n) => j >= 0 ? it.bausteine[n].optionen[j].text : "…").join(" ") : "Wähle zu jedem Baustein eine Möglichkeit."; $("#pr").disabled = w.some(j => j < 0); });
+  $("#pr").onclick = () => {
+    const w = wahl(); let alle = true;
+    it.bausteine.forEach((b, n) => {
+      const o = b.optionen[w[n]], gut = b.optionen.find(x => x.richtig);
+      app.querySelectorAll('input[name="b' + n + '"]').forEach(r => { r.disabled = true; const lab = r.closest("label"); lab.classList.add("zu"); const opt = b.optionen[+r.value]; if (opt.richtig) lab.classList.add("ok"); else if (+r.value === w[n]) lab.classList.add("bad"); });
+      if (!o.richtig) alle = false;
+      $("#e" + n).innerHTML = o.richtig ? "<b>Richtig.</b> " + esc(o.erklaerung) : "<b>Fehler: " + esc(o.fehler || "unpassend") + ".</b> " + esc(o.erklaerung) + "<br><b>Besser:</b> " + esc(gut.text) + " " + esc(gut.erklaerung);
+    });
+    $("#pr").disabled = true; gewertet(it, alle);
+    const fb = $("#fb");
+    fb.innerHTML = '<div class="fb ' + (alle ? "ok" : "bad") + '" role="status"><b>' + (alle ? "Richtig, alle drei Bausteine passen." : "Nicht ganz. Lies die Erklärungen bei den Bausteinen.") + '</b><div class="muster"><b>So könnte der Satz lauten</b> <span class="badge gold">eine mögliche Formulierung</span><p>' + esc(it.bausteine.map(b => b.optionen.find(x => x.richtig).text).join(" ")) + "</p></div></div>";
+    weiterKnopf(fb); glatt(fb);
+  };
+}
+function aspektwahl(it, k) {
+  zeigen(k + '<h2 id="h" tabindex="-1" class="q">Zu welchem Aspekt gehört dieser Analysesatz?</h2><blockquote class="satz">' + esc(it.satz) + '</blockquote><div class="opts">' +
+    DATEN.aspekte.map(a => '<button class="opt" data-a="' + a.id + '"><b>' + esc(a.name) + '</b><br><span class="small">' + esc(a.frage) + "</span></button>").join("") + '</div><div id="fb"></div>');
+  $$("[data-a]").forEach(b => b.onclick = () => {
+    const ok = b.dataset.a === it.loesung;
+    $$("[data-a]").forEach(x => { x.disabled = true; if (x.dataset.a === it.loesung) x.classList.add("ok"); });
+    if (!ok) b.classList.add("bad");
+    gewertet(it, ok);
+    const fb = $("#fb");
+    fb.innerHTML = '<div class="fb ' + (ok ? "ok" : "bad") + '" role="status"><b>' + (ok ? "Richtig." : "Nicht ganz. Gesucht war: " + esc(ASP[it.loesung].name) + ".") + "</b><p>" + esc(it.erklaerung) + "</p></div>";
+    weiterKnopf(fb); glatt(fb);
+  });
+}
+
+/* ---------- Modul 3: Deutungshypothese ---------- */
+function m3(sz) {
+  const h = DATEN.hypothesen.find(x => x.szene === sz), ord = sh(h.optionen.map((o, j) => Object.assign({ j }, o)));
+  const liste = szenenFuer("m3"), nxt = liste[liste.indexOf(sz) + 1];
+  zeigen(kopf("Szenenwahl", "Deutungshypothese · " + sz) + '<h2 id="h" tabindex="-1" class="q">Welche Deutungshypothese passt am besten zu ' + sz + " (" + esc(DATEN.szenen[sz].titel) + ")?</h2><p class=\"small\">Eine gute Hypothese ist begründet, erfasst die ganze Szene und lässt sich am Text überprüfen.</p>" + szeneDetails(sz) +
+    '<div class="opts">' + ord.map(o => '<button class="opt" data-j="' + o.j + '">' + esc(o.text) + "</button>").join("") + '</div><div id="fb"></div>');
+  $("#bk").onclick = () => modul("m3");
+  $$("[data-j]").forEach(b => b.onclick = () => {
+    const gew = h.optionen[+b.dataset.j], ok = !!gew.beste;
+    $$("[data-j]").forEach(x => { x.disabled = true; if (h.optionen[+x.dataset.j].beste) x.classList.add("ok"); });
+    if (!ok) b.classList.add("bad");
+    if (ok) S.m3[sz] = true; else if (S.m3[sz] !== true) S.m3[sz] = false; save();
+    const fb = $("#fb");
+    fb.innerHTML = '<div class="fb ' + (ok ? "ok" : "bad") + '" role="status"><b>' + (ok ? "Richtig, das ist die beste Hypothese." : "Nicht ganz. Hier siehst du, was die einzelnen Hypothesen leisten.") + "</b><ol>" +
+      ord.map(o => "<li><p>" + (o.beste ? '<span class="badge ok">Beste Hypothese, eine mögliche Deutung</span>' : '<span class="badge bad">' + esc(o.schwaeche) + "</span>") + (o.j === +b.dataset.j ? ' <span class="badge">deine Wahl</span>' : "") + "</p><p><i>" + esc(o.text) + "</i></p><p>" + esc(o.erklaerung) + "</p></li>").join("") + "</ol></div>" +
+      '<div class="row">' + (nxt ? '<button class="btn pri" id="nx">Nächste Szene: ' + nxt + "</button>" : "") + '<button class="btn' + (nxt ? "" : " pri") + '" id="zs">Zur Szenenwahl</button></div>';
+    if (nxt) $("#nx").onclick = () => m3(nxt);
+    $("#zs").onclick = () => modul("m3");
+    ($("#nx") || $("#zs")).focus({ preventScroll: true }); glatt(fb);
+  });
+}
+
+/* ---------- Modul 4: Fehlerjagd ---------- */
+function m4(sz) {
+  const t = DATEN.fehlerjagd.find(x => x.szene === sz), liste = szenenFuer("m4"), nxt = liste[liste.indexOf(sz) + 1];
+  const ab = t.abschnitte.map((a, i) => typeof a === "string" ? { i, text: a } : a.falsch !== undefined ? { i, text: a.falsch, f: a } : { i, text: a.text, hinweis: a.hinweis });
+  const nF = ab.filter(x => x.f).length, mark = new Map();
+  zeigen(kopf("Szenenwahl", "Fehlerjagd · " + sz) + '<h2 id="h" tabindex="-1">Fehlerjagd: ' + esc(t.art) + " zu " + sz + "</h2><p>Dieser Text enthält <b>" + nF + " Fehler</b>. Tippe die fehlerhaften Stellen an und wähle zu jeder die Fehlerart. Dann prüfe.</p>" +
+    '<details class="hilfe"><summary>Fehlerarten</summary><dl class="arten">' + DATEN.fehlerarten.map(f => "<dt>" + esc(f.name) + "</dt><dd>" + esc(f.info) + "</dd>").join("") + "</dl></details>" + szeneDetails(sz) +
+    '<div class="fj" id="fj"><p>' + ab.map(x => '<span class="ch" role="button" tabindex="0" aria-pressed="false" data-i="' + x.i + '">' + esc(x.text) + "</span>").join(" ") + "</p></div>" +
+    '<section class="markiert" aria-labelledby="mh"><h3 id="mh">Markierte Stellen: 0</h3><ol id="ml"></ol></section><div class="row"><button class="btn pri" id="pr" disabled>Prüfen</button><span class="small" id="pw" aria-live="polite">Markiere mindestens eine Stelle.</span></div><div id="fb"></div>');
+  $("#bk").onclick = () => modul("m4");
+  const liste2 = () => {
+    const ks = [...mark.keys()].sort((a, b) => a - b);
+    $$(".ch").forEach(c => { const i = +c.dataset.i, p = ks.indexOf(i); c.setAttribute("aria-pressed", p >= 0); if (p >= 0) c.dataset.m = p + 1; else delete c.dataset.m; });
+    $("#mh").textContent = "Markierte Stellen: " + ks.length;
+    $("#ml").innerHTML = ks.map((i, p) => '<li><q><b>' + (p + 1) + ".</b> " + esc(ab[i].text) + '</q><label>Fehlerart <select data-i="' + i + '"><option value="">bitte wählen</option>' + DATEN.fehlerarten.map(f => '<option value="' + f.id + '"' + (mark.get(i) === f.id ? " selected" : "") + ">" + esc(f.name) + "</option>").join("") + '</select></label><div class="row"><button class="btn klein" data-x="' + i + '">Markierung entfernen</button></div></li>').join("");
+    $$("#ml select").forEach(s => s.onchange = () => { mark.set(+s.dataset.i, s.value); pruefbar(); });
+    $$("#ml [data-x]").forEach(b => b.onclick = () => { mark.delete(+b.dataset.x); liste2(); pruefbar(); });
+    pruefbar();
+  };
+  const pruefbar = () => { const offen = [...mark.values()].filter(v => !v).length; $("#pr").disabled = !mark.size || offen > 0; $("#pw").textContent = !mark.size ? "Markiere mindestens eine Stelle." : offen ? "Wähle zu jeder markierten Stelle eine Fehlerart." : "Bereit zum Prüfen."; };
+  const tog = c => { if ($("#fj").dataset.zu) return; const i = +c.dataset.i; if (mark.has(i)) mark.delete(i); else mark.set(i, ""); liste2(); };
+  $$(".ch").forEach(c => { c.onclick = () => tog(c); c.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); tog(c); } }; });
+  $("#pr").onclick = () => {
+    $("#fj").dataset.zu = "1"; let gef = 0, typ = 0, fehl = 0;
+    $$(".ch").forEach(c => { const x = ab[+c.dataset.i], m = mark.get(x.i); c.removeAttribute("tabindex"); c.removeAttribute("role"); c.removeAttribute("aria-pressed");
+      if (x.f && m !== undefined) { gef++; if (m === x.f.typ) { typ++; c.classList.add("ok"); } else c.classList.add("halb"); }
+      else if (x.f) c.classList.add("verpasst"); else if (m !== undefined) { fehl++; c.classList.add("bad"); } });
+    $$("#ml select, #ml button").forEach(e => e.disabled = true); $("#pr").disabled = true;
+    const alt = S.m4[sz] || {}; S.m4[sz] = { fertig: true, best: Math.max(alt.best || 0, typ) }; save();
+    const ok = typ === nF && !fehl;
+    const fb = $("#fb");
+    fb.innerHTML = '<div class="fb ' + (ok ? "ok" : typ ? "teil" : "bad") + '" role="status"><b>' + (ok ? "Alle Fehler gefunden und richtig benannt." : "Gefunden: " + gef + " von " + nF + " Fehlern, davon " + typ + " mit der richtigen Fehlerart.") + "</b>" +
+      (fehl ? "<p>An " + (fehl === 1 ? "einer Stelle" : fehl + " Stellen") + " hast du einen Fehler vermutet, wo keiner ist:</p><ul>" + ab.filter(x => !x.f && mark.has(x.i)).map(x => "<li>„" + esc(x.text) + "“: " + esc(x.hinweis || "Diese Stelle ist korrekt.") + "</li>").join("") + "</ul>" : "") +
+      "<p><b>Die Fehler im Einzelnen</b></p><ol>" + ab.filter(x => x.f).map(x => { const m = mark.get(x.i); return "<li><p><b>" + esc(FA[x.f.typ].name) + "</b> " + (m === undefined ? '<span class="badge bad">übersehen</span>' : m === x.f.typ ? '<span class="badge ok">gefunden</span>' : '<span class="badge gold">gefunden, deine Fehlerart: ' + esc(m ? FA[m].name : "keine") + "</span>") + "</p><p>Falsch: „" + esc(x.f.falsch) + "“<br>Richtig: „" + esc(x.f.richtig) + "“</p><p>" + esc(x.f.erklaerung) + "</p></li>"; }).join("") + "</ol>" +
+      '<div class="muster"><b>Korrigierte Fassung</b> <span class="badge gold">eine mögliche Formulierung</span><p class="eigen">' + ab.map(x => x.f ? '<mark class="korr">' + esc(x.f.richtig) + "</mark>" : esc(x.text)).join(" ") + "</p></div></div>" +
+      '<div class="row"><button class="btn" id="ag">Noch einmal</button>' + (nxt ? '<button class="btn pri" id="nx">Nächster Text: ' + nxt + "</button>" : "") + '<button class="btn' + (nxt ? "" : " pri") + '" id="zs">Zur Szenenwahl</button></div>';
+    $("#ag").onclick = () => m4(sz); if (nxt) $("#nx").onclick = () => m4(nxt); $("#zs").onclick = () => modul("m4");
+    ($("#nx") || $("#zs")).focus({ preventScroll: true }); glatt(fb);
+  };
+}
+
+/* ---------- Modul 5: Szenen-Werkstatt ---------- */
+const SCHRITTE = ["Einordnung", "Phasen", "Aspekte", "Sätze", "Abgleich"];
+const ws = sz => S.m5[sz] || (S.m5[sz] = { schritt: 0, ein: [], einOk: false, grenzen: [], grenzenOk: false, asp: [], text: {}, check: {}, fertig: false });
+const textOk = st => st.asp.length === 3 && st.asp.every(a => (st.text[a] || "").trim().length >= 20);
+function erreichbar(st) { let k = 0; if (st.einOk) { k = 1; if (st.grenzenOk) { k = 2; if (st.asp.length === 3) { k = 3; if (textOk(st)) k = 4; } } } return k; }
+function m5(sz, k) {
+  const st = ws(sz), max = erreichbar(st);
+  if (k === undefined) k = Math.min(st.schritt || 0, max);
+  st.schritt = k; save();
+  const d = DATEN.werkstatt[sz];
+  const stp = '<ol class="stepper" aria-label="Schritte">' + SCHRITTE.map((n, i) => "<li" + (i === k ? ' aria-current="step"' : "") + '><button class="step" data-k="' + i + '"' + (i <= max ? "" : " disabled") + "><span>" + (i + 1) + "</span>" + n + "</button></li>").join("") + "</ol>";
+  const k0 = kopf("Szenenwahl", "Szenen-Werkstatt · " + sz + " " + esc(DATEN.szenen[sz].titel)) + stp;
+  const bind = () => { $("#bk").onclick = () => modul("m5"); $$(".step").forEach(b => b.onclick = () => m5(sz, +b.dataset.k)); };
+  if (k === 0) return w1(sz, st, d, k0, bind);
+  if (k === 1) return w2(sz, st, d, k0, bind);
+  if (k === 2) return w3(sz, st, d, k0, bind);
+  if (k === 3) return w4(sz, st, d, k0, bind);
+  return w5(sz, st, d, k0, bind);
+}
+function w1(sz, st, d, k0, bind) {
+  zeigen(k0 + '<h2 id="h" tabindex="-1">Schritt 1: Einordnung in den Handlungszusammenhang</h2><p>Welche Bausteine gehören in die Einordnung von ' + sz + "? Wähle alle passenden aus. Achte darauf, was vor der Szene geschieht und welche Bedeutung sie für den weiteren Verlauf hat.</p>" +
+    '<div class="opts">' + d.einordnung.map((b, i) => '<label class="opt"><input type="checkbox" value="' + i + '"' + (st.ein.includes(i) ? " checked" : "") + "><span>" + esc(b.text) + '<span class="erk" id="e' + i + '"></span></span></label>').join("") + '</div><div class="row"><button class="btn pri" id="pr">Prüfen</button></div><div id="fb"></div>');
+  bind();
+  const zeige = () => {
+    let r = 0, f = 0; const nR = d.einordnung.filter(b => b.richtig).length;
+    $$(".opts input").forEach(c => { const i = +c.value, b = d.einordnung[i], an = c.checked; c.disabled = true; const lab = c.closest("label"); lab.classList.add("zu");
+      if (an && b.richtig) { r++; lab.classList.add("ok"); } else if (an) { f++; lab.classList.add("bad"); } else if (b.richtig) lab.classList.add("soll");
+      $("#e" + i).innerHTML = "<b>" + (b.richtig ? (an ? "Gehört dazu." : "Fehlt: Gehört dazu.") : (an ? "Gehört nicht dazu." : "Richtig weggelassen.")) + "</b> " + esc(b.erklaerung); });
+    const ok = r === nR && !f;
+    $("#pr").outerHTML = '<button class="btn" id="neu">Neu versuchen</button><button class="btn pri" id="wt">Weiter zu Schritt 2</button>';
+    $("#fb").innerHTML = '<div class="fb ' + (ok ? "ok" : r ? "teil" : "bad") + '" role="status"><b>' + (ok ? "Richtig, alle passenden Bausteine gewählt." : "Du hast " + r + " von " + nR + " passenden Bausteinen gewählt" + (f ? " und " + f + " unpassende." : ".")) + '</b><div class="muster"><b>So könnte die Einordnung lauten</b> <span class="badge gold">eine mögliche Formulierung</span><p>' + esc(d.einordnung.filter(b => b.richtig).map(b => b.text).join(" ")) + "</p></div></div>";
+    $("#neu").onclick = () => { st.ein = []; st.einOk = false; st.grenzenOk = st.grenzenOk; save(); m5(sz, 0); };
+    $("#wt").onclick = () => m5(sz, 1);
+  };
+  $$(".opts input").forEach(c => c.onchange = () => { st.ein = $$(".opts input:checked").map(x => +x.value); save(); $("#pr").disabled = !st.ein.length; });
+  $("#pr").disabled = !st.ein.length;
+  $("#pr").onclick = () => { st.einOk = true; save(); zeige(); $("#wt").focus({ preventScroll: true }); glatt($("#fb")); };
+  if (st.einOk) zeige();
+}
+function w2(sz, st, d, k0, bind) {
+  const n = zeilen(sz).length, sp = DATEN.phasenSpielraum;
+  zeigen(k0 + '<h2 id="h" tabindex="-1">Schritt 2: Szene in Phasen gliedern</h2><p>Lies die Szene. Tippe die Zeile an, mit der ein neuer Abschnitt beginnt, zum Beispiel weil das Thema, die Gesprächsführung oder die Stimmung wechselt. Zeile 1 ist immer der Anfang. Noch einmal tippen entfernt die Grenze.</p><div id="fb"></div>' +
+    szeneHTML(sz, "grenzen") + '<div class="aktion" id="ak"><span id="anz" aria-live="polite"></span><button class="btn pri" id="pr">Prüfen</button></div>');
+  bind();
+  const box = $("[role=listbox]");
+  const neu = () => { const g = st.grenzen.slice().sort((a, b) => a - b); $$(".z").forEach(z => { const on = g.includes(+z.dataset.n); z.setAttribute("aria-selected", on); z.classList.toggle("grenze", on); });
+    $("#anz").textContent = g.length ? (g.length + 1) + " Phasen: ab " + [1].concat(g).map(x => "Z. " + x).join(", ") : "Noch keine Grenze gesetzt"; if ($("#pr")) $("#pr").disabled = !g.length; };
+  waehlbar(box, o => { const z = +o.dataset.n; if (z === 1) return; const i = st.grenzen.indexOf(z); if (i >= 0) st.grenzen.splice(i, 1); else st.grenzen.push(z); save(); neu(); });
+  const zeige = () => {
+    box.dataset.zu = "1"; box.setAttribute("aria-disabled", "true");
+    const g = st.grenzen.slice().sort((a, b) => a - b), frei = new Set(g), treffer = {};
+    d.phasen.forEach((p, i) => { if (i === 0) return; let best = null; frei.forEach(x => { if (Math.abs(x - p.ab) <= sp && (best === null || Math.abs(x - p.ab) < Math.abs(best - p.ab))) best = x; }); if (best !== null) { treffer[i] = best; frei.delete(best); } });
+    $$(".z.grenze").forEach(z => { if (Object.values(treffer).includes(+z.dataset.n)) z.classList.add("ok"); });
+    const nT = Object.keys(treffer).length, nM = d.phasen.length - 1;
+    $("#fb").innerHTML = '<div class="fb ' + (nT === nM && !frei.size ? "ok" : nT ? "teil" : "bad") + '" role="status"><b>' + (nT === nM && !frei.size ? "Deine Gliederung stimmt mit dem Muster überein." : "Du hast " + nT + " von " + nM + " Grenzen aus dem Muster getroffen.") + "</b><p>Eine Grenze zählt als getroffen, wenn sie höchstens " + sp + ' Zeilen von der Grenze im Muster entfernt ist.</p><div class="muster"><b>Eine mögliche Gliederung</b> <span class="badge gold">eine mögliche Deutung</span><ol class="phasen">' +
+      d.phasen.map((p, i) => { const bis = i < d.phasen.length - 1 ? d.phasen[i + 1].ab - 1 : n; return "<li><b>" + esc(p.titel) + '</b> (<button class="link" data-z="' + p.ab + '">' + zs(p.ab, bis) + "</button>)<br>" + esc(p.inhalt) + (i ? (treffer[i] ? ' <span class="badge ok">deine Grenze bei Z. ' + treffer[i] + " passt</span>" : ' <span class="badge">diese Grenze fehlt bei dir</span>') : "") + "</li>"; }).join("") + "</ol></div>" +
+      (frei.size ? "<p>Bei " + [...frei].map(x => "Z. " + x).join(", ") + " setzt das Muster keine Grenze. Das kann trotzdem sinnvoll sein, wenn sich dort Thema, Gesprächsführung oder Stimmung ändern. Prüfe, ob du es begründen kannst.</p>" : "") + "</div>";
+    $$("#fb [data-z]").forEach(b => b.onclick = () => zurZeile(+b.dataset.z));
+    $("#ak").innerHTML = '<button class="btn" id="neu">Grenzen neu setzen</button><button class="btn pri" id="wt">Weiter zu Schritt 3</button>';
+    $("#neu").onclick = () => { st.grenzenOk = false; save(); m5(sz, 1); };
+    $("#wt").onclick = () => m5(sz, 2);
+  };
+  neu();
+  $("#pr").onclick = () => { st.grenzenOk = true; save(); zeige(); $("#wt").focus({ preventScroll: true }); glatt($("#fb")); };
+  if (st.grenzenOk) zeige();
+}
+function w3(sz, st, d, k0, bind) {
+  zeigen(k0 + '<h2 id="h" tabindex="-1">Schritt 3: Drei Aspekte wählen</h2><p>Wähle genau drei der fünf Analyseaspekte. Zu jedem schreibst du im nächsten Schritt einen eigenen Analysesatz.</p><p class="tipp">Für ' + sz + " besonders ergiebig: " + d.empfohlen.map(a => ASP[a].name).join(", ") + ". Du kannst aber auch andere wählen.</p>" +
+    '<div class="opts">' + DATEN.aspekte.map(a => '<label class="opt"><input type="checkbox" value="' + a.id + '"' + (st.asp.includes(a.id) ? " checked" : "") + "><span><b>" + esc(a.name) + '</b><br><span class="small">' + esc(a.frage) + "</span></span></label>").join("") + '</div><p id="cnt" aria-live="polite"></p><div class="row"><button class="btn pri" id="wt">Weiter zu Schritt 4</button></div>');
+  bind();
+  const neu = () => { const n = st.asp.length; $("#cnt").textContent = n + " von 3 gewählt" + (n === 3 ? "." : ", wähle genau drei."); $("#wt").disabled = n !== 3; $$(".opts input").forEach(c => c.disabled = n >= 3 && !c.checked); };
+  $$(".opts input").forEach(c => c.onchange = () => { st.asp = DATEN.aspekte.map(a => a.id).filter(id => app.querySelector('.opts input[value="' + id + '"]').checked); save(); neu(); });
+  $("#wt").onclick = () => m5(sz, 3); neu();
+}
+function w4(sz, st, d, k0, bind) {
+  zeigen(k0 + '<h2 id="h" tabindex="-1">Schritt 4: Eigene Analysesätze schreiben</h2><p>Schreibe zu jedem Aspekt einen Analysesatz aus Beobachtung, Beleg mit Szene und Zeile und Deutung, zum Beispiel mit dem Beleg (' + sz + ', Z. 12 f.). Deine Sätze werden nicht bewertet. Im nächsten Schritt vergleichst du sie selbst.</p>' + szeneDetails(sz, true) +
+    '<details class="hilfe"><summary>Formulierungshilfen</summary><ul>' + DATEN.formulierungshilfen.map(f => "<li>" + esc(f) + "</li>").join("") + "</ul></details>" +
+    st.asp.map(a => '<section class="satzk"><h3>' + esc(ASP[a].name) + '</h3><p class="small">' + esc(ASP[a].frage) + '</p><label class="lbl" for="t-' + a + '">Dein Analysesatz zu ' + esc(ASP[a].name) + '</label><textarea id="t-' + a + '" data-a="' + a + '" rows="5" lang="de" spellcheck="true">' + esc(st.text[a] || "") + "</textarea></section>").join("") +
+    '<p class="small" id="hw" aria-live="polite"></p><div class="row"><button class="btn pri" id="wt">Weiter zum Selbstabgleich</button></div>');
+  bind();
+  const neu = () => { const ok = textOk(st); $("#wt").disabled = !ok; $("#hw").textContent = ok ? "Gespeichert auf diesem Gerät." : "Schreibe zu jedem Aspekt mindestens einen vollständigen Satz."; };
+  $$("textarea").forEach(t => t.oninput = () => { st.text[t.dataset.a] = t.value; save(); neu(); });
+  $("#wt").onclick = () => m5(sz, 4); neu();
+}
+function kopieText(sz, st) {
+  return "Szenen-Werkstatt, " + sz + " (" + DATEN.szenen[sz].titel + ")\n\n" + st.asp.map(a => ASP[a].name + ":\n" + (st.text[a] || "").trim()).join("\n\n") + "\n";
+}
+async function kopieren(text, ziel) {
+  let ok = false;
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) {}
+  if (!ok) { try { const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); } catch (e) {} }
+  ziel.textContent = ok ? "Kopiert. Du kannst die Sätze jetzt einfügen." : "Kopieren hat nicht geklappt. Öffne die Druckansicht und kopiere den Text von Hand.";
+}
+function w5(sz, st, d, k0, bind) {
+  const CL = DATEN.checkliste;
+  zeigen(k0 + '<h2 id="h" tabindex="-1">Schritt 5: Selbstabgleich</h2><p>Vergleiche deine Sätze mit dem Mustersatz und hake die Checkliste selbst ab. Der Mustersatz ist eine mögliche Deutung. Deine kann anders aussehen und trotzdem gut sein.</p>' +
+    st.asp.map(a => { const c = st.check[a] || []; return '<section class="satzk"><h3>' + esc(ASP[a].name) + '</h3><div class="zwei"><div><h4>Dein Satz</h4><p class="eigen">' + esc((st.text[a] || "").trim()) + '</p></div><div><h4>Mustersatz <span class="badge gold">eine mögliche Deutung</span></h4><p>' + esc(d.muster[a]) + "</p></div></div><fieldset><legend>Checkliste: Hake selbst ab</legend>" +
+      CL.map((t, i) => '<label class="opt"><input type="checkbox" data-a="' + a + '" data-i="' + i + '"' + (c[i] ? " checked" : "") + "><span>" + esc(t) + "</span></label>").join("") + "</fieldset></section>"; }).join("") +
+    '<div class="row"><button class="btn" id="ub">Sätze überarbeiten</button><button class="btn" id="kp">Sätze kopieren</button><button class="btn" id="dr">Druckansicht</button><button class="btn pri" id="fe">Fertig</button></div><p class="small" id="ks" aria-live="polite"></p>' +
+    '<div class="row"><button class="btn klein" id="del">Meine Texte zu ' + sz + " löschen</button></div>");
+  bind();
+  $$("fieldset input").forEach(c => c.onchange = () => { const a = c.dataset.a; st.check[a] = st.check[a] || []; st.check[a][+c.dataset.i] = c.checked; save(); });
+  $("#ub").onclick = () => m5(sz, 3);
+  $("#kp").onclick = () => kopieren(kopieText(sz, st), $("#ks"));
+  $("#dr").onclick = () => druck(sz);
+  $("#fe").onclick = () => { st.fertig = true; save(); modul("m5"); };
+  $("#del").onclick = () => frage("Alle eigenen Texte und Einträge zu " + sz + " auf diesem Gerät löschen?", "Löschen", () => { delete S.m5[sz]; save(); modul("m5"); });
+}
+function druck(sz) {
+  const st = ws(sz), d = DATEN.szenen[sz];
+  zeigen('<div class="row noprint" style="margin:0 0 14px"><button class="btn" id="bk">← Zurück</button><button class="btn pri" id="pd">Jetzt drucken</button><button class="btn" id="kp">Sätze kopieren</button></div><p class="small noprint" id="ks" aria-live="polite"></p>' +
+    '<article class="druck"><h2 id="h" tabindex="-1">Meine Analysesätze zu ' + sz + "</h2><p>Gotthold Ephraim Lessing, „Emilia Galotti“ (1772), " + esc(d.ueberschrift) + ": " + esc(d.titel) + "</p>" +
+    st.asp.map(a => { const c = st.check[a] || []; return "<h3>" + esc(ASP[a].name) + '</h3><p class="eigen">' + esc((st.text[a] || "").trim()) + '</p><p class="small">Selbstcheck: ' + DATEN.checkliste.map((t, i) => (c[i] ? "erledigt" : "offen") + ": " + esc(t.split(",")[0].replace(/:.*$/, "").replace(/\.$/, ""))).join(" · ") + "</p>"; }).join("") +
+    '<p class="small">' + HINWEIS + "</p></article>");
+  $("#bk").onclick = () => m5(sz, 4); $("#pd").onclick = () => window.print(); $("#kp").onclick = () => kopieren(kopieText(sz, st), $("#ks"));
+}
+
+home();
+})();
+</script>
+</body>
+</html>
